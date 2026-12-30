@@ -10,13 +10,13 @@ export const CHECKOUT = {
   fields: { batchId: '8e35d304-02e5-406d-a3fc-0d7a167ed1c5', successUrl: 'https://ashishshukla.dev/success', site: 'ashishshukla.dev' },
 };
 export const PRICE = 70000; // mentorship की पूरी फ़ीस, सारे tax मिलाकर; आधी शुरू में, आधी placement के बाद
-export const EMAIL = 'info@codekaro.in';
+export const EMAIL = 'info@codekaro.sh';
 export const PHONE = '+91 94529 59744';
 export const WHATSAPP_URL = `https://wa.me/${PHONE.replace(/\D/g, '')}`;
-export const REFUND_URL = '#'; // TODO: Refund Policy पेज का लिंक
-export const TERMS_URL = '#'; // TODO: Terms & Conditions पेज का लिंक
-export const PRIVACY_URL = '#'; // TODO: Privacy Policy पेज का लिंक
-export const ABOUT_URL = '#'; // TODO: About us पेज का लिंक
+export const REFUND_URL = '/refund';
+export const TERMS_URL = '/terms';
+export const PRIVACY_URL = '/privacy';
+export const ABOUT_URL = '/about';
 export const LOGIN_URL = '#'; // TODO: असली login लिंक
 
 // TODO: हर track के "Know more" के लिए डिटेल पेज का लिंक (more)

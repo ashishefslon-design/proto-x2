@@ -1,0 +1,38 @@
+---
+// Terms, Privacy, Refund और About का एक ही ढाँचा: ऊपर title, नीचे text, एक ही column में
+import Layout from './Layout.astro';
+
+const { title, description, updated } = Astro.props;
+---
+
+<Layout title={`${title} | CodeKaro`} description={description}>
+  <div class="wrap legal">
+    <h1>{title}</h1>
+    {updated && <p class="date">Last updated {updated}</p>}
+    <article><slot /></article>
+  </div>
+</Layout>
+
+<style>
+  .legal { max-width:680px; padding-block:48px 96px; }
+  h1 { font-size:36px; line-height:1.14; letter-spacing:-.03em; text-wrap:balance; }
+  .date { margin-top:12px; color:var(--faint); font-size:14px; }
+
+  article { margin-top:40px; font-size:16px; line-height:1.65; color:var(--muted); }
+  article :global(p + p), article :global(ul + p) { margin-top:14px; }
+  article :global(:is(h2, h3)) { color:var(--text); }
+  article :global(h2) { margin:44px 0 12px; font-size:20px; line-height:1.35; letter-spacing:-.015em; }
+  article :global(h2:first-child) { margin-top:0; }
+  article :global(h3) { margin-top:22px; font-size:16px; line-height:1.5; }
+  article :global(ul) { display:grid; gap:6px; margin-top:12px; padding-left:20px; }
+  article :global(li::marker) { color:var(--faint); }
+  article :global(strong) { font-weight:500; color:var(--text); }
+  article :global(a) { color:var(--text); text-decoration:underline; text-underline-offset:4px; overflow-wrap:anywhere; }
+  article :global(.big) { color:var(--text); font-size:22px; line-height:1.45; letter-spacing:-.015em; text-wrap:pretty; }
+
+  @media (min-width:900px) {
+    .legal { padding-block:88px 144px; }
+    h1 { font-size:var(--h1, 42px); }
+    article { margin-top:48px; }
+  }
+</style>

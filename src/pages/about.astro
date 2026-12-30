@@ -1,0 +1,29 @@
+---
+// About us: कॉपी ashishshukla.dev के home page से, "I" की जगह "we"
+import LegalPage from '../components/LegalPage.astro';
+import { applyUrl, CALL_PRICE, programs } from '../data/site';
+---
+
+<LegalPage title="About us" description="Codekaro helps developers move into their next role with a step by step roadmap, mentorship and interview focused practice.">
+  <p class="big">We help developers move into their next role with a step by step roadmap, mentorship and interview focused practice.</p>
+  <p>Our life's work is to make technology easy to understand and interesting to learn about. So far, we've helped 15,700+ developers move into higher paying roles.</p>
+
+  <h2>Who the mentorship is for</h2>
+  <p>Developers who want a clear roadmap to a higher-paying role: students, career switchers and working engineers.</p>
+
+  <h2>Pick your track</h2>
+  <ul>
+    {programs.map((p) => <li><a href={p.more === '#' ? '/#mentorships' : p.more}>{p.name}</a></li>)}
+  </ul>
+  <p>Pick Frontend if you love building interfaces, Backend for systems and data, GenAI if you want to build with LLMs. Not sure? Book a discovery call.</p>
+
+  <h2>What happens on the discovery call</h2>
+  <p>A 30-minute call to understand your goals and recommend the right track. The call costs {CALL_PRICE}.</p>
+  <p><a href={applyUrl('about_page', 'text')}>Apply for a discovery call</a></p>
+
+  <h2>Contact</h2>
+  <ul>
+    <li><strong>Email:</strong> <a href="mailto:info@codekaro.sh">info@codekaro.sh</a></li>
+    <li><strong>Website:</strong> <a href="https://codekaro.sh">https://codekaro.sh</a></li>
+  </ul>
+</LegalPage>
