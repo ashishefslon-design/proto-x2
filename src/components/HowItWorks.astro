@@ -1,0 +1,313 @@
+---
+// bento: mentorship कैसे चलती है। roadmap सिर्फ़ नमूना है, असली data नहीं
+// Onboarding की call: student बोल रही है, mentor सुन रहे हैं
+const seats = [{ name: 'Mentor', clip: 'ashish-call' }, { name: 'Student', clip: 'student-call', talking: true }];
+// Placement बॉक्स: अभी interview calendar दिखता है। students-mentors वाला animation वापस लाने के लिए इसे true करें
+const showMatch = false;
+// नमूने की तारीख़ें, असली booking नहीं
+const days = [
+  { date: 'Jan 11', day: 'Mon', title: ['Resume', 'optimization'], time: '2:30 - 3:30 PM', join: 'Join session' },
+  { date: 'Jan 12', day: 'Tue', title: ['Mock', 'interview R1'], time: '3:30 - 4:30 PM' },
+];
+// animation: students की list ऊपर सरकती है; बीच में जो रुके वह बारी-बारी से 2 में से एक mentor से जुड़ता है
+const mentors = [1, 2].map((n) => `/mentors/mentor-${n}.webp?v=3`);
+const students = ['/students/akhila-cheryala.webp', '/students/arpan-samuel-topno.webp', '/stories/esha-gunjekar-avatar.webp', '/stories/pruthiviraj-asula-avatar.webp', '/stories/laxmi-priya-avatar.webp', '/stories/arpit-khare-avatar.webp', '/feedback/manjiripund.jpg', '/feedback/bhagvendra-singh.jpg'];
+// बीच से कितनी जगह दूर: 0 = बीच में, -1 = एक ऊपर (नीचे script में भी यही)
+const away = (i: number, now: number, n: number) => ((i - now + n + n / 2) % n) - n / 2;
+// 252px ऊँचे नक्शे में बीच वाला student 126 पर, mentors 72 और 180 पर
+const links = [72, 180].map((to) => `M0 126C50 126 50 ${to} 100 ${to}`);
+// referral box का card stack: कौन कहाँ पहुँचा (site.ts की stories से; Prince की जानकारी और Pruthiviraj के 3 offers Ashish ने बताए)। असली referral की जानकारी मिले तभी "got referred" लिखें
+const notes = [
+  // TODO: photo मिलने पर initials हटाकर id: 'gaurav-patil' लिखें और public/stories/gaurav-patil-avatar.webp रखें। 3 referrals की पुष्टि Ashish ने की
+  { initials: 'GP', name: 'Gaurav Patil', got: '3 referrals', role: 'Bootcamp student' },
+  { id: 'pruthiviraj-asula', name: 'Pruthiviraj Asula', got: '3 offers', role: 'Senior Consultant' },
+  { id: 'prince-thakur', name: 'Prince Nandu Thakur', company: 'TCS', role: 'Backend Engineer' },
+  { id: 'laxmi-priya', name: 'Laxmi Priya', company: 'Freshworks', role: 'Product Specialist' },
+  { id: 'esha-gunjekar', name: 'Esha Gunjekar', company: 'Barclays', role: 'Intern' },
+];
+// stack में i-वें card की जगह; तीन से ज़्यादा हों तो बाकी छिपे रहते हैं (नीचे script में भी यही)
+const place = (i: number) => `z-index:${9 - i}; opacity:${i > 2 ? 0 : 1}; transform:translateY(${-i * 9}px) scale(${1 - i * 0.055});`;
+// backend track का नमूना रास्ता
+const stops = [
+  { x: 30, y: 330, name: 'Node.js', done: true }, { x: 130, y: 250, name: 'APIs and databases', now: true, note: 'You are here' },
+  { x: 230, y: 170, name: 'System design', note: 'Next goal' }, { x: 230, y: 70, name: 'Interview prep' },
+];
+---
+<section class="wrap block" id="how">
+  <div class="head stack middle">
+    <h2>How the mentorship works</h2>
+    <p class="lead">From your first call to your next job application, with a mentor beside you.</p>
+  </div>
+  <ol class="bento">
+    <li class="cell onboard">
+      <div class="seats" aria-hidden="true">
+        {seats.map((p) => (
+          <figure class:list={{ talking: p.talking }}>
+            <picture><source srcset={`/faces/${p.clip}-still.webp?v=2`} media="(prefers-reduced-motion:reduce)" /><img src={`/faces/${p.clip}.webp?v=2`} alt="" width="92" height="92" loading="lazy" /></picture>
+            <figcaption>{p.name}{p.talking && <span class="wave">{Array.from({ length: 4 }, () => <i />)}</span>}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <div class="copy">
+        <h3>Onboarding <span>on a 1-on-1 call</span></h3>
+        <p>We map the hours you really have, then find your strengths and your gaps over 4 to 5 interview rounds.</p>
+      </div>
+    </li>
+
+    <li class="cell wide plan">
+      <div class="copy">
+        <h3>Customized curriculum <span>and accountability</span></h3>
+        <p>No time wasted on what you already know. Real deadlines and personal reviews keep you finishing on time.</p>
+      </div>
+      <svg class="road" viewBox="0 0 380 370" aria-hidden="true">
+        <path class="ahead" d="M30 330V250H130V170H230V70H330" />
+        <path class="walked" d="M30 330V250H130" />
+        {stops.map((s) => (
+          <g class:list={[{ done: s.done, now: s.now }]}>
+            {s.now && [13, 19].map((d) => <rect class="pulse" x={s.x - d} y={s.y - d} width={d * 2} height={d * 2} />)}
+            <rect class="node" x={s.x - 7} y={s.y - 7} width="14" height="14" />
+            <text x={s.x + 18} y={s.y + 24}>{s.name}</text>
+            {s.note && <text class="sub" x={s.x + 18} y={s.y + 45}>{s.note}</text>}
+          </g>
+        ))}
+        <path class="flag" d="M331 27H360L352 37L360 47H331Z" />
+        <path class="pole" d="M330 70V25" />
+      </svg>
+      <p class="fit-line">Built around you <span>Your level, your hours, your goal</span></p>
+    </li>
+
+    <li class="cell wide prep">
+      <div class="copy">
+        <h3>Placement assistance <span>and interview prep</span></h3>
+        <p>Mock interviews with a mentor and detailed feedback, so you make your mistakes here, not in the real interview.</p>
+      </div>
+      {!showMatch && (
+        <div class="cal" aria-hidden="true">
+          {days.map((d) => (
+            <div class="day">
+              <p class="date">{d.date}</p>
+              <div class="slot">
+                <b>{d.title[0]}<br />{d.title[1]}</b><time>{d.day}, {d.time}</time>
+                {d.join && <span class="join"><svg viewBox="0 0 24 24"><path d="M4 3l6.2 17 2.6-7.2L20 10.2z" /></svg>{d.join}</span>}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+      {showMatch && <div class="match" aria-hidden="true">
+        <p class="ends"><span>Students</span><span>Mentors</span></p>
+        <div class="map">
+          <div class="reel">{students.map((src, i) => <img src={src} alt="" width="60" height="60" style={`--away:${away(i, 0, students.length)}`} class:list={{ on: i === 0, far: Math.abs(away(i, 0, students.length)) > 2 }} />)}</div>
+          <div class="links">
+            <svg viewBox="0 0 100 252" preserveAspectRatio="none">{links.map((d) => <path d={d} />)}</svg>
+            {links.map((d, i) => <svg class:list={['live', { on: i === 0 }]} viewBox="0 0 100 252" preserveAspectRatio="none"><path d={d} /><path class="signal" d={d} /></svg>)}
+          </div>
+          <div class="mentors">{mentors.map((src, i) => <img class:list={{ on: i === 0 }} src={src} alt="" width="76" height="76" loading="lazy" />)}</div>
+        </div>
+      </div>}
+    </li>
+
+    <li class="cell refer">
+      <div class="copy">
+        <h3>Job <span>referrals</span></h3>
+        <p>Do well in the mocks and we refer you when a role opens up, so your resume reaches a real person.</p>
+      </div>
+      <div class="stack-notes">
+        {notes.map((n, i) => (
+          <figure class="note" style={place(i)}>
+            <figcaption>{n.initials ? <i class="initials" aria-hidden="true">{n.initials}</i> : <img src={`/stories/${n.id}-avatar.webp`} alt="" width="48" height="48" loading="lazy" />}<span>{n.name}<small>{n.role}</small></span></figcaption>
+            <p>{n.got ? 'Got' : 'Joined'} <b>{n.got ?? n.company}</b></p>
+          </figure>
+        ))}
+      </div>
+    </li>
+  </ol>
+</section>
+
+<script>
+  // Motion का mini version: browser की अपनी (WAAPI) animation चलाता है, इसलिए हल्का और smooth
+  import { animate } from 'motion/mini';
+  const how = document.querySelector<HTMLElement>('#how');
+  if (how && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const all = (q: string) => [...how.querySelectorAll<HTMLElement>(q)];
+    const loop = { repeat: Infinity } as const;
+    const running = [
+      ...all('.wave i').map((el, i) => animate(el, { transform: ['scaleY(.2)', 'scaleY(1)', 'scaleY(.2)'] },
+        { ...loop, duration: 1.5 + ((i * 7) % 5) * 0.16, delay: ((i * 7) % 10) * 0.1, ease: 'easeInOut' })),
+      // दो स्थिर घेरे बारी-बारी से धीरे दिखते और मिटते हैं; आकार नहीं बदलता, इसलिए झटका या चमक नहीं आती
+      ...all('.pulse').map((el, i) => animate(el, { opacity: [0, i ? 0.22 : 0.45, 0, 0] },
+        { ...loop, duration: 3.6, delay: i * 0.45, times: [0, 0.35, 0.8, 1], ease: 'easeInOut' })),
+      // झंडा डंडे से जुड़ा रहता है, सिर्फ़ खुला सिरा हवा में हल्का हिलता है
+      ...all('.flag').map((el) => animate(el, {
+        transform: ['skewY(0deg) scaleX(1)', 'skewY(-6deg) scaleX(.95)', 'skewY(0deg) scaleX(1)', 'skewY(5deg) scaleX(.96)', 'skewY(0deg) scaleX(1)'],
+      }, { ...loop, duration: 4, ease: 'easeInOut' })),
+    ];
+    // card stack: हर 3.5 सेकंड में सबसे पीछे वाला card आगे आता है, बाकी एक-एक कदम पीछे
+    const cards = all('.note');
+    const at = (i: number) => ({ transform: `translateY(${-i * 9}px) scale(${1 - i * 0.055})`, opacity: i > 2 ? 0 : 1 });
+    const shuffle = () => {
+      cards.unshift(cards.pop()!);
+      cards.forEach((el, i) => {
+        const from = at((i + cards.length - 1) % cards.length), to = at(i);
+        el.style.zIndex = String(9 - i);
+        animate(el, { transform: [from.transform, to.transform], opacity: [from.opacity, to.opacity] }, { duration: 0.8, ease: [0.22, 1, 0.36, 1], opacity: { duration: 0.1 } }); // opacity तेज़, ताकि दो cards का text आपस में न मिले
+      });
+    };
+    // mapping: हर 3.2 सेकंड में line सिमटती है, list एक कदम ऊपर सरकती है, और बीच में आया student दूसरे mentor से जुड़ता है
+    const reel = all('.reel img'), live = all('.live'), guides = all('.mentors img');
+    const signals = [...how.querySelectorAll<SVGPathElement>('.signal')], gap = how.querySelector<HTMLElement>('.links')!;
+    let now = 0, matchTimer = 0;
+    // pulse सिर्फ़ student से mentor की तरफ़ जाती है, वापस नहीं आती; पहुँचते ही mentor रोशन होता है
+    const send = (m: number, delay: number) => {
+      const length = Math.hypot(gap.clientWidth, 54) * 1.1;
+      animate(signals[m], { strokeDashoffset: ['26px', `${-length}px`] }, { duration: 0.8, delay, ease: 'easeInOut' });
+    };
+    const match = () => {
+      const last = now % 2, n = reel.length;
+      now++;
+      animate(live[last], { clipPath: ['inset(0% 0% 0% 0%)', 'inset(0% 0% 0% 100%)'] }, { duration: 0.4, ease: 'easeIn' });
+      animate(live[1 - last], { clipPath: ['inset(0% 100% 0% 0%)', 'inset(0% 0% 0% 0%)'] }, { duration: 0.5, delay: 0.95, ease: [0.22, 1, 0.36, 1] });
+      send(1 - last, 1.3);
+      reel.forEach((el, i) => {
+        const away = ((i - (now % n) + n + n / 2) % n) - n / 2;
+        el.style.setProperty('--away', String(away));
+        el.classList.toggle('on', away === 0);
+        el.classList.toggle('far', Math.abs(away) > 2);
+      });
+      guides.forEach((el, i) => el.classList.toggle('on', i !== last));
+    };
+    let timer = 0;
+    // section दिखे तभी चले
+    new IntersectionObserver(([e]) => {
+      running.forEach((a) => (e.isIntersecting ? a.play() : a.pause()));
+      clearInterval(timer);
+      clearInterval(matchTimer);
+      if (!e.isIntersecting) return;
+      timer = window.setInterval(shuffle, 3500);
+      if (reel.length) matchTimer = window.setInterval(match, 3200);
+    }).observe(how);
+  }
+</script>
+
+<style>
+  /* बाकी page जैसा: काला background, अलग-अलग बॉक्स 1px border के साथ, page की side लाइनों से अंदर; text के साइज़ testimonials और FAQ के बराबर */
+  .middle { text-align:center; margin-bottom:56px; }
+  .middle h2 { font-family:var(--title); font-size:34px; font-weight:500; letter-spacing:-.025em; line-height:1.15; text-wrap:balance; }
+  #how { padding-top:104px; }
+  .head.middle .lead { margin-top:8px; }
+  .bento { display:grid; gap:16px; list-style:none; }
+  .cell { position:relative; display:flex; flex-direction:column; min-width:0; min-height:300px; padding:24px; overflow:hidden; border:1px solid var(--line); --dot:3px; background:var(--panel) var(--dither) var(--at, 0 0) / calc(256 * var(--dot)) auto; image-rendering:pixelated; }
+  @media (min-resolution:2dppx) { .cell { --dot:2.5px; } }
+  .cell img { image-rendering:auto; }
+  /* हर बॉक्स में dither का अलग हिस्सा, ताकि चारों एक जैसे न दिखें */
+  .plan { --at:-240px -90px; }
+  .prep { --at:-90px -300px; }
+  .refer { --at:-390px -180px; }
+  .copy { position:relative; }
+  /* चारों बॉक्स का title एक ही साइज़: section heading (42) और text (15) के बीच */
+  h3 { font-size:22px; line-height:1.25; letter-spacing:-.025em; }
+  h3 span, .fit-line span { display:block; color:var(--faint); }
+  .copy p { max-width:320px; margin-top:8px; font-size:15px; }
+  svg { fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+
+  /* Onboarding: call पर बैठे दो बराबर लोग। clips छोटी हैं (असल में ~86px), इसलिए इससे बड़ा न करें */
+  .onboard { gap:24px; }
+  .onboard .copy { margin-top:auto; }
+  .onboard .copy p { max-width:360px; }
+  .seats { display:flex; gap:24px; }
+  .seats img { display:block; width:92px; height:92px; border-radius:50%; object-fit:cover; }
+  .seats figcaption { display:flex; align-items:center; justify-content:center; gap:7px; margin-top:12px; color:var(--faint); font-size:13px; line-height:16px; }
+  /* जो बोल रहा है: नाम के साथ आवाज़ की लहर */
+  .talking figcaption { color:var(--text); }
+  .wave { display:flex; align-items:center; gap:2px; height:12px; }
+  .wave i { width:2px; height:12px; background:currentColor; transform:scaleY(.4); }
+
+  /* Curriculum: सीढ़ी जैसा रास्ता */
+  .road { position:relative; width:100%; max-width:270px; margin:12px auto 20px; overflow:visible; }
+  .ahead { stroke:var(--outline); stroke-dasharray:3 7; }
+  .walked { stroke:var(--text); }
+  .node { fill:var(--bg); stroke:var(--outline); }
+  .done .node, .now .node { fill:var(--text); stroke:var(--text); }
+  .pulse { stroke:var(--text); stroke-width:1.4; opacity:0; }
+  /* मंज़िल: रास्ते के अंत में हरा झंडा */
+  .pole { stroke:#8a8a8a; stroke-width:2; }
+  .flag { fill:#22c55e; stroke:none; transform-box:fill-box; transform-origin:0 50%; }
+  .road text { fill:var(--faint); stroke:none; font-size:18px; }
+  .road .now text { fill:var(--text); }
+  .road .sub, .road .now .sub { fill:var(--faint); font-size:15px; }
+  .fit-line { position:relative; margin-top:auto; color:var(--text); font-size:17px; font-weight:500; line-height:1.4; }
+  .fit-line span { font-size:14px; font-weight:400; }
+
+  /* Placement: दो दिन का calendar, पहले resume, फिर mock interview। रंग गहरे हैं ताकि काले पर चुभें नहीं और सफ़ेद text साफ़ पढ़ा जाए */
+  .cal { --top:76px; --slot:124px; container-type:inline-size; order:-1; display:grid; grid-template-columns:1fr 1fr; height:336px; margin:-24px 0 20px; }
+  .day { position:relative; min-width:0; }
+  /* दिनों के बीच की dashed लाइनें, ऊपर-नीचे घुलती हुई */
+  .day::before, .day:last-child::after { content:""; position:absolute; inset:0 auto 0 0; width:1px; background:repeating-linear-gradient(#808080 0 7px, transparent 7px 14px); -webkit-mask-image:linear-gradient(transparent, #000 20%, #000 80%, transparent); mask-image:linear-gradient(transparent, #000 20%, #000 80%, transparent); }
+  .day:last-child::after { left:auto; right:0; }
+  .date { padding-top:32px; color:var(--day1); font-size:13px; font-weight:500; line-height:20px; letter-spacing:.06em; text-align:center; text-transform:uppercase; }
+  .day + .day .date { color:var(--day2); }
+  .slot { position:absolute; z-index:1; top:var(--top); left:0; right:0; height:var(--slot); padding:14px; background:#bf4a17; color:#fff; font-size:13px; line-height:18px; }
+  .day + .day .slot { top:calc(var(--top) + var(--slot)); background:#2450c4; }
+  .slot b, .slot time { display:block; }
+  .slot b { font-size:15px; font-weight:500; line-height:20px; letter-spacing:-.01em; }
+  .slot time { margin-top:2px; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .slot > .join { position:absolute; bottom:8px; left:26px; padding:7px 12px; background:#fff; color:#000; font-weight:500; white-space:nowrap; box-shadow:0 8px 24px rgb(0 0 0 / .45); }
+  .join svg { position:absolute; top:-10px; left:-14px; width:24px; height:24px; fill:#000; stroke:#fff; stroke-width:1.6; }
+
+  /* पतले column में text एक-एक लाइन में रहे, ताकि button समय को न ढके */
+  @container (max-width:300px) { .slot { padding:12px 10px; font-size:12px; white-space:nowrap; } .slot b { font-size:13px; letter-spacing:-.02em; } .slot > .join { left:16px; padding-inline:8px; } }
+
+  /* सबसे पतले column में दिन और समय एक ही लाइन में अंदर रहें */
+  @container (max-width:265px) { .slot { padding-inline:8px; } .slot time { font-size:clamp(10px, 4.5cqi, 12px); letter-spacing:-.02em; font-variant-numeric:normal; } }
+
+  /* Placement का छिपा हुआ animation (showMatch): students से mentors की mapping */
+  .match { order:-1; margin-bottom:28px; }
+  .prep .copy { margin-top:auto; }
+  .ends { display:flex; justify-content:space-between; margin-bottom:24px; color:var(--faint); font-size:13px; line-height:20px; }
+  .map { display:flex; height:252px; }
+  /* students की list: बीच वाला पूरा, बाकी छोटे और धुंधले, किनारों पर कटते हुए */
+  .reel { position:relative; flex:none; width:64px; overflow:hidden; -webkit-mask-image:linear-gradient(transparent, #000 16%, #000 84%, transparent); mask-image:linear-gradient(transparent, #000 16%, #000 84%, transparent); }
+  .reel img { position:absolute; top:94px; left:0; width:64px; height:64px; border-radius:50%; object-fit:cover; opacity:.55; transform:translateY(calc(var(--away) * 54px + clamp(-1, var(--away), 1) * 10px)) scale(.6875); transition:transform .8s cubic-bezier(.22,1,.36,1) .3s, opacity .5s .3s; }
+  .reel .on { opacity:1; transform:none; }
+  .reel .far { opacity:0; }
+  .mentors { display:flex; flex-direction:column; flex:none; justify-content:center; gap:32px; }
+  .mentors img { display:block; width:76px; height:76px; border-radius:50%; object-fit:cover; opacity:.4; transition:opacity .5s; }
+  .mentors .on { opacity:1; transition-delay:1.9s; }
+  .links { position:relative; flex:1; margin-inline:8px; }
+  .links svg { position:absolute; inset:0; width:100%; height:100%; }
+  .links path { stroke:var(--outline); stroke-width:1.2; stroke-dasharray:2 6; vector-effect:non-scaling-stroke; }
+  .live { clip-path:inset(0% 100% 0% 0%); }
+  .live.on { clip-path:inset(0% 0% 0% 0%); }
+  .links .live path { stroke:#8a8a8a; stroke-width:1.5; stroke-dasharray:none; }
+  .links .live .signal { stroke:var(--text); stroke-width:3; stroke-dasharray:24px 600px; stroke-dashoffset:26px; }
+
+  /* Referrals: एक के पीछे एक रखे cards */
+  .stack-notes { display:grid; margin-top:auto; padding-top:32px; }
+  .note { grid-area:1 / 1; min-width:0; border:1px solid var(--line); background:var(--bg); transform-origin:top center; }
+  .note figcaption { display:flex; align-items:center; gap:14px; margin:0; padding:16px; color:var(--text); font-size:16px; font-weight:500; line-height:1.35; }
+  .note img { flex:none; width:48px; height:48px; border-radius:50%; object-fit:cover; }
+  .initials { display:grid; flex:none; place-items:center; width:48px; height:48px; border-radius:50%; background:var(--chip); font-size:16px; font-style:normal; line-height:1; }
+  .note small { display:block; margin-top:2px; color:var(--faint); font-size:14px; font-weight:400; }
+  /* नीचे की पट्टी पूरी चौड़ाई में: बाएँ "Joined", दाएँ company */
+  .note p { display:flex; align-items:baseline; justify-content:space-between; gap:16px; padding:12px 16px; background:var(--ghost); color:var(--faint); font-size:14px; line-height:24px; }
+  .note b { color:var(--text); font-size:15px; font-weight:500; letter-spacing:-.015em; }
+
+  @media (min-width:700px) and (max-width:1023px) { .bento { grid-template-columns:1fr 1fr; } .seats { margin-block:auto; } }
+  @media (min-width:1024px) {
+    #how { padding-top:144px; }
+    .middle { margin-bottom:72px; }
+    .middle h2 { font-size:var(--h2); }
+    .bento { grid-template-columns:repeat(5, minmax(0, 1fr)); }
+    .cell { grid-column:span 2; min-height:0; height:364px; padding:28px; }
+    .wide { grid-column:span 3; }
+    .road { position:absolute; top:28px; right:0; width:280px; max-width:none; margin:0; }
+    .plan .copy p { max-width:270px; }
+    h3 { font-size:var(--h3-cell); }
+    .prep .copy p { max-width:270px; }
+    .cal { position:absolute; inset:0 28px 0 auto; width:min(340px, 100% - 336px); height:auto; margin:0; }
+    /* बाईं तरफ़ text 270px का है, mapping बची हुई जगह में */
+    .match { position:absolute; inset:28px 28px 28px auto; display:flex; flex-direction:column; justify-content:space-between; width:min(270px, 100% - 350px); margin:0; }
+  }
+  /* छोटा laptop: बाईं तरफ़ का text पतला, ताकि mapping को जगह मिले */
+  @media (min-width:1024px) and (max-width:1279px) { .prep .copy, .prep .copy p { max-width:215px; } .prep .match { width:calc(100% - 295px); } .prep .cal { width:calc(100% - 280px); } }
+</style>

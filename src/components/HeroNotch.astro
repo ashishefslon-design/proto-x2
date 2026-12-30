@@ -1,0 +1,171 @@
+---
+// हीरो का tab: बंद होने पर छोटी pill, दबाने पर उसी से card खुलता है। काम पूछकर mentorship दिखाता है, फिर वहीं apply form
+import ApplyForm from './ApplyForm.astro';
+import { programs } from '../data/site';
+
+// testimonials में से students
+const faces = ['manjiripund', 'iamdipankarpaul', 'lochanchugh', 'saikushal594'];
+// आज का काम → कौन सी mentorship ले सकते हैं; ख़ाली = fresher, जिनके लिए mentorship नहीं है
+const roles = [
+  { id: 'frontend', label: 'Frontend', fits: ['backend', 'genai'] },
+  { id: 'backend', label: 'Backend', fits: ['frontend', 'backend', 'genai'] },
+  { id: 'testing', label: 'Testing or support', fits: ['frontend', 'backend', 'genai'] },
+  { id: 'fresher', label: "I'm a fresher", fits: [] },
+];
+const about: Record<string, string> = { frontend: 'React and production interfaces', backend: 'APIs, databases and system design', genai: 'AI features in real products' };
+---
+
+<div class="notch-slot">
+  <div class="notch" id="notch">
+    <button class="pill" type="button" aria-expanded="false" aria-controls="notch-card">
+      <span class="faces">{faces.map((id) => <img src={`/faces/${id}.webp`} alt="" width="28" height="28" />)}</span>
+      <span>15,700 developers mentored</span>
+      <span class="count" aria-hidden="true">3</span>
+      <span class="sr">Get help with your next move</span>
+    </button>
+    <div class="sheet" id="notch-card" role="group" aria-label="Plan your next move" tabindex="-1" inert>
+      <div class="step">
+        <p class="ask first">What do you do right now?</p>
+        <p class="why">Tell us, so we can help you with your next switch or a better hike.</p>
+        <div class="options">{roles.map((r) => <button type="button" data-role={r.id} data-fits={r.fits.join(' ')}>{r.label}</button>)}</div>
+      </div>
+      <div class="step" hidden>
+        <p class="top"><button class="back" type="button" data-to="0">← Back</button></p>
+        <p class="ask">Where do you want to grow next?</p>
+        <p class="why">Pick the skill you want your next role to be built on.</p>
+        <div class="options tall">{programs.map((p) => <button type="button" data-program={p.id} data-name={p.name}><span><b>{p.name}</b><small>{about[p.id]}</small></span><i aria-hidden="true">→</i></button>)}</div>
+      </div>
+      <div class="step" hidden>
+        <ApplyForm campaign="home_hero_tab" back />
+      </div>
+      <div class="step" hidden>
+        <p class="top"><button class="back" type="button" data-to="0">← Back</button></p>
+        <p class="ask">This mentorship is only for working professionals</p>
+        <p class="why">It is built for people who already have a job in tech, so it is not the right fit for freshers right now.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const notch = document.getElementById('notch')!;
+  const pill = notch.querySelector<HTMLButtonElement>('.pill')!;
+  const sheet = notch.querySelector<HTMLElement>('.sheet')!;
+  const steps = [...sheet.querySelectorAll<HTMLElement>('.step')];
+  const count = notch.querySelector('.count')!;
+  const apply = document.getElementById('apply')!;
+  const setField = (name: string, value: string) => { apply.querySelector<HTMLInputElement>(`[name=${name}]`)!.value = value; };
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let open = false;
+
+  // आकार हमेशा pill या card के असली नाप से आता है
+  const fit = () => {
+    const box = open ? sheet : pill;
+    notch.style.width = `${box.offsetWidth}px`;
+    notch.style.height = `${box.offsetHeight}px`;
+  };
+  // खुलते समय किनारों से छोटे pixel उड़ते हैं
+  const dust = () => {
+    if (still) return;
+    for (let i = 0; i < 16; i++) {
+      const dot = document.createElement('i');
+      const side = i % 2 ? 1 : -1;
+      dot.className = 'dust';
+      dot.style.left = side > 0 ? '100%' : '0';
+      dot.style.top = `${10 + Math.random() * 70}%`;
+      if (i % 4 === 0) dot.style.background = '#ee622a';
+      notch.append(dot);
+      dot.animate(
+        [{ opacity: 0.9, transform: 'none' }, { opacity: 0, transform: `translate(${side * (16 + Math.random() * 44)}px, ${(Math.random() - 0.5) * 60}px)` }],
+        { duration: 600 + Math.random() * 500, delay: 120, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'both' },
+      ).onfinish = () => dot.remove();
+    }
+  };
+  const toggle = (next: boolean, refocus = false) => {
+    if (open === next) return;
+    if (next) fit(); // pill के नाप से शुरू, ताकि बदलाव चलता हुआ दिखे
+    void notch.offsetWidth;
+    open = next;
+    notch.classList.toggle('open', open);
+    pill.setAttribute('aria-expanded', String(open));
+    pill.inert = open;
+    sheet.inert = !open;
+    fit();
+    if (open) { dust(); sheet.focus({ preventScroll: true }); } else if (refocus) pill.focus({ preventScroll: true });
+  };
+  const go = (n: number) => {
+    steps.forEach((el, i) => (el.hidden = i !== n));
+    count.textContent = String(n < 3 ? 3 - n : 3); // कितने कदम बाकी हैं
+    fit();
+    sheet.focus({ preventScroll: true });
+  };
+
+  pill.addEventListener('click', () => toggle(true));
+
+  sheet.addEventListener('click', (e) => {
+    const el = (e.target as HTMLElement).closest<HTMLElement>('button');
+    if (!el) return;
+    if (el.dataset.to) go(Number(el.dataset.to));
+    else if (el.dataset.role) {
+      const fits = el.dataset.fits!.split(' ').filter(Boolean);
+      setField('utm_term', el.dataset.role);
+      sheet.querySelectorAll<HTMLElement>('[data-program]').forEach((b) => (b.hidden = !fits.includes(b.dataset.program!)));
+      go(fits.length ? 1 : 3);
+    } else if (el.dataset.program) {
+      setField('utm_content', el.dataset.program);
+      sheet.querySelector('[data-chosen]')!.textContent = `Apply for ${el.dataset.name}`;
+      go(2);
+      apply.dispatchEvent(new CustomEvent('apply:start'));
+    }
+  });
+  apply.addEventListener('apply:size', fit);
+  apply.addEventListener('apply:back', () => go(1));
+
+
+  document.addEventListener('pointerdown', (e) => { if (open && !notch.contains(e.target as Node)) toggle(false); });
+  document.addEventListener('keydown', (e) => { if (open && e.key === 'Escape') toggle(false, true); });
+  addEventListener('resize', () => { if (open) fit(); else notch.style.width = notch.style.height = ''; });
+</script>
+
+<style>
+  /* जगह सिर्फ़ pill जितनी; card नीचे की चीज़ों के ऊपर खुलता है, page नहीं खिसकता */
+  .notch-slot { position:relative; z-index:5; height:44px; text-align:left; }
+  .notch { --ease:cubic-bezier(.3,1.3,.45,1); position:absolute; top:0; left:0; width:max-content; height:44px; border-radius:22px; transition:width .55s var(--ease), height .55s var(--ease), border-radius .45s, box-shadow .45s; background:var(--notch) var(--dither) 50% 0 / 640px auto; box-shadow:0 0 0 1px var(--line); }
+  .notch.open { border-radius:24px; box-shadow:0 0 0 1px var(--line), 0 24px 64px var(--shadow); }
+  .notch img { image-rendering:auto; }
+  .pill { position:relative; display:flex; align-items:center; gap:10px; width:max-content; height:44px; padding:0 10px 0 8px; border:0; border-radius:22px; background:none; color:var(--text); font:inherit; font-size:14px; font-weight:500; white-space:nowrap; cursor:pointer; transition:opacity .25s .2s, filter .25s .2s; }
+  .open .pill { opacity:0; filter:blur(6px); transition-delay:0s; }
+  .faces { display:flex; }
+  .faces img { display:block; width:28px; height:28px; border:2px solid var(--notch); border-radius:50%; object-fit:cover; }
+  .faces img + img { margin-left:-9px; }
+  .count { display:grid; place-items:center; width:24px; height:24px; border-radius:50%; background:var(--count); color:var(--muted); font-size:12px; transition:background .2s, color .2s; }
+  .pill:hover .count { background:var(--text); color:var(--bg); }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+
+  .sheet { position:absolute; top:0; left:0; width:min(360px, 100vw - 40px); padding:18px; outline:0; opacity:0; filter:blur(8px); transition:opacity .2s, filter .2s; }
+  .open .sheet { opacity:1; filter:none; transition:opacity .35s .15s, filter .35s .15s; }
+  .step:not([hidden]) { animation:arrive .35s both; }
+  @keyframes arrive { from { opacity:0; filter:blur(6px); } }
+  .top { display:flex; justify-content:space-between; color:var(--faint); font-size:13px; line-height:20px; }
+  .ask { margin-top:14px; color:var(--text); font-size:18px; font-weight:500; line-height:1.35; letter-spacing:-.01em; }
+  .ask.first { margin-top:0; }
+  .why { margin-top:4px; color:var(--faint); font-size:14px; line-height:20px; text-wrap:pretty; }
+  .options { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:18px; }
+  .options > * { display:grid; place-items:center; height:44px; padding:0 8px; border:0; border-radius:14px; background:var(--option); color:var(--text); font:inherit; font-size:14px; font-weight:500; cursor:pointer; transition:background .15s, color .15s; }
+  .options > :hover { background:var(--text); color:var(--bg); }
+  .options > [hidden] { display:none; }
+  .tall { grid-template-columns:1fr; }
+  .tall > button { display:flex; justify-content:space-between; height:60px; padding:0 16px; text-align:left; }
+  .tall b { display:block; font-weight:500; }
+  .tall small { display:block; margin-top:2px; font-size:13px; font-weight:400; opacity:.65; }
+  .tall i { font-style:normal; }
+  .back { padding:0; border:0; background:none; color:inherit; font:inherit; cursor:pointer; }
+  .back:hover { color:var(--text); }
+  .notch :global(.dust) { position:absolute; width:3px; height:3px; background:#8a8a8a; pointer-events:none; }
+
+  @media (min-width:768px) {
+    .notch { left:50%; translate:-50% 0; }
+  }
+  @media (max-width:479px) { .pill { gap:8px; font-size:13px; } .faces img:last-child { display:none; } }
+  @media (prefers-reduced-motion:reduce) { .notch, .pill, .sheet { transition:none; } .step:not([hidden]) { animation:none; } }
+</style>
