@@ -1,0 +1,102 @@
+---
+import { GA_ID, META_PIXEL_ID, META_DOMAIN_VERIFICATION } from '../data/tracking'
+---
+
+{META_DOMAIN_VERIFICATION && <meta name="facebook-domain-verification" content={META_DOMAIN_VERIFICATION} />}
+
+<!-- Remembers where a visitor arrived from, so the apply form still knows it
+     after they have moved around the site. Not part of the pixel. -->
+<script is:inline>
+  ;(() => {
+    const KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content']
+    const SHORT = { utm_source: 'source', utm_medium: 'medium', utm_campaign: 'campaign', utm_term: 'term', utm_content: 'content' }
+    const STORE = 'as-attribution'
+
+    const read = () => {
+      try {
+        return JSON.parse(sessionStorage.getItem(STORE) || '{}')
+      } catch {
+        return {}
+      }
+    }
+
+    try {
+      const params = new URLSearchParams(location.search)
+      const arriving = {}
+
+      for (const key of KEYS) {
+        const value = (params.get(key) || params.get(SHORT[key]) || '').trim()
+        if (value) arriving[key] = value.slice(0, 150)
+      }
+
+      // A URL carrying any tag is a new arrival, and its tags are kept as one
+      // set: mixing them with an earlier visit's would invent a campaign the
+      // visitor never came through. A page with no tags is an internal click,
+      // and must leave the stored set alone rather than blank it.
+      if (Object.keys(arriving).length) {
+        sessionStorage.setItem(STORE, JSON.stringify(arriving))
+      }
+    } catch {
+      // Private browsing can refuse storage. Nothing here is worth an error.
+    }
+
+    window.asAttribution = read
+  })()
+</script>
+
+{
+  GA_ID && (
+    <script is:inline define:vars={{ gaId: GA_ID }}>
+      window.dataLayer = window.dataLayer || []
+      window.gtag = function () {
+        window.dataLayer.push(arguments)
+      }
+      window.gtag('js', new Date())
+      window.gtag('config', gaId)
+      const script = document.createElement('script')
+      script.async = true
+      script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId)
+      document.head.appendChild(script)
+    </script>
+  )
+}
+
+{
+  /* Meta's standard pixel: a page view on every page. The one sale it reports
+     is in Purchase.astro, on the thank-you page. */
+  META_PIXEL_ID && (
+    <>
+      <script is:inline define:vars={{ pixelId: META_PIXEL_ID }}>
+        // The pixel reports the page address as it is. Someone's details on it
+        // would reach Meta in the clear, so they come off before it loads.
+        try {
+          const url = new URL(location.href)
+          const personal = ['email', 'phone', 'mobile', 'contact', 'name'].filter((key) => url.searchParams.has(key))
+          personal.forEach((key) => url.searchParams.delete(key))
+          if (personal.length) history.replaceState(history.state, '', url)
+        } catch {}
+        !(function (f, b, e, v, n, t, s) {
+          if (f.fbq) return
+          n = f.fbq = function () {
+            n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+          }
+          if (!f._fbq) f._fbq = n
+          n.push = n
+          n.loaded = !0
+          n.version = '2.0'
+          n.queue = []
+          t = b.createElement(e)
+          t.async = !0
+          t.src = v
+          s = b.getElementsByTagName(e)[0]
+          s.parentNode.insertBefore(t, s)
+        })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js')
+        fbq('init', pixelId)
+        fbq('track', 'PageView')
+      </script>
+      <noscript>
+        <img height="1" width="1" style="display:none" alt="" src={`https://www.facebook.com/tr?id=${META_PIXEL_ID}&ev=PageView&noscript=1`} />
+      </noscript>
+    </>
+  )
+}

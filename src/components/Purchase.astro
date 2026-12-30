@@ -1,0 +1,25 @@
+---
+import { PURCHASE_VALUE } from '../data/tracking'
+---
+
+<!-- Reports a sale to the Meta pixel, once per order. Only for the page buyers
+     land on after paying, and only after <Tracking />, which loads the pixel.
+     Checkout sends a buyer here once the payment is verified, with the order_id
+     and the value charged. -->
+<script is:inline define:vars={{ usualValue: PURCHASE_VALUE }}>
+  ;(() => {
+    const params = new URLSearchParams(location.search)
+    const orderId = params.get('order_id')
+    if (!orderId || !window.fbq) return
+    const charged = Number(params.get('value'))
+    const value = charged > 0 && Number.isFinite(charged) ? charged : usualValue
+    try {
+      const key = 'fb_purchase_' + orderId
+      if (localStorage.getItem(key)) return
+      localStorage.setItem(key, '1')
+      fbq('track', 'Purchase', { value, currency: 'INR' }, { eventID: orderId })
+    } catch {
+      // No storage means no way to tell a reload from a sale.
+    }
+  })()
+</script>

@@ -17,7 +17,7 @@ export const REFUND_URL = '/refund';
 export const TERMS_URL = '/terms';
 export const PRIVACY_URL = '/privacy';
 export const ABOUT_URL = '/about';
-export const LOGIN_URL = '#'; // TODO: असली login लिंक
+export const LOGIN_URL = 'https://app.codekaro.sh';
 
 // TODO: हर track के "Know more" के लिए डिटेल पेज का लिंक (more)
 export const programs = [
