@@ -13,7 +13,7 @@ import { applyUrl, CALL_PRICE, programs } from '../data/site';
 
   <h2>Pick your track</h2>
   <ul>
-    {programs.map((p) => <li><a href={p.more === '#' ? '/#mentorships' : p.more}>{p.name}</a></li>)}
+    {programs.map((p) => <li><a href={p.more === '#' ? applyUrl('about_page', 'mentorship', p.id) : p.more}>{p.name}</a></li>)}
   </ul>
   <p>Pick Frontend if you love building interfaces, Backend for systems and data, GenAI if you want to build with LLMs. Not sure? Book a discovery call.</p>
 

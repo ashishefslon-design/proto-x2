@@ -1,13 +1,13 @@
 ---
 // सारे pages का footer
-import { ABOUT_URL, CONTACT_URL, EMAIL, PHONE, PRIVACY_URL, REFUND_URL, TERMS_URL, WHATSAPP_URL, programs } from '../data/site';
+import { ABOUT_URL, CONTACT_URL, EMAIL, PHONE, PRIVACY_URL, REFUND_URL, TERMS_URL, WHATSAPP_URL, applyUrl, programs } from '../data/site';
 
 // home के बाहर sections के लिंक home पर जाते हैं
 const { home = '' } = Astro.props;
 
 const columns = [
   // जिस mentorship का page अभी नहीं बना, वह home के section पर जाती है
-  { title: 'Mentorships', links: programs.map((p) => [p.name.replace(' Mentorship', ''), p.more === '#' ? `${home}#mentorships` : p.more]) },
+  { title: 'Mentorships', links: programs.map((p) => [p.name.replace(' Mentorship', ''), p.more === '#' ? applyUrl('footer', 'mentorship', p.id) : p.more]) },
   { title: 'Explore', links: [['How it works', `${home}#how`], ['Student stories', `${home}#feedback`], ['Salary estimate', `${home}#salary`], ['FAQ', `${home}#faq`]] },
   { title: 'Company', links: [['About us', ABOUT_URL], ['Contact us', CONTACT_URL], ['Terms & Conditions', TERMS_URL], ['Privacy Policy', PRIVACY_URL], ['Refund Policy', REFUND_URL]] },
 ];

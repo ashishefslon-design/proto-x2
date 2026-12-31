@@ -16,7 +16,7 @@
   --error:#ff8a66;
   --select:rgb(254 254 254 / .99);
 
-  --frame:min(800px, 100% - 40px); /* column की चौड़ाई */
+  --frame:min(920px, 100% - 40px); /* column की चौड़ाई */
   --round:14px;                    /* cards और drawings के कोने */
   --gap:32px;                      /* sections के बीच धारियों की पट्टी */
   --bar:56px;                      /* navbar की ऊँचाई */
@@ -62,7 +62,6 @@ p { color:var(--muted); }
 .sec::before, .sec::after { content:"+"; position:absolute; z-index:1; top:-9px; left:-5px; color:var(--faint); font:400 15px/18px var(--mono); }
 .sec::after { left:auto; right:-5px; }
 .sec h2 { padding:7px 0; font-size:28px; line-height:34px; letter-spacing:-.03em; text-wrap:balance; }
-.sec sup { margin-left:3px; color:var(--faint); font:400 13px/1 var(--mono); letter-spacing:0; vertical-align:super; }
 .sec .lead { padding:13px 0; color:var(--faint); font:400 14px/22px var(--mono); text-wrap:pretty; }
 @media (min-width:768px) { .sec h2 { font-size:30px; line-height:36px; } }
 

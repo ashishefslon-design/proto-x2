@@ -7,7 +7,7 @@ const list = faqs.filter((f) => !skip.some((s: string) => f.q.startsWith(s)));
 ---
 
 <section class="wrap block faq" id="faq">
-  <div class="sec"><h2 class="x">Common questions<sup aria-hidden="true">({list.length})</sup></h2></div>
+  <div class="sec"><h2 class="x">Common questions</h2></div>
   <p class="faq-mail x">Have another question? WhatsApp us at <a href={WHATSAPP_URL} target="_blank" rel="noopener">{PHONE}</a></p>
   <div class="faq-list">
       {list.map((f, i) => (
