@@ -34,8 +34,8 @@ const names = Object.fromEntries(programs.map((p) => [p.id, p.name]));
 <style>
   /* laptop पर बाईं तरफ़ बात, दाईं तरफ़ सवाल; मोबाइल पर एक के नीचे एक */
   .page { display:grid; align-content:start; gap:28px; min-height:calc(100svh - var(--bar)); padding-block:28px 48px; }
-  h1 { font-size:clamp(25px, 7vw, 32px); line-height:1.2; letter-spacing:-.035em; text-wrap:pretty; }
-  .intro p { margin-top:16px; font-size:16px; text-wrap:pretty; }
+  h1 { font-size:clamp(25px, 7vw, 32px); line-height:1.2; letter-spacing:var(--tight); text-wrap:pretty; }
+  .intro p { margin-top:16px; font:var(--t-lead); text-wrap:pretty; }
   .intro .cost { margin-top:10px; color:var(--text); font:400 14px/22px var(--mono); }
 
   /* form यहाँ खुले page पर है, इसलिए हीरो के tab से बड़ा: सवाल 22px, input और बटन 52px */
@@ -43,7 +43,7 @@ const names = Object.fromEntries(programs.map((p) => [p.id, p.name]));
   .box :global(.apply .top) { position:static; order:3; min-height:24px; margin-top:16px; font-size:15px; line-height:24px; }
   .box :global(.apply .dots) { position:absolute; top:33px; right:20px; }
   .box :global(.apply [data-chosen]) { margin-top:0; font:400 14px/24px var(--mono); }
-  .box :global(.apply .q .ask) { margin-top:6px; font-size:22px; line-height:1.3; letter-spacing:-.025em; }
+  .box :global(.apply .q .ask) { margin-top:6px; font:var(--t-head); letter-spacing:var(--snug); }
   .box :global(.apply form input:not([type=hidden])) { height:52px; margin-top:18px; }
   .box :global(.apply .tel i) { line-height:52px; }
   .box :global(.apply .send) { height:52px; font-size:16px; }
