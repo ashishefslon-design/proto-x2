@@ -1,20 +1,33 @@
 /* Blueprint design: बीच में एक पतला column, पूरी screen की आड़ी लाइनें, sections के बीच तिरछी धारियाँ।
    जानबूझकर नहीं है: page की खड़ी लाइनें, खड़ी लाइनों से जुड़े खाने, चौकोर बटन।
-   रंग dark (default) और light, दोनों यहीं हैं; theme का बटन Layout.astro में है */
+   रंग light (default) और dark, दोनों यहीं हैं। dark अभी बंद है, क्योंकि उसका toggle हटा दिया है; <html data-theme="dark"> लगाते ही चालू हो जाता है */
 :root {
-  --sans:"Geist Variable", system-ui, sans-serif;
+  --sans:"InterDisplay", "Geist Variable", system-ui, sans-serif; /* Inter Display आज़माया जा रहा है; Geist पर लौटना हो तो "InterDisplay" हटा दें */
   --mono:"Geist Mono Variable", ui-monospace, monospace;
-  --serif:"Source Serif 4 Variable", Georgia, serif; /* students की बातें */
+  --serif:"Source Serif 4 Variable", Georgia, serif; /* सिर्फ़ students की बातें */
   --title:var(--sans); --display:var(--sans);
 
-  --bg:#020202; --card:#0b0b0b; --panel:var(--bg); --notch:var(--bg);
-  --line:#242424; --rule:var(--line); --outline:#676767; --draw:#676767; --hatch:#1d1d1d; --weave:#3b3b3b;
-  --text:#fefefe; --quote:#ebebeb; --muted:#cbcbcb; --faint:#9a9a9a; --soft:var(--faint);
-  --btn:#fefefe; --btn-hover:#e2e2e2; --ghost:#131313; --ghost-hover:#1d1d1d; --option:#131313;
-  --chip:#292929; --count:#292929; --track:#1d1d1d; --fill:#3b3b3b; --shadow:rgb(2 2 2 / .7);
-  --accent:#ee622a; --accent-ink:#ee622a; --glow:#ee622a;
-  --error:#ff8a66;
-  --select:rgb(254 254 254 / .99);
+  /* पूरी site का type scale: नया size जोड़ने से पहले इन्हीं में से चुनें।
+     बड़े शीर्षक और बड़े अंक --tight, छोटे शीर्षक --snug, बाकी सब पर कोई letter-spacing नहीं। mono सिर्फ़ छोटे label, तारीख़ और data के लिए */
+  --t-display:500 clamp(28px, 8vw, 40px)/1.1 var(--sans); /* page का h1 */
+  --t-title:500 24px/30px var(--sans);   /* हर section का h2, बड़े अंक; laptop पर 32px */
+  --t-head:500 20px/26px var(--sans);    /* card का h3 */
+  --t-lead:400 16px/25px var(--sans);    /* heading के नीचे की बात */
+  --t-quote:400 18px/27px var(--serif);  /* students की बातें */
+  --t-body:400 15px/1.6 var(--sans);     /* बाकी सारा text */
+  --t-strong:500 15px/22px var(--sans);  /* नाम, सवाल, छोटे शीर्षक */
+  --t-small:400 13px/20px var(--sans);
+  --t-label:400 13px/20px var(--mono);
+  --tight:-.04em; --snug:-.02em;
+
+  --bg:#fefefe; --card:#f4f4f4; --panel:var(--bg); --notch:var(--bg);
+  --line:#e4e4e4; --rule:var(--line); --outline:#8a8a8a; --draw:#8a8a8a; --hatch:#e4e4e4; --weave:#c2c2c2;
+  --text:#0e0e0e; --quote:#292929; --muted:#3b3b3b; --faint:#646464; --soft:var(--faint);
+  --btn:#0e0e0e; --btn-hover:#343434; --ghost:#f4f4f4; --ghost-hover:#ebebeb; --option:#f4f4f4;
+  --chip:#e4e4e4; --count:#e4e4e4; --track:#ebebeb; --fill:#c2c2c2; --shadow:rgb(2 2 2 / .14);
+  --accent:#ee622a; --accent-ink:#bf4a17; --glow:#ee622a;
+  --error:#bf4a17;
+  --select:rgb(14 14 14 / .99);
 
   --frame:min(920px, 100% - 40px); /* column की चौड़ाई */
   --round:14px;                    /* cards और drawings के कोने */
@@ -23,27 +36,30 @@
   --edge:calc(50% - 50vw);         /* column से screen के किनारे तक */
   --stripes:repeating-linear-gradient(-45deg, var(--hatch) 0 1px, transparent 1px 7px);
   --above:0px;
-  color-scheme:dark;
-}
-:root[data-theme=light] {
-  --bg:#fefefe; --card:#f4f4f4;
-  --line:#e4e4e4; --outline:#8a8a8a; --draw:#8a8a8a; --hatch:#e4e4e4; --weave:#c2c2c2;
-  --text:#0e0e0e; --quote:#292929; --muted:#3b3b3b; --faint:#646464;
-  --btn:#0e0e0e; --btn-hover:#343434; --ghost:#f4f4f4; --ghost-hover:#ebebeb; --option:#f4f4f4;
-  --chip:#e4e4e4; --count:#e4e4e4; --track:#ebebeb; --fill:#c2c2c2; --shadow:rgb(2 2 2 / .14);
-  --accent-ink:#bf4a17; --error:#bf4a17; --select:rgb(14 14 14 / .99);
   color-scheme:light;
+}
+:root[data-theme=dark] {
+  --bg:#020202; --card:#0b0b0b;
+  --line:#242424; --outline:#676767; --draw:#676767; --hatch:#1d1d1d; --weave:#3b3b3b;
+  --text:#fefefe; --quote:#ebebeb; --muted:#cbcbcb; --faint:#9a9a9a;
+  --btn:#fefefe; --btn-hover:#e2e2e2; --ghost:#131313; --ghost-hover:#1d1d1d; --option:#131313;
+  --chip:#292929; --count:#292929; --track:#1d1d1d; --fill:#3b3b3b; --shadow:rgb(2 2 2 / .7);
+  --accent-ink:#ee622a; --error:#ff8a66; --select:rgb(254 254 254 / .99);
+  color-scheme:dark;
 }
 
 * { box-sizing:border-box; margin:0; padding:0; }
-html { scroll-behavior:smooth; scroll-padding-top:var(--bar); background:var(--bg); }
-body { position:relative; overflow-x:clip; background:var(--bg); color:var(--text); font:400 15px/1.55 var(--sans); -webkit-font-smoothing:antialiased; }
+@media (min-width:768px) { :root { --t-title:500 32px/38px var(--sans); } }
+@media (max-width:639px) { :root { --frame:calc(100% - 32px); } } /* मोबाइल पर किनारों की जगह थोड़ी कम */
+html { scroll-behavior:smooth; background:var(--bg); }
+body { position:relative; overflow-x:clip; background:var(--bg); color:var(--text); font:var(--t-body); -webkit-font-smoothing:antialiased; }
 /* .99: पूरा opaque रंग Chrome हल्का कर देता है */
 ::selection { background:var(--select); color:var(--bg); }
 img::selection, svg::selection, canvas::selection, video::selection { background:transparent; }
 a { color:inherit; text-decoration:none; }
 :focus-visible { outline:2px solid var(--glow); outline-offset:2px; }
-h1, h2, h3, h4 { font-weight:500; letter-spacing:-.025em; }
+h1, h2, h3, h4 { font-weight:500; letter-spacing:var(--snug); }
+h1 { font:var(--t-display); letter-spacing:var(--tight); }
 p { color:var(--muted); }
 .wrap, .frame { width:var(--frame); margin-inline:auto; }
 
@@ -56,10 +72,9 @@ p { color:var(--muted); }
 .block::before { content:""; display:block; height:var(--gap); margin-inline:var(--edge); border-block:1px solid var(--line); background:var(--stripes); }
 .block { margin-top:-1px; }
 
-/* section का सिरा: heading, फिर mono में एक लाइन; इनके बीच कोई अलग करने वाली लाइन नहीं */
-.sec h2 { padding-top:28px; font-size:28px; line-height:34px; letter-spacing:-.03em; text-wrap:balance; }
-.sec .lead { padding:8px 0 10px; color:var(--faint); font:400 14px/22px var(--mono); text-wrap:pretty; }
-@media (min-width:768px) { .sec h2 { font-size:30px; line-height:36px; } }
+/* section का सिरा: heading, फिर एक लाइन की बात, hero जैसी ही; इनके बीच कोई अलग करने वाली लाइन नहीं */
+.sec h2 { padding-top:28px; font:var(--t-title); letter-spacing:var(--tight); text-wrap:balance; }
+.sec .lead { padding:8px 0 10px; font:var(--t-lead); text-wrap:pretty; }
 
 .btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; height:40px; padding:0 20px; border:1px solid var(--btn); border-radius:99px; background:var(--btn); color:var(--bg); font-size:14px; font-weight:500; white-space:nowrap; transition:background .15s, border-color .15s; }
 .btn:hover { background:var(--btn-hover); }
@@ -74,28 +89,21 @@ p { color:var(--muted); }
 .drawing :is(.face, .hatch) { fill:var(--bg); }
 .drawing .thin { stroke:var(--draw); }
 .drawing .hot { fill:var(--accent); stroke:var(--accent); }
-.drawing .climber .hot { fill:var(--accent); stroke:var(--bg); }
 .drawing .guide { stroke:var(--line); stroke-dasharray:4 4; }
 .drawing .weave { stroke:var(--weave); }
 
-/* photos काली-सफ़ेद, mouse लाने पर रंगीन */
-.avatar { flex:none; width:36px; height:36px; border-radius:50%; object-fit:cover; filter:grayscale(1); transition:filter .2s; }
-figure:hover .avatar { filter:none; }
+/* photos हमेशा काली-सफ़ेद */
+.avatar { flex:none; width:36px; height:36px; border-radius:50%; object-fit:cover; filter:grayscale(1); }
 figcaption { display:flex; align-items:center; gap:12px; font-size:14px; line-height:20px; }
 figcaption :is(a, b) { color:var(--text); font-weight:500; }
 figcaption a:hover { text-decoration:underline; text-underline-offset:4px; }
-figcaption small { display:block; color:var(--faint); font-size:13px; line-height:18px; }
+figcaption small { display:block; color:var(--faint); font:var(--t-small); }
 
 /* navbar */
-.topbar { position:sticky; z-index:30; top:0; display:flex; align-items:center; gap:4px; height:var(--bar); }
+.topbar { position:relative; z-index:30; display:flex; align-items:center; gap:4px; height:var(--bar); }
 .topbar::before { content:""; position:absolute; z-index:-1; inset:0 var(--edge); background:var(--bg); border-bottom:1px solid var(--line); }
 .logo { font-family:"Cal Sans", var(--sans); font-weight:400; font-size:22px; line-height:1; }
-.theme { display:grid; place-items:center; width:40px; height:40px; margin-left:auto; border:0; background:none; color:var(--text); cursor:pointer; }
-.theme svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.5; }
-.theme svg path { fill:currentColor; stroke:none; }
-.theme:hover svg { transform:rotate(180deg); }
-.theme svg { transition:transform .3s; }
-.menu { display:grid; place-content:center; gap:6px; width:40px; height:40px; margin-right:-10px; border:0; background:none; cursor:pointer; }
+.menu { display:grid; place-content:center; gap:6px; width:40px; height:40px; margin:0 -10px 0 auto; border:0; background:none; cursor:pointer; }
 .menu i { width:18px; height:1.5px; background:var(--text); transition:transform .2s; }
 .menu[aria-expanded=true] i:first-child { transform:translateY(3.75px) rotate(45deg); }
 .menu[aria-expanded=true] i:last-child { transform:translateY(-3.75px) rotate(-45deg); }
@@ -115,9 +123,8 @@ figcaption small { display:block; color:var(--faint); font-size:13px; line-heigh
 .drop button[aria-expanded=true] + .drop-list { display:grid; }
 @media (min-width:768px) {
   .menu { display:none; }
-  .theme { order:3; margin:0 -12px 0 8px; }
   .menu-links, .menu[aria-expanded=true] + .menu-links { position:static; display:flex; flex:1; align-items:center; justify-content:flex-end; gap:24px; margin:0; padding:0; border:0; background:none; }
-  .menu-links .login { height:32px; margin:0; font-size:13px; }
+  .menu-links .login { height:32px; margin:0; }
   .drop { position:relative; }
   .drop button svg { display:none; } /* तीर सिर्फ़ मोबाइल menu में */
   /* ऊपर की खाली जगह डिब्बे का हिस्सा है, ताकि mouse नीचे लाते समय सूची बंद न हो */
@@ -129,16 +136,18 @@ figcaption small { display:block; color:var(--faint); font-size:13px; line-heigh
 }
 
 /* FAQ: laptop पर दो column, सवालों के बीच जगह; खुलने वाले सवाल के आगे तीर */
-.faq-mail { padding:8px 0 0; color:var(--faint); font:400 14px/22px var(--mono); }
-.faq-mail a { color:var(--accent-ink); }
+.faq-mail { padding:8px 0 0; font:var(--t-lead); }
+.faq-mail a { color:var(--accent-ink); white-space:nowrap; }
 .faq-mail a:hover { text-decoration:underline; text-underline-offset:4px; }
-.faq-list { padding-block:20px 32px; }
-summary { cursor:pointer; list-style:none; position:relative; padding:8px 0 8px 24px; font-size:16px; font-weight:500; line-height:24px; }
+.faq-list { padding-block:20px 36px; }
+/* सवालों के बीच वही dashed लाइन जो testimonials के बीच है */
+details:not(:last-child) { border-bottom:1px dashed var(--line); }
+summary { cursor:pointer; list-style:none; position:relative; padding:14px 0 14px 24px; font:var(--t-strong); }
 summary::-webkit-details-marker { display:none; }
-summary::before { content:""; position:absolute; top:17px; left:2px; width:6px; height:6px; border:solid var(--faint); border-width:0 1.5px 1.5px 0; transform:rotate(-45deg); transition:transform .2s, border-color .2s; }
+summary::before { content:""; position:absolute; top:22px; left:2px; width:6px; height:6px; border:solid var(--faint); border-width:0 1.5px 1.5px 0; transform:rotate(-45deg); transition:transform .2s, border-color .2s; }
 details[open] summary::before { transform:rotate(45deg); border-color:var(--accent); }
 summary:hover { text-decoration:underline; text-decoration-color:var(--outline); text-underline-offset:5px; }
-details p { max-width:640px; padding:2px 0 14px 24px; text-wrap:pretty; }
+details p { max-width:640px; padding:0 0 20px 24px; text-wrap:pretty; }
 details p a { color:var(--text); text-decoration:underline; text-decoration-color:var(--outline); text-underline-offset:4px; }
 
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }

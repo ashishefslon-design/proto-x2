@@ -1,0 +1,46 @@
+---
+// "Meet your mentor": photo और परिचय; सारी जानकारी ashishshukla.dev के home page से
+const facts = [
+  ['Mentored', '15,700+ developers'],
+  ['Previously at', 'AICRA, Lido Learning'],
+];
+---
+
+<section class="wrap block" id="mentor">
+  <div class="sec">
+    <h2>Meet your mentor</h2>
+    <p class="lead">A software engineer turned full-time mentor.</p>
+  </div>
+  <div class="who">
+    <img src="/assets/img/ashish-mentor.webp" alt="Ashish Shukla smiling at his desk" width="1448" height="1086" loading="lazy" />
+    <div class="bio">
+      <h3>Ashish Shukla</h3>
+      <p>I help developers move into their next role with a step by step roadmap, mentorship and interview focused practice.</p>
+      <p>After working at AICRA and Lido Learning, I realised most developers stay stuck not because they lack ability, but because they lack the right roadmap.</p>
+      <dl>
+        {facts.map(([name, value]) => <div><dt>{name}</dt><dd>{value}</dd></div>)}
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .who { display:grid; gap:24px; padding:28px 0 36px; }
+  /* photo color में, क्योंकि चेहरा बड़ा है; crop में चेहरा बीच में रहे */
+  img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; object-position:22% 50%; }
+  .bio { display:flex; flex-direction:column; }
+  h3 { font:var(--t-head); }
+  .bio p { margin-top:12px; text-wrap:pretty; }
+  dl { margin-top:24px; }
+  /* salary वाले हिस्से जैसी: नाम, बिंदुओं की लाइन, जानकारी */
+  dl div { display:flex; align-items:baseline; gap:12px; padding-block:10px; }
+  dl div::before { content:""; order:1; flex:1; border-bottom:1px dashed var(--outline); }
+  dt { color:var(--muted); }
+  dd { order:2; margin:0; color:var(--text); font:var(--t-strong); }
+  @media (min-width:768px) {
+    .who { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:40px; }
+    img { aspect-ratio:1; }
+    dl { margin-top:auto; }
+    dl div:last-child { padding-bottom:0; }
+  }
+</style>

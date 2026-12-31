@@ -39,12 +39,11 @@ const list = names.map((name: string) => all.find((c) => c.name === name));
 <style>
   .people { display:grid; gap:32px; padding:24px 0 32px; }
   .thumb { position:relative; display:block; margin-top:14px; }
-  .thumb img { display:block; width:100%; height:auto; aspect-ratio:16/9; border-radius:var(--round); object-fit:cover; filter:grayscale(1); transition:filter .2s; }
-  figure:hover .thumb img { filter:none; }
+  .thumb img { display:block; width:100%; height:auto; aspect-ratio:16/9; border-radius:var(--round); object-fit:cover; filter:grayscale(1); }
   .play { position:absolute; inset:0; margin:auto; width:48px; height:48px; border-radius:50%; background:var(--btn); }
   .play::after { content:""; position:absolute; top:15px; left:19px; border-block:9px solid transparent; border-left:14px solid var(--bg); }
-  .result { margin-top:14px; color:var(--text); font-size:40px; font-weight:500; line-height:44px; letter-spacing:-.045em; }
+  .result { margin-top:14px; color:var(--text); font:var(--t-title); letter-spacing:var(--tight); }
   .result + p { margin-top:4px; }
-  blockquote { margin-top:14px; color:var(--quote); font:400 18px/27px var(--serif); text-wrap:pretty; }
+  blockquote { margin-top:14px; color:var(--quote); font:var(--t-quote); text-wrap:pretty; }
   @media (min-width:640px) { .people { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:36px 40px; } }
 </style>

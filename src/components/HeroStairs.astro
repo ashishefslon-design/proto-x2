@@ -1,30 +1,32 @@
 ---
-// हीरो की line drawing: career की सीढ़ी। हर कदम का नाम mentorship का असली हिस्सा है (Pricing की "What is included" list से)
+// हीरो की line drawing: career की सीढ़ी, जिस पर छोटा pixel robot चढ़ता है। हर कदम पर वह कुछ अलग करता है (pose)
 import { iso, type Pt } from '../data/iso';
 
-const steps = ['Onboarding', 'Curriculum', 'Code reviews', 'Mock interviews', 'Referrals'];
-const u = 53, deep = 1.1, wide = 2.2, rise = 0.42, n = steps.length;
+const steps = ['Onboarding', 'Upskilling', 'Interview prep', 'Referrals'];
+const poses = ['hello', 'code', 'talk', 'win'];
+const u = 41, deep = 1, wide = 2.2, rise = 0.8, n = steps.length;
 const { p, box, line, view } = iso(u);
 
 const front = (k: number) => (n - k) * deep;
 // पीछे वाला (सबसे ऊँचा) कदम पहले बनता है
 const blocks = steps.map((_, k) => k).reverse().flatMap((k) => box(0, wide, front(k) - deep, front(k), 0, (k + 1) * rise));
 const top = n * rise;
-const pole = line([0.35, 0.3, top], [0.35, 0.3, top + 1.15]);
-const tip = p(0.35, 0.3, top + 1.15);
+const pole = line([1.7, 0.2, top], [1.7, 0.2, top + 1.15]);
+const tip = p(1.7, 0.2, top + 1.15);
 const v = view();
 
 const corners = steps.map((name, k) => ({ name, at: p(0, front(k), (k + 1) * rise) }));
 // 30° की लंबी guide लाइनें, drawing के कोनों से दोनों तरफ़
 const long = ([x, y]: Pt, way: 1 | -1) => `M${x - 1732} ${y - 1000 * way}L${x + 1732} ${y + 1000 * way}`;
 const guides = [long(p(0, front(0)), 1), long(p(wide, front(0)), -1), long(p(wide, 0), 1), long(p(0, 0, top), -1)];
-// छोटा डिब्बा जो एक-एक कदम चढ़ता है
-const y0 = front(0) - 0.8;
-const cube = box(0.95, 1.45, y0, y0 + 0.5, rise, rise + 0.5, 'hot');
-const move = `--dx:${(deep * 0.866 * u).toFixed(1)}px; --dy:${(-(deep / 2 + rise) * u).toFixed(1)}px`;
+// robot के पैर पहले कदम पर कहाँ हैं; cell = उसका एक pixel
+const cell = 2.7;
+const [fx, fy] = p(0.7, front(0) - deep / 2, rise);
+// JS के लिए, सब पहले कदम से नापा हुआ: एक कदम की दूरी, कदम के बीच से उसकी दीवार तक (आधी गहराई), और robot की ऊँचाई
+const spots = { fx, fy, floor: v.y + v.h, dx: deep * 0.866 * u, dy: -(deep / 2 + rise) * u, tall: 10 * cell };
 ---
 
-<svg class="drawing stairs" viewBox={`${v.x} ${v.y} ${v.w} ${v.h}`} width={Math.round(v.w)} height={Math.round(v.h)} aria-hidden="true">
+<svg class="drawing stairs" id="stairs" data-pose="hello" data-spots={JSON.stringify(spots)} viewBox={`${v.x} ${v.y} ${v.w} ${v.h}`} width={Math.round(v.w)} height={Math.round(v.h)} aria-hidden="true">
   <defs><pattern id="hatch-stairs" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path class="weave" d="M0 0V7" /></pattern></defs>
   {guides.map((d) => <path class="guide" d={d} />)}
   {blocks.map((s) => (
@@ -34,18 +36,124 @@ const move = `--dx:${(deep * 0.866 * u).toFixed(1)}px; --dy:${(-(deep / 2 + rise
     </>
   ))}
   <path class="pole" d={pole} />
-  <path class="flag" d={`M${tip[0]} ${tip[1]}h30l-8 9 8 9h-30Z`} />
-  <g class="climber" style={move}>{cube.map((s) => <path class={s.kind} d={s.d} />)}</g>
+  <path class="flag" d={`M${tip[0]} ${tip[1]}h24l-7 7 7 7h-24Z`} />
   <g class="names">
-    {corners.map(({ name, at: [x, y] }) => (
-      <>
+    {corners.map(({ name, at: [x, y] }, k) => (
+      <g class:list={{ on: k === 0 }} data-pose={poses[k]}>
         <path d={`M${x} ${y}H${x - 36}`} />
         <circle cx={x} cy={y} r="2" />
         <text x={x - 44} y={y + 4}>{name}</text>
-      </>
+      </g>
     ))}
   </g>
+  {/* robot: data-pose बताता है कि अभी क्या कर रहा है; सारी चीज़ें यहीं हैं, pose के हिसाब से दिखती हैं */}
+  <g class="climber"><g class="hop">
+    <svg class="bot" x={fx - 6 * cell} y={fy - 10 * cell} width={12 * cell} height={10 * cell} viewBox="0 0 12 10" overflow="visible" shape-rendering="crispEdges">
+      <path class="ink prop ask" d="M4 -8H8V-5H6V-4H5V-6H7V-7H4ZM5 -3H6V-2H5Z" />
+      <path class="shell prop huff" d="M3 -7H4V-4H3ZM3 -3H4V-2H3ZM8 -7H9V-4H8ZM8 -3H9V-2H8Z" />
+      <path class="ink prop doze" d="M4 -5H9V-4H8V-3H7V-2H6V-1H9V0H4V-1H5V-2H6V-3H7V-4H4Z" />
+      <g class="prop desk">
+        <path class="wood" d="M12 7H21V8H20V10H19V8H14V10H13V8H12Z" />
+        <path class="ink" d="M18 4H19V2H20V5H19V6H18ZM13 6H19V7H13Z" />
+      </g>
+      <g class="prop chat"><path class="ink" d="M13 0H21V5H16V6H15V5H13Z" /><rect x="15" y="2" width="1" height="1" /><rect x="17" y="2" width="1" height="1" /><rect x="19" y="2" width="1" height="1" /></g>
+      <g class="figure">
+        <rect class="shell leg" x="3" y="8" width="2" height="2" /><rect class="shell leg" x="7" y="8" width="2" height="2" />
+        <path class="shell" d="M5 0H7V1H11V8H1V1H5Z" />
+        <g class="look"><g class="eyes"><rect x="5" y="3" width="1" height="2" /><rect x="8" y="3" width="1" height="2" /></g></g>
+        <rect class="shell arm back" x="0" y="4" width="1" height="2" /><rect class="shell arm front" x="11" y="4" width="1" height="2" />
+        <rect class="shell prop reach" x="11" y="5" width="4" height="1" />
+      </g>
+    </svg>
+  </g></g>
 </svg>
+
+<script>
+  // कहानी: पहले नीचे confused होकर भटकता है, फिर mentorship के चार कदम चढ़ता है, हर कदम का किनारा पकड़कर, लटककर, धीरे-धीरे खिसकता हुआ; ऊपर झंडे के पास जश्न
+  const stairs = document.querySelector<SVGSVGElement>('#stairs');
+  if (stairs && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const names = [...stairs.querySelectorAll<SVGGElement>('.names g')], bot = stairs.querySelector<SVGGElement>('.climber')!;
+    const spot = JSON.parse(stairs.dataset.spots!) as Record<'fx' | 'fy' | 'floor' | 'dx' | 'dy' | 'tall', number>;
+    let seen = false, wake = () => {}, x = 0;
+
+    // दिख नहीं रहा तो अगली हरकत से पहले रुका रहता है
+    const rest = async (ms: number) => {
+      await new Promise((done) => setTimeout(done, ms));
+      if (!seen) await new Promise<void>((done) => { wake = done; });
+    };
+    const act = (pose: string, ms: number) => { stairs.dataset.pose = pose; return rest(ms); };
+    const put = (toX: number, toY: number, ms = 0, ease = 'linear') => {
+      stairs.dataset.face = toX < x ? 'left' : 'right';
+      bot.style.transition = ms ? `transform ${ms}ms ${ease}` : 'none';
+      bot.style.transform = `translate(${toX}px, ${toY}px)`;
+      x = toX;
+    };
+    const walk = (toX: number, toY: number) => { const ms = Math.max(350, Math.abs(toX - x) * 11); put(toX, toY, ms); return act('walk', ms); };
+    // अगले कदम पर चढ़ना: दीवार तक जाना, उछलकर किनारा पकड़ना, लटकना, फिसलते-संभलते ऊपर खिसकना, फिर कदम के बीच में आना
+    const climb = async (step: number, ground: number) => {
+      const wall = -spot.dy - spot.dx / 1.732; // एक कदम की ऊँचाई
+      const midX = step * spot.dx, midY = step * spot.dy;                       // इस कदम का बीच
+      const edgeX = midX - spot.dx / 2, edgeY = midY + spot.dx / 2 / 1.732;      // इसका सामने वाला किनारा
+      await walk(edgeX, step ? edgeY + wall : Math.max(ground, edgeY + wall)); // सीढ़ी ज़मीन से नीचे हो तो उसकी जड़ तक उतरता है
+      const hang = edgeY + spot.tall * 0.95, slide = async (part: number, ms: number) => { put(edgeX, hang + (edgeY - hang) * part, ms, 'ease-in-out'); await act('pull', ms); };
+      stairs.dataset.face = 'right';
+      put(edgeX, hang, 320, 'cubic-bezier(.2, .8, .4, 1)');
+      await act('grab', 320);
+      await act('hang', 800);
+      await slide(0.35, 420);
+      await slide(0.22, 220);
+      await slide(0.7, 480);
+      await slide(1, 420);
+      await walk(midX, midY);
+    };
+    const mark = (at: number) => names.forEach((el, i) => el.classList.toggle('on', i === at));
+
+    const story = async () => {
+      for (;;) {
+        // ज़मीन = heading के ठीक ऊपर (--lift से थोड़ा ऊपर या नीचे); बाईं हद screen की चौड़ाई से
+        const box = stairs.getBoundingClientRect(), area = stairs.closest('.frame')!.getBoundingClientRect(), k = box.height / stairs.viewBox.baseVal.height;
+        const lift = parseFloat(getComputedStyle(stairs).getPropertyValue('--lift')) || 0;
+        const ground = spot.floor + (area.bottom - lift - box.bottom) / k - spot.fy;
+        const near = stairs.viewBox.baseVal.x - 30 - spot.fx, far = Math.max(stairs.viewBox.baseVal.x - (box.left - area.left) / k + 24 - spot.fx, near - 230);
+        const at = (part: number) => near + (far - near) * part;
+
+        mark(-1);
+        put(at(0.55), ground);
+        stairs.classList.remove('gone');
+        await act('ask', 1500);
+        await walk(at(1), ground);
+        await act('ask', 1100);
+        await walk(at(0.5), ground); // इससे दाईं ओर "!!" Onboarding के नाम से टकराता है
+        await act('code', 2400); // अकेले code करता है, बात नहीं बनती, चिढ़ जाता है
+        await act('huff', 1500);
+        await walk(at(0.85), ground);
+        await act('doze', 2400);
+
+        for (let i = 0; i < names.length; i++) {
+          await climb(i, ground);
+          mark(i);
+          if (i === 0) await act('ask', 700); // अभी थोड़ा confused, फिर बात समझ आती है
+          await act(names[i].dataset.pose!, i === names.length - 1 ? 3200 : 2000);
+        }
+        // job मिल गई: सबसे ऊपर के किनारे पर पैर लटकाकर थोड़ी देर बैठता है
+        const end = names.length - 1, edgeX = end * spot.dx - spot.dx / 2, edgeY = end * spot.dy + spot.dx / 2 / 1.732;
+        await walk(edgeX, edgeY);
+        put(edgeX, edgeY + spot.tall * 0.2, 250, 'ease-out');
+        stairs.dataset.face = 'right';
+        await act('sit', 3800);
+        stairs.classList.add('gone');
+        await rest(350);
+      }
+    };
+    let started = false;
+    new IntersectionObserver(([e]) => {
+      seen = e.isIntersecting;
+      if (!seen) return;
+      wake();
+      if (!started) { started = true; story(); }
+    }).observe(stairs);
+  }
+</script>
 
 <style>
   .stairs { overflow:visible; }
@@ -53,18 +161,75 @@ const move = `--dx:${(deep * 0.866 * u).toFixed(1)}px; --dy:${(-(deep / 2 + rise
   .flag { fill:var(--accent); stroke:none; }
   .names path { stroke:var(--draw); }
   .names circle { fill:var(--text); stroke:none; }
-  .names text { fill:var(--faint); stroke:none; font:400 12px/1 var(--mono); text-anchor:end; }
+  .names text { transition:fill .2s; fill:var(--faint); stroke:none; font:400 12px/1 var(--mono); text-anchor:end; }
+  .names .on text { fill:var(--text); }
+  .names .on circle { fill:var(--accent); }
   @media (max-width:767px) { .names { display:none; } }
 
-  .climber { animation:climb 11s cubic-bezier(.5, 0, .2, 1) infinite; }
-  @keyframes climb {
-    0% { opacity:0; transform:none; }
-    3%, 15% { opacity:1; transform:none; }
-    20%, 33% { transform:translate(var(--dx), var(--dy)); }
-    38%, 51% { transform:translate(calc(2 * var(--dx)), calc(2 * var(--dy))); }
-    56%, 69% { transform:translate(calc(3 * var(--dx)), calc(3 * var(--dy))); }
-    74%, 95% { opacity:1; transform:translate(calc(4 * var(--dx)), calc(4 * var(--dy))); }
-    100% { opacity:0; transform:translate(calc(4 * var(--dx)), calc(4 * var(--dy))); }
-  }
-  @media (prefers-reduced-motion:reduce) { .climber { animation:none; } }
+  .hop { transition:opacity .3s; }
+  .gone .hop { opacity:0; }
+  .bot { stroke:none; }
+  .shell { fill:var(--accent); }
+  .ink { fill:var(--text); }
+  .wood { fill:var(--outline); }
+  .eyes { fill:#0e0e0e; transform-box:fill-box; transform-origin:center; animation:blink 3.6s steps(1) infinite; }
+  @keyframes blink { 92% { transform:scaleY(.3); } 96%, 100% { transform:none; } }
+  .figure { transform-origin:6px 10px; }
+  .prop { opacity:0; }
+
+  /* चलना और कूदना */
+  [data-pose=walk] .leg { animation:stride .3s steps(1) infinite; }
+  [data-pose=walk] .leg:nth-child(2) { animation-delay:-.15s; }
+  @keyframes stride { 0% { transform:translateY(-1px); } 50% { transform:none; } }
+  [data-face=left][data-pose=walk] .look { transform:translateX(-2px); }
+  /* किनारा पकड़ना, लटकना, खिसककर चढ़ना: हाथ सिर के ऊपर */
+  :is([data-pose=grab], [data-pose=hang]) .arm { transform:translateY(-4px); }
+  [data-pose=hang] .leg { animation:kick .4s steps(1) infinite; }
+  [data-pose=hang] .leg:nth-child(2) { animation-delay:-.2s; }
+  @keyframes kick { 0% { transform:translate(-1px, -.5px); } 50% { transform:translate(1px, 0); } }
+  [data-pose=hang] .figure { transform-origin:6px 0; animation:dangle .8s ease-in-out infinite alternate; }
+  @keyframes dangle { from { transform:rotate(-6deg); } to { transform:rotate(6deg); } }
+  [data-pose=pull] .arm { transform:translateY(-2px); }
+  [data-pose=pull] .leg { animation:stride .24s steps(1) infinite; }
+  [data-pose=pull] .leg:nth-child(2) { animation-delay:-.12s; }
+  [data-pose=pull] .eyes { animation:none; transform:scaleY(.5); }
+
+  /* नीचे: confused, चिढ़ा हुआ, लेटा हुआ */
+  [data-pose=ask] .ask, [data-pose=huff] .huff, [data-pose=doze] .doze, [data-pose=code] :is(.desk, .reach), [data-pose=talk] .chat { opacity:1; }
+  [data-pose=ask] .look { animation:glance 1s steps(1) infinite; }
+  @keyframes glance { 0% { transform:translateX(-2px); } 50% { transform:translateX(1px); } }
+  [data-pose=huff] .figure { animation:shake .16s steps(1) infinite; }
+  @keyframes shake { 0% { transform:translateX(-.5px); } 50% { transform:translateX(.5px); } }
+  [data-pose=huff] .eyes { animation:none; transform:scaleY(.5); }
+  [data-pose=huff] .arm { animation:type .16s steps(1) infinite; transform:translateY(-2px); }
+  [data-pose=doze] .figure { transform:translateY(-5px) rotate(-90deg); }
+  [data-pose=doze] .back { opacity:0; }
+  [data-pose=doze] .eyes { animation:none; transform:scaleY(.25); }
+  [data-pose=doze] .doze { animation:doze 1.2s ease-out infinite; }
+  @keyframes doze { 0% { opacity:0; transform:translate(2px, 1px); } 40% { opacity:1; } 100% { opacity:0; transform:translate(6px, -7px); } }
+
+  /* सीढ़ियाँ: hello, laptop, बातचीत */
+  [data-pose=hello] .front { animation:hello .5s steps(1) infinite; }
+  @keyframes hello { 0% { transform:translateY(-2px); } 50% { transform:translateY(-4px); } }
+  [data-pose=code] .front { opacity:0; }
+  [data-pose=code] .reach { animation:type .3s steps(1) infinite; }
+  @keyframes type { 50% { transform:translateY(-.5px); } }
+  .chat rect { fill:var(--bg); animation:dot 1.2s steps(1) infinite; }
+  .chat rect:nth-of-type(2) { animation-delay:.2s; }
+  .chat rect:nth-of-type(3) { animation-delay:.4s; }
+  @keyframes dot { 0% { opacity:1; } 50% { opacity:.3; } }
+
+  /* सबसे ऊपर: झंडे के पास जश्न */
+  [data-pose=win] .arm { transform:translateY(-4px); }
+  [data-pose=win] .hop { animation:cheer .6s ease-in-out infinite; }
+  @keyframes cheer { 50% { transform:translateY(-4px); } }
+  /* किनारे पर बैठा: पैर नीचे लटकते और झूलते हुए */
+  [data-pose=sit] .leg { transform-origin:0 8px; animation:swing 1s ease-in-out infinite alternate; }
+  [data-pose=sit] .leg:nth-child(2) { animation-direction:alternate-reverse; }
+  @keyframes swing { from { transform:translateX(-.6px) scaleY(1.2); } to { transform:translateX(.6px) scaleY(1.7); } }
+  [data-pose=sit] .arm { transform:translateY(2px); }
+  .flag { transform-box:fill-box; transform-origin:0 50%; }
+  [data-pose=win] .flag { animation:wave .9s ease-in-out infinite; }
+  @keyframes wave { 30% { transform:skewY(-8deg) scaleX(.92); } 70% { transform:skewY(7deg) scaleX(.95); } }
+  @media (prefers-reduced-motion:reduce) { .climber * { animation:none !important; } }
 </style>

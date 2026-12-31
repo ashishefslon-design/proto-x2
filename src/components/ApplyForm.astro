@@ -109,7 +109,7 @@ const { campaign, back = false } = Astro.props;
 <style>
   @keyframes arrive { from { opacity:0; filter:blur(6px); } }
   .top { position:relative; display:flex; justify-content:space-between; min-height:20px; color:var(--faint); font-size:13px; line-height:20px; }
-  .ask { margin-top:14px; color:var(--text); font-size:18px; font-weight:500; line-height:1.35; letter-spacing:-.01em; }
+  .ask { margin-top:14px; color:var(--text); font-size:18px; font-weight:500; line-height:1.35; letter-spacing:var(--snug); }
   .why { margin-top:4px; color:var(--faint); font-size:14px; line-height:20px; text-wrap:pretty; }
   .back { padding:0; border:0; background:none; color:inherit; font:inherit; cursor:pointer; }
   .back:hover { color:var(--text); }

@@ -1,56 +1,64 @@
 ---
 import Faq from '../components/Faq.astro';
-import HeroNotch from '../components/HeroNotch.astro';
 import HeroStairs from '../components/HeroStairs.astro';
 import Layout from '../components/Layout.astro';
 import Button from '../components/Button.astro';
 import SalarySlider from '../components/SalarySlider.astro';
 import HowItWorks from '../components/HowItWorks.astro';
 import StudentWall from '../components/StudentWall.astro';
-import { applyUrl } from '../data/site';
+import Mentored from '../components/Mentored.astro';
+import Tracks from '../components/Tracks.astro';
+import { CALL_PRICE, applyUrl } from '../data/site';
 ---
 
 <Layout title="CodeKaro: 1-on-1 Developer Mentorship" description="1-on-1 mentorship in Frontend, Backend and GenAI with placement assistance.">
-  <section class="frame">
-    <div class="draw x">
-      <div class="sky"><div class="frame"><HeroStairs /></div></div>
-      <HeroNotch />
-    </div>
+  <section class="frame hero">
+    <div class="sky"><div class="frame"><HeroStairs /></div></div>
+    <Mentored />
     <h1>Get the tech career you deserve faster with personalized mentorship</h1>
     <div class="pitch">
-      <p>Learn 1-on-1 in Frontend, Backend or GenAI, get your work reviewed by a mentor, and prepare for interviews with placement assistance.</p>
+      <p>Prepare without quitting your job. Your personal mentor builds a plan around your level and hours, reviews your work <span>1-on-1</span>, and gets you ready for interviews.</p>
       <div class="actions">
-        <Button href={applyUrl('home_page', 'hero')}>Book a 1-on-1 call <span aria-hidden="true">→</span></Button>
-        <a class="btn line" href="#feedback">Read student stories <span aria-hidden="true">→</span></a>
+        <Button href={applyUrl('home_page', 'hero')}>Book your 30-minute call <span aria-hidden="true">→</span></Button>
+        <small>{CALL_PRICE} for the 1-on-1 call</small>
       </div>
     </div>
   </section>
 
-  {/* क्रम: आगे क्या होगा, सबूत, salary, बचे सवाल */}
-  <HowItWorks />
-
-  <StudentWall />
-  <SalarySlider />
-
-  <Faq />
+  {/* क्रम: कौन सी mentorship, सबूत, आगे क्या होगा, salary, बचे सवाल। components/Mentor.astro (Meet your mentor) अभी छिपा है */}
+  <div class="flow">
+    <Tracks />
+    <StudentWall />
+    <HowItWorks />
+    <SalarySlider />
+    <Faq />
+  </div>
 </Layout>
 
 <style>
-  /* हीरो: ऊपर सीढ़ी की drawing और tab, फिर title, फिर बात और बटन */
-  .draw { height:330px; padding-top:20px; }
-  .sky { position:absolute; inset:0 var(--edge); overflow:hidden; }
-  .sky .frame { position:relative; height:100%; }
-  .sky :global(.stairs) { position:absolute; right:0; bottom:20px; width:auto; height:222px; }
-  h1 { padding:16px 0 0; font-size:clamp(28px, 8vw, 45px); line-height:1.1; letter-spacing:-.04em; text-wrap:balance; }
+  /* हीरो: ऊपर सीढ़ी चढ़ता robot, फिर कितनों को mentor किया, title, फिर बात और बटन। ऊँचाई कम रखी है ताकि laptop पर बटन बिना scroll के दिखें */
+  /* .sky पूरे हीरो के पीछे है, ताकि dashed लाइनें बटनों के नीचे तक जाएँ; सीढ़ी और robot ऊपर के --draw-h वाले हिस्से में */
+  .hero { --draw-h:200px; position:relative; isolation:isolate; padding-top:calc(var(--draw-h) + 14px); }
+  .sky { position:absolute; z-index:-1; inset:0 var(--edge); overflow:hidden; }
+  .sky .frame { position:relative; height:var(--draw-h); }
+  .sky :global(.stairs) { position:absolute; right:0; bottom:14px; width:auto; height:166px; }
+  /* चौड़ाई इतनी कि laptop पर दो लाइन बनें और title सीढ़ी के नीचे न जाए */
+  h1 { max-width:640px; padding:16px 0 0; text-wrap:balance; }
   .pitch { display:grid; gap:20px; padding:16px 0 28px; }
-  .pitch p { max-width:560px; font-size:16px; line-height:1.55; text-wrap:pretty; }
-  .actions { display:flex; flex-wrap:wrap; gap:8px; }
-  .actions :global(.btn) { height:44px; }
-  @media (max-width:479px) { .actions :global(.btn) { width:100%; } }
+  .pitch p { max-width:560px; font:var(--t-lead); text-wrap:pretty; }
+  .pitch p span { white-space:nowrap; }
+  .actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; }
+  .actions small { color:var(--faint); font:var(--t-small); }
+  .actions :global(.btn) { height:52px; padding-inline:28px; font-size:16px; }
+  /* mentorship, तरीका और students की बातें एक ही हिस्सा हैं: इनके बीच धारियों की पट्टी नहीं, सिर्फ़ खाली जगह */
+  .flow > :global(:is(#how, #feedback))::before { height:28px; border:0; background:none; }
+  @media (min-width:768px) { .flow > :global(:is(#how, #feedback))::before { height:52px; } }
+  @media (max-width:479px) { .actions :global(.btn), .actions small { width:100%; text-align:center; } }
   @media (min-width:768px) {
-    .draw { height:370px; padding-top:24px; }
-    .sky :global(.stairs) { bottom:22px; height:330px; }
-    h1 { padding-top:20px; }
+    .hero { --draw-h:290px; }
+    .sky :global(.stairs) { bottom:16px; height:260px; }
     .pitch { gap:24px; padding-block:18px 32px; }
   }
+  /* बड़ी screen पर heading के दाईं ओर जगह खाली है: सीढ़ी वहाँ तक नीचे आती है, robot card के दाईं ओर, title के ठीक ऊपर चलता है (--lift) */
+  @media (min-width:960px) { .hero { --draw-h:232px; } .sky :global(.stairs) { --lift:-50px; bottom:-68px; } }
 </style>

@@ -1,0 +1,52 @@
+---
+// Home: कौन सी mentorship चुननी है। पूरा card click होता है
+import TrackArt from './TrackArt.astro';
+import { applyUrl, details, programs } from '../data/site';
+
+const show = ['backend', 'genai'];
+const tracks = programs.filter((p) => show.includes(p.id)).map((p) => ({
+  ...p,
+  ...details[p.id],
+  // जिसका अपना page अभी नहीं बना, वह सीधे apply पर जाता है
+  link: p.more === '#' ? { href: applyUrl('home_page', 'tracks', p.id), text: 'Apply for mentorship' } : { href: p.more, text: 'See the mentorship' },
+}));
+---
+
+<section class="wrap block" id="mentorships">
+  <div class="sec">
+    <h2>Choose your mentorship</h2>
+    <p class="lead">Pick the role you want next. We build the curriculum around you.</p>
+  </div>
+  <ul class="tracks">
+    {tracks.map((t) => (
+      <li>
+        <div class="art"><TrackArt id={t.id} /></div>
+        <h3>{t.name}</h3>
+        <p>{t.title}. {t.sum}</p>
+        <a href={t.link.href} aria-label={`${t.link.text}: ${t.name}`}>{t.link.text} <span aria-hidden="true">→</span></a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .tracks { display:grid; gap:16px; padding:28px 0 36px; list-style:none; }
+  li { position:relative; display:flex; flex-direction:column; padding:20px 16px; border:1px solid var(--line); transition:border-color .15s; }
+  li:hover { border-color:var(--outline); }
+  .art { display:grid; place-items:center; height:200px; margin-bottom:20px; }
+  .art :global(svg) { width:auto; height:100%; }
+  h3 { font:var(--t-head); }
+  li p { margin:8px 0 16px; text-wrap:pretty; }
+  a { align-self:flex-start; margin-top:auto; font:500 14px/20px var(--sans); }
+  /* लिंक पूरे card पर फैला है */
+  a::after { content:""; position:absolute; inset:0; }
+  a:focus-visible { outline:0; }
+  a:focus-visible::after { outline:2px solid var(--glow); outline-offset:2px; }
+  a span { display:inline-block; margin-left:6px; transition:transform .2s; }
+  li:hover a span { transform:translateX(2px); }
+  @media (min-width:640px) {
+    .tracks { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+    li { padding:24px; }
+    .art { height:220px; margin-bottom:24px; }
+  }
+</style>

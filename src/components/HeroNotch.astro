@@ -120,7 +120,7 @@ const about: Record<string, string> = { frontend: 'React and production interfac
   .faces img { display:block; width:28px; height:28px; border:2px solid var(--bg); border-radius:50%; object-fit:cover; filter:grayscale(1); transition:filter .2s; }
   .pill:hover .faces img { filter:none; }
   .faces img + img { margin-left:-9px; }
-  .count { display:grid; place-items:center; width:24px; height:24px; border-radius:50%; background:var(--count); color:var(--muted); font:400 12px/1 var(--mono); transition:background .2s, color .2s; }
+  .count { display:grid; place-items:center; width:24px; height:24px; border-radius:50%; background:var(--count); color:var(--muted); font:400 13px/1 var(--mono); transition:background .2s, color .2s; }
   .pill:hover .count { background:var(--text); color:var(--bg); }
   .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 
@@ -129,7 +129,7 @@ const about: Record<string, string> = { frontend: 'React and production interfac
   .step:not([hidden]) { animation:arrive .35s both; }
   @keyframes arrive { from { opacity:0; filter:blur(6px); } }
   .top { display:flex; justify-content:space-between; color:var(--faint); font-size:13px; line-height:20px; }
-  .ask { margin-top:14px; color:var(--text); font-size:18px; font-weight:500; line-height:1.35; letter-spacing:-.015em; }
+  .ask { margin-top:14px; color:var(--text); font-size:18px; font-weight:500; line-height:1.35; letter-spacing:var(--snug); }
   .ask.first { margin-top:0; }
   .why { margin-top:4px; color:var(--faint); font-size:14px; line-height:20px; text-wrap:pretty; }
   .options { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:18px; }
