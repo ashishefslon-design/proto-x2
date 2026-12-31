@@ -1,7 +1,7 @@
 ---
 // home पर mentorship 3 steps में; पूरी जानकारी वाला bento (HowItWorks) course page पर है।
 // ढाँचा और तीर पुराने join-fsd page से
-import PixelButton from './PixelButton.astro';
+import Button from './Button.astro';
 import { applyUrl } from '../data/site';
 
 // हर text 2 लाइन में आना चाहिए, इसलिए करीब 60 अक्षर तक रखें
@@ -28,7 +28,7 @@ const arrow = ['m50.55 16.03-2.12-.364-2.132-.322a19 19 0 0 0-2.277-.228c-2.03-.
         </li>
       ))}
     </ol>
-    <div class="go"><PixelButton href={applyUrl('home_page', 'steps')}>Book a 1-on-1 call <span aria-hidden="true">→</span></PixelButton></div>
+    <div class="go"><Button href={applyUrl('home_page', 'steps')}>Book a 1-on-1 call <span aria-hidden="true">→</span></Button></div>
   </div>
 </section>
 

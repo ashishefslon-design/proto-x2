@@ -1,6 +1,6 @@
 ---
 // course page के सबसे आख़िर में pricing card। रकम data/site.ts के PRICE में है
-import PixelButton from './PixelButton.astro';
+import Button from './Button.astro';
 import { applyUrl, PRICE, WHATSAPP_URL } from '../data/site';
 const { name, program } = Astro.props;
 const rupees = (n: number) => `₹${n.toLocaleString('en-IN')}`;
@@ -23,36 +23,34 @@ const included = ['Onboarding on a 1-on-1 call', 'A curriculum made for you', 'C
         <div><dt>50% once you get placed</dt><dd>{rupees(PRICE / 2)}</dd></div>
       </dl>
       <div class="actions">
-        <PixelButton href={applyUrl(`${program}_page`, 'pricing', program)}>Apply for mentorship <span aria-hidden="true">→</span></PixelButton>
+        <Button href={applyUrl(`${program}_page`, 'pricing', program)}>Apply for mentorship <span aria-hidden="true">→</span></Button>
         <a class="btn line" href={WHATSAPP_URL} target="_blank" rel="noopener">Ask on WhatsApp</a>
       </div>
     </div>
     <div class="half">
-      <h3>What is included</h3>
+      <h3>The fee covers</h3>
       <ul>{included.map((text) => <li>{text}</li>)}</ul>
     </div>
   </div>
 </section>
 
 <style>
-  .card { display:grid; }
-  .half { padding:24px var(--pad); }
-  .half + .half { border-top:1px solid var(--line); }
+  .card { display:grid; gap:28px; margin-block:28px 36px; padding:24px 20px; border:1px dashed var(--outline); border-radius:20px; }
   .price { color:var(--text); font-size:48px; font-weight:500; line-height:52px; letter-spacing:-.045em; font-variant-numeric:tabular-nums; }
   .tax { margin-top:4px; color:var(--faint); font:400 13px/20px var(--mono); }
-  dl { display:grid; gap:10px; margin-top:24px; }
+  dl { display:grid; gap:10px; margin-top:22px; }
   /* नाम और रकम के बीच बिंदुओं की लाइन */
   dl > div { display:flex; align-items:baseline; gap:10px; }
   dl > div::before { content:""; order:1; flex:1; border-bottom:1px dashed var(--outline); }
   dt { color:var(--muted); }
   dd { order:2; font-weight:500; font-variant-numeric:tabular-nums; }
   h3 { color:var(--faint); font:400 13px/20px var(--mono); letter-spacing:0; }
-  ul { display:grid; margin-top:8px; list-style:none; }
-  li { padding:11px 0; }
-  li + li { border-top:1px solid var(--line); }
+  ul { display:grid; gap:10px; margin-top:12px; list-style:none; }
+  li { display:grid; grid-template-columns:22px 1fr; }
+  li::before { content:"✓"; color:var(--accent-ink); font-family:var(--mono); }
   .actions { display:grid; gap:8px; margin-top:24px; }
   .actions :global(.btn) { height:44px; }
-  /* इसके नीचे footer नहीं, सिर्फ़ Apply की पट्टी है */
+  /* इसके नीचे footer नहीं है */
   section::after { content:""; display:block; height:var(--gap); margin-inline:var(--edge); border-top:1px solid var(--line); background:var(--stripes); }
-  @media (min-width:768px) { .card { grid-template-columns:1fr 1fr; } .half + .half { border-top:0; border-left:1px solid var(--line); } }
+  @media (min-width:768px) { .card { grid-template-columns:1fr 1fr; gap:56px; padding:32px; } }
 </style>

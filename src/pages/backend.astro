@@ -1,12 +1,11 @@
 ---
 // Backend course page। जानकारी ashishshukla.dev/portfolio/courses/backend से
-import ApplyBar from '../components/ApplyBar.astro';
 import CourseTimeline from '../components/CourseTimeline.astro';
 import Faq from '../components/Faq.astro';
 import Feedback from '../components/Feedback.astro';
 import HowItWorks from '../components/HowItWorks.astro';
 import Layout from '../components/Layout.astro';
-import PixelButton from '../components/PixelButton.astro';
+import Button from '../components/Button.astro';
 import Pricing from '../components/Pricing.astro';
 import TrackArt from '../components/TrackArt.astro';
 import { applyUrl, details } from '../data/site';
@@ -14,14 +13,14 @@ import { applyUrl, details } from '../data/site';
 const phases = [
   { name: 'Foundations', text: 'What Node.js is doing under the hood and how a request travels through Express, so everything you build on top makes sense.', topics: [['Node.js', 'What the runtime is really doing'], ['Express', 'Routing and request flow'], ['Middleware', 'What it does, and the order it runs in'], ['REST APIs', 'Ones other people can use without asking you']] },
   { name: 'Data', text: 'Model what your product has to remember, pick the right database for the job, and write queries that hold up.', topics: [['MongoDB', 'How to shape a collection'], ['Mongoose', 'Schemas, relations and population'], ['ORMs', 'How to work with one, and when it earns its place'], ['Queries', 'Ones that stay fast as the data grows']] },
-  { name: 'Access and money', text: 'The parts you cannot afford to get wrong: who gets in, who can do what, and how money moves safely.', topics: [['Auth', 'Authentication and authorisation, kept apart'], ['Sessions', 'JWTs, sessions and refresh flows'], ['Permissions', 'Role based access control'], ['Payments', 'Payment gateways, start to finish'], ['Webhooks', 'Ones you can actually trust'], ['Security', 'The attacks you will meet in practice']] },
+  { name: 'Access and money', text: 'The parts you cannot afford to get wrong: who gets in, who can do what, and how money moves safely.', topics: [['Auth', 'Authentication and authorisation, kept apart'], ['Staying signed in', 'JWTs, sessions and refresh flows'], ['Permissions', 'Role based access control'], ['Payments', 'Payment gateways, start to finish'], ['Webhooks', 'Ones you can actually trust'], ['Security', 'The attacks you will meet in practice']] },
   { name: 'Scale and shipping', text: 'What separates a demo from a real service: slow work, heavy traffic, failures, and shipping with confidence.', topics: [['Workers', 'Background jobs for slow work'], ['Queues', 'Retries, and jobs that fail safely'], ['Caching', 'Redis and distributed caching'], ['Rate limits', 'Keeping abuse under control'], ['System design', 'Backend design, and the trade-offs behind it'], ['CI/CD', 'Pipelines that test and ship your code'], ['Deployment', 'Going live, and what to watch after']] },
 ];
 // 12 हफ़्ते के तीन फ़ेज़। पढ़ाई के अंदर का हफ़्तेवार बँटवारा जानबूझकर नहीं है: curriculum onboarding call के बाद हर student का अलग बनता है
 const stages = [
   { id: 'onboarding', name: 'Onboarding', weeks: [1, 1], text: 'You meet your mentor on a call. We find your strengths and gaps, then set your timetable and your curriculum.' },
   { id: 'learning', name: 'Learning and building', weeks: [2, 9], text: 'You follow the curriculum we made for you on the onboarding call, 10 to 12 hours a week. You build, your mentor reviews your code, and you improve it.' },
-  { id: 'interview', name: 'Interview prep', weeks: [10, 12], text: 'Mock interviews with written feedback, machine coding rounds and your resume. Then you start applying.' },
+  { id: 'interview', name: 'Mock rounds and applying', weeks: [10, 12], text: 'Mock interviews with written feedback, machine coding rounds and your resume. Then you start applying.' },
 ];
 // जो बातें ऊपर के bento में नहीं हैं
 const extras = [
@@ -39,8 +38,8 @@ const extras = [
       <h1>Backend Mentorship</h1>
       <p>Design APIs and services that hold up in production. You build with Node.js and Express, choose the right database, and practise system design until you can talk through trade-offs with confidence.</p>
       <div class="actions">
-        <PixelButton href={applyUrl('backend_page', 'hero', 'backend')}>Apply for mentorship <span aria-hidden="true">→</span></PixelButton>
-        <a class="btn line" href="#curriculum">See the curriculum <span aria-hidden="true">↓</span></a>
+        <Button href={applyUrl('backend_page', 'hero', 'backend')}>Apply for mentorship <span aria-hidden="true">→</span></Button>
+        <a class="btn line" href="#curriculum">See all four parts <span aria-hidden="true">↓</span></a>
       </div>
     </div>
     <div class="art"><TrackArt id="backend" /></div>
@@ -56,6 +55,11 @@ const extras = [
       <p>You will be able to make a job switch in the next 3 to 4 months.</p>
       <p class="maybe">Tentative, as it depends on your current skill set and the time you can give.</p>
     </div>
+    {/* नाम और मान के बीच बिंदुओं की लाइन */}
+    <dl class="facts">
+      <div><dt>Time you give</dt><dd>10 to 12 hours a week</dd></div>
+      <div><dt>Length</dt><dd>3 to 4 months</dd></div>
+    </dl>
   </div></section>
 
   <CourseTimeline stages={stages} />
@@ -63,13 +67,13 @@ const extras = [
   <section class="wrap block" id="curriculum">
     <div class="sec">
       <h2 class="x">What we cover<sup aria-hidden="true">({phases.length})</sup></h2>
-      <p class="lead x">Four phases, in this order. On the onboarding call we draw your own plan from it, around what you already know.</p>
+      <p class="lead x">Four parts, in this order. On the onboarding call we draw your own plan from it, around what you already know.</p>
     </div>
     <ol class="phases">
       {phases.map((p, i) => (
         <li>
           <div class="about">
-            <p class="step">Phase {i + 1}</p>
+            <p class="step">Part {i + 1}</p>
             <h3>{p.name}</h3>
             <p>{p.text}</p>
           </div>
@@ -86,72 +90,64 @@ const extras = [
       <h2 class="x">What you get along the way<sup aria-hidden="true">({extras.length})</sup></h2>
       <p class="lead x">Building is half of it. The other half ends in an offer.</p>
     </div>
-    <dl>{extras.map((e) => <div><dt>{e.name}</dt><dd>{e.text}</dd></div>)}</dl>
+    <dl class="extras">{extras.map((e) => <div><dt>{e.name}</dt><dd>{e.text}</dd></div>)}</dl>
   </section>
 
   <Feedback
     title="Where our students went next"
-    lead="Career switches, promotions and what changed after the mentorship."
-    names={['Arpit Khare', 'Pruthiviraj Asula', 'Esha Gunjekar', 'Laxmi Priya']}
+    lead="Four developers and the roles they moved to."
+    names={['Arpit Khare', 'Esha Gunjekar', 'Pruthiviraj Asula', 'Laxmi Priya']}
   />
   <Faq skip={['Which track']} />
   <Pricing name="Backend Mentorship" program="backend" />
-  <ApplyBar slot="bar" program="backend" hours="10 to 12 hours per week" length="3 to 4 months" />
 </Layout>
 
 <style>
-  /* हीरो: बाईं तरफ़ बात, दाईं तरफ़ home वाली backend drawing */
-  .intro { display:grid; }
-  .words { display:flex; flex-direction:column; }
-  h1 { padding:20px var(--pad) 0; font-size:clamp(34px, 9.6vw, 46px); line-height:1.1; letter-spacing:-.04em; }
-  .words > p { max-width:480px; padding:14px var(--pad) 24px; font-size:16px; text-wrap:pretty; }
-  .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; padding:20px var(--pad); border-top:1px solid var(--line); }
+  .intro { display:grid; gap:20px; padding:28px 0 32px; }
+  h1 { font-size:clamp(34px, 9.6vw, 45px); line-height:1.1; letter-spacing:-.04em; }
+  .words > p { margin-top:14px; font-size:16px; text-wrap:pretty; }
+  .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:24px; }
   .actions :global(.btn) { height:44px; }
-  .art { order:-1; display:grid; place-items:center; height:290px; padding:20px; border-bottom:1px solid var(--line); }
+  .art { display:grid; place-items:center; height:250px; }
   .art :global(.drawing) { width:auto; max-height:250px; }
 
-  .fit { display:grid; }
-  .fit > div { padding:20px var(--pad) 24px; }
-  .fit > div + div { border-top:1px solid var(--line); }
+  .fit { display:grid; gap:24px; padding:22px 0 26px; }
   .fit h2 { color:var(--faint); font:400 13px/20px var(--mono); letter-spacing:0; }
   .fit ul { display:grid; gap:6px; margin-top:8px; padding-left:16px; color:var(--text); }
   .fit li::marker { color:var(--faint); }
-  .fit p { max-width:400px; margin-top:8px; color:var(--text); text-wrap:pretty; }
+  .fit p { margin-top:8px; color:var(--text); text-wrap:pretty; }
   .fit .maybe { margin-top:4px; color:var(--faint); font-size:14px; }
+  .facts { display:grid; gap:8px; }
+  .facts > div { display:flex; align-items:baseline; gap:10px; }
+  .facts > div::before { content:""; order:1; flex:1; border-bottom:1px dashed var(--outline); }
+  .facts dt { color:var(--muted); }
+  .facts dd { order:2; font-weight:500; }
 
-  /* चार phase की table: बाईं तरफ़ phase, दाईं तरफ़ हर topic की एक row */
+  /* चार हिस्से, एक के नीचे एक: ऊपर नाम और बात, नीचे topics दो column में */
   .phases { list-style:none; }
-  .phases > li { display:grid; }
-  .phases > li + li { border-top:1px solid var(--line); }
-  .about { padding:20px var(--pad); }
-  .step { color:var(--faint); font:400 13px/20px var(--mono); }
-  h3 { margin-top:2px; font-size:20px; line-height:26px; }
-  .about p:last-child { max-width:420px; margin-top:6px; text-wrap:pretty; }
-  .phases ul { list-style:none; border-top:1px dashed var(--line); }
-  .phases ul li { display:grid; grid-template-columns:112px 1fr; gap:12px; padding:10px var(--pad); font-size:14px; line-height:22px; }
-  .phases ul li + li { border-top:1px solid var(--line); }
-  .phases b { font:500 13px/22px var(--mono); letter-spacing:-.02em; }
+  .phases > li { padding:24px 0 28px; }
+  .phases > li + li { border-top:1px dashed var(--line); }
+  .step { color:var(--accent-ink); font:400 13px/20px var(--mono); }
+  h3 { margin-top:2px; font-size:22px; line-height:28px; }
+  .about p:last-child { max-width:600px; margin-top:6px; text-wrap:pretty; }
+  .phases ul { display:grid; gap:14px 32px; margin-top:20px; list-style:none; }
+  .phases ul li { font-size:14px; line-height:21px; }
+  .phases b { display:block; font-size:15px; font-weight:500; }
   .phases ul span { color:var(--faint); }
 
-  dl > div { display:grid; gap:4px; padding:16px var(--pad) 18px; }
-  dl > div + div { border-top:1px solid var(--line); }
-  dt { font-weight:500; line-height:24px; }
-  dd { color:var(--faint); text-wrap:pretty; }
+  .extras { padding:8px 0 16px; }
+  .extras > div { padding:14px 0; }
+  .extras dt { font-weight:500; line-height:24px; }
+  .extras dd { max-width:640px; color:var(--faint); text-wrap:pretty; }
 
   @media (max-width:479px) { .actions :global(.btn) { width:100%; } }
+  @media (min-width:640px) { .phases ul { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
   @media (min-width:768px) {
-    .intro { grid-template-columns:1fr 1fr; min-height:420px; }
-    h1 { padding-top:28px; font-size:42px; }
-    .art { order:0; height:auto; border-bottom:0; border-left:1px solid var(--line); }
-    .art :global(.drawing) { max-height:350px; }
-    .fit { grid-template-columns:1fr 1fr; }
-    .fit > div + div { border-top:0; border-left:1px solid var(--line); }
-    .phases > li { grid-template-columns:2fr 3fr; }
-    .about { position:sticky; top:var(--bar); align-self:start; }
-    .phases ul { border-top:0; border-left:1px solid var(--line); }
-    .phases ul li { grid-template-columns:136px 1fr; padding-block:12px; }
-    dl > div { grid-template-columns:2fr 3fr; gap:0; padding:0; }
-    dt, dd { padding:16px var(--pad) 18px; }
-    dd { border-left:1px solid var(--line); }
+    .intro { grid-template-columns:1fr 280px; gap:48px; align-items:center; padding-block:36px 40px; }
+    .art { height:310px; }
+    .art :global(.drawing) { max-height:310px; }
+    .fit { grid-template-columns:1fr 1fr; gap:24px 48px; }
+    .facts { grid-column:1 / -1; grid-template-columns:1fr 1fr; gap:48px; }
+    .phases ul { grid-template-columns:repeat(3, minmax(0, 1fr)); }
   }
 </style>

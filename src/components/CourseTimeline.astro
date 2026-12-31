@@ -1,6 +1,6 @@
 ---
 // 12 हफ़्ते का नक्शा: लैपटॉप पर हर चरण की एक row, बाईं तरफ़ text और दाईं तरफ़ 12 हफ़्तों की पट्टी; छोटी screen पर ऊपर से नीचे।
-// weeks = [पहला, आख़िरी]। 1023px तक हर चरण में 12 खानों की छोटी पट्टी दिखती है
+// weeks = [पहला, आख़िरी]। 767px तक हर चरण में 12 खानों की छोटी पट्टी दिखती है
 const total = 12;
 const { stages } = Astro.props as { stages: { id: string; name: string; text: string; weeks: [number, number] }[] };
 const label = ([a, b]: [number, number]) => (a === b ? `Week ${a}` : `Weeks ${a} to ${b}`);
@@ -9,7 +9,7 @@ const all = Array.from({ length: total }, (_, i) => i + 1);
 
 <section class="wrap block" id="timeline">
   <div class="sec">
-    <h2 class="x">Your three months at a glance</h2>
+    <h2 class="x">Your three months, week by week</h2>
     <p class="lead x">What you will be doing, and when. This is the usual pace, and we adjust it to you on the onboarding call.</p>
   </div>
 
@@ -36,38 +36,36 @@ const all = Array.from({ length: total }, (_, i) => i + 1);
 
 <style>
   h3 { font-size:18px; line-height:24px; }
-  ol { list-style:none; }
-  ol > li + li { border-top:1px solid var(--line); }
+  ol { padding-bottom:12px; list-style:none; }
   /* तीन चरण, तीन भराव: सादा, धारीदार, रंगीन */
   .onboarding { --tone:var(--text); --ink:var(--bg); }
   .learning { --tone:repeating-linear-gradient(-45deg, var(--outline) 0 1px, transparent 1px 6px), var(--bg); --ink:var(--text); }
   .interview { --tone:var(--accent); --ink:#0e0e0e; }
-  .copy > p:last-child { margin-top:6px; text-wrap:pretty; }
+  .copy > p:last-child { margin-top:4px; text-wrap:pretty; }
 
-  @media (max-width:899px) {
+  @media (max-width:767px) {
     .scale, .track { display:none; }
-    ol > li { padding:20px var(--pad) 24px; }
+    ol > li { padding:20px 0 14px; }
     .when { margin-bottom:4px; color:var(--faint); font:400 13px/20px var(--mono); }
-    .copy > p:last-child { max-width:520px; }
-    .cells { display:grid; grid-template-columns:repeat(12, 1fr); margin-top:16px; border:1px solid var(--line); }
-    .cells i { height:16px; }
-    .cells i + i { border-left:1px solid var(--line); }
+    .cells { display:grid; grid-template-columns:repeat(12, 1fr); gap:3px; margin-top:14px; }
+    .cells i { height:14px; border-radius:4px; background:var(--track); }
     .cells .on { background:var(--tone); }
+    .learning .cells .on { box-shadow:inset 0 0 0 1px var(--outline); }
   }
 
-  @media (min-width:900px) {
+  @media (min-width:768px) {
     .when, .cells { display:none; }
-    .scale, ol > li { display:grid; grid-template-columns:312px repeat(12, minmax(0, 1fr)); }
-    .scale { border-bottom:1px solid var(--line); color:var(--faint); font:400 13px/20px var(--mono); }
-    .scale > * { padding:6px 8px; border-left:1px solid var(--line); }
-    .month { grid-column:span 4; border-bottom:1px solid var(--line); color:var(--text); }
+    .scale, ol > li { display:grid; grid-template-columns:240px repeat(12, minmax(0, 1fr)); }
+    .scale { padding-top:16px; color:var(--faint); font:400 12px/20px var(--mono); }
+    .month { grid-column:span 4; color:var(--text); }
     .month:first-child, .month + span { grid-column-start:2; }
     .month:first-child { grid-column-end:span 4; }
-    .copy { padding:20px var(--pad) 24px; }
-    /* हर हफ़्ते की खड़ी लाइन पूरी ऊँचाई में */
-    .track { grid-column:2 / -1; display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); align-items:center; background:repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / 12)); }
-    .bar { grid-column:var(--from) / span var(--span); height:44px; padding-inline:7px; border:1px solid var(--outline); background:var(--tone); color:var(--ink); font-size:13px; font-weight:500; line-height:42px; letter-spacing:-.02em; white-space:nowrap; }
+    .copy { padding:16px 32px 16px 0; }
+    .track { grid-column:2 / -1; display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); align-items:center; background:repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / 3)); }
+    .bar { grid-column:var(--from) / span var(--span); height:38px; padding-inline:5px; border:1px solid var(--outline); border-radius:10px; background:var(--tone); color:var(--ink); font-size:12px; font-weight:500; line-height:36px; letter-spacing:-.03em; white-space:nowrap; }
     .onboarding .bar, .interview .bar { border-color:transparent; }
-    .learning .bar span { padding:4px 6px; background:var(--bg); } /* धारियों पर text साफ़ पढ़ा जाए */
+    .onboarding .bar { padding:0; text-align:center; }
+    .interview .bar { padding-inline:12px; }
+    .learning .bar span { padding:4px 7px; border-radius:6px; background:var(--bg); } /* धारियों पर text साफ़ पढ़ा जाए */
   }
 </style>

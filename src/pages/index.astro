@@ -4,7 +4,7 @@ import HeroNotch from '../components/HeroNotch.astro';
 import HeroStairs from '../components/HeroStairs.astro';
 import Layout from '../components/Layout.astro';
 import Mentorships from '../components/Mentorships.astro';
-import PixelButton from '../components/PixelButton.astro';
+import Button from '../components/Button.astro';
 import SalarySlider from '../components/SalarySlider.astro';
 import HowItWorks from '../components/HowItWorks.astro';
 import StudentWall from '../components/StudentWall.astro';
@@ -21,7 +21,7 @@ import { applyUrl } from '../data/site';
     <div class="pitch">
       <p>Learn 1-on-1 in Frontend, Backend or GenAI, get your work reviewed by a mentor, and prepare for interviews with placement assistance.</p>
       <div class="actions">
-        <PixelButton href={applyUrl('home_page', 'hero')}>Book a 1-on-1 call <span aria-hidden="true">→</span></PixelButton>
+        <Button href={applyUrl('home_page', 'hero')}>Book a 1-on-1 call <span aria-hidden="true">→</span></Button>
         <a class="btn line" href="#feedback">Read student stories <span aria-hidden="true">→</span></a>
       </div>
     </div>
@@ -38,23 +38,22 @@ import { applyUrl } from '../data/site';
 </Layout>
 
 <style>
-  /* हीरो: ऊपर सीढ़ी की drawing और tab, फिर title की row, फिर बात और बटन */
-  .draw { height:330px; padding:var(--pad); }
+  /* हीरो: ऊपर सीढ़ी की drawing और tab, फिर title, फिर बात और बटन */
+  .draw { height:330px; padding-top:20px; }
   .sky { position:absolute; inset:0 var(--edge); overflow:hidden; }
   .sky .frame { position:relative; height:100%; }
-  .sky :global(.stairs) { position:absolute; right:12px; bottom:20px; width:auto; height:222px; }
-  h1 { padding:14px var(--pad) 16px; font-size:clamp(29px, 8.2vw, 46px); line-height:1.1; letter-spacing:-.04em; text-wrap:balance; }
-  .pitch > * { padding:20px var(--pad); }
+  .sky :global(.stairs) { position:absolute; right:0; bottom:20px; width:auto; height:222px; }
+  h1 { padding:16px 0 18px; font-size:clamp(28px, 8vw, 45px); line-height:1.1; letter-spacing:-.04em; text-wrap:balance; }
+  .pitch { display:grid; gap:20px; padding:20px 0 28px; }
   .pitch p { font-size:16px; line-height:1.55; text-wrap:pretty; }
-  .actions { display:flex; flex-wrap:wrap; gap:8px; border-top:1px solid var(--line); }
+  .actions { display:flex; flex-wrap:wrap; gap:8px; }
   .actions :global(.btn) { height:44px; }
   @media (max-width:479px) { .actions :global(.btn) { width:100%; } }
   @media (min-width:768px) {
-    .draw { height:370px; }
-    .sky :global(.stairs) { right:40px; bottom:22px; height:330px; }
-    h1 { padding-block:18px 22px; font-size:46px; }
-    .pitch { display:grid; grid-template-columns:1fr 1fr; }
-    .actions { flex-wrap:nowrap; align-items:center; border-top:0; border-left:1px solid var(--line); }
-    .actions :global(.btn) { flex:1; padding-inline:12px; }
+    .draw { height:370px; padding-top:24px; }
+    .sky :global(.stairs) { bottom:22px; height:330px; }
+    h1 { padding-block:20px 24px; }
+    .pitch { grid-template-columns:1fr auto; gap:40px; align-items:center; padding-block:24px 28px; }
+    .actions { flex-wrap:nowrap; }
   }
 </style>

@@ -1,8 +1,7 @@
 ---
-// तीनों mentorship: ऊपर tabs, बाईं तरफ़ जानकारी, दाईं तरफ़ line drawing
+// तीनों mentorship एक के नीचे एक: बाईं तरफ़ line drawing, दाईं तरफ़ जानकारी। Outcome तीनों का एक है, इसलिए नीचे एक बार
 import TrackArt from './TrackArt.astro';
 import { details, programs } from '../data/site';
-
 ---
 
 <section class="wrap block" id="mentorships">
@@ -10,80 +9,44 @@ import { details, programs } from '../data/site';
     <h2 class="x">Choose your mentorship<sup aria-hidden="true">({programs.length})</sup></h2>
     <p class="lead x">Pick the one that fits the role you want.</p>
   </div>
-  <div class="box">
-    <div class="picker" role="tablist" aria-label="Mentorships">
-      {programs.map((p, i) => (
-        <button type="button" role="tab" id={`m-tab-${p.id}`} aria-controls={`m-panel-${p.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{p.name.replace(' Mentorship', '')}<span>&nbsp;Mentorship</span></button>
-      ))}
-    </div>
-    {programs.map((p, i) => (
-      <div class="detail" role="tabpanel" id={`m-panel-${p.id}`} aria-labelledby={`m-tab-${p.id}`} hidden={i > 0}>
-        <div class="info">
-          <div class="name"><h3>{details[p.id].title}</h3><p>{details[p.id].sum}</p></div>
-          <div class="row">
-            <h4>Outcome</h4>
-            <p>You will be able to make a job switch in the next 3 to 4 months.</p>
-            <p class="maybe">(Tentative, as it completely depends on your current skill set and your availability for the mentorship.)</p>
-          </div>
-          <div class="know">
-            <a class="btn line" href={p.more} aria-label={`Know more about ${p.name}`}>Know more <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
+  <ol>
+    {programs.map((p) => (
+      <li class="x">
         <div class="art"><TrackArt id={p.id} /></div>
-      </div>
+        <div class="info">
+          <p class="track">{p.name}</p>
+          <h3>{details[p.id].title}</h3>
+          <p>{details[p.id].sum}</p>
+          <a class="btn line" href={p.more} aria-label={`Know more about ${p.name}`}>Know more <span aria-hidden="true">→</span></a>
+        </div>
+      </li>
     ))}
+  </ol>
+  <div class="outcome">
+    <h4>Outcome</h4>
+    <div>
+      <p>You will be able to make a job switch in the next 3 to 4 months.</p>
+      <p class="maybe">(Tentative, as it completely depends on your current skill set and your availability for the mentorship.)</p>
+    </div>
   </div>
 </section>
 
-<script>
-  const tabs = [...document.querySelectorAll<HTMLButtonElement>('#mentorships [role="tab"]')];
-  const select = (tab: HTMLButtonElement) => tabs.forEach((t) => {
-    const on = t === tab;
-    t.setAttribute('aria-selected', String(on));
-    t.tabIndex = on ? 0 : -1;
-    document.getElementById(t.getAttribute('aria-controls')!)!.hidden = !on;
-  });
-  tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => select(tab));
-    tab.addEventListener('keydown', (e) => {
-      const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if (!step) return;
-      const next = tabs[(i + step + tabs.length) % tabs.length];
-      select(next);
-      next.focus();
-    });
-  });
-</script>
-
 <style>
-  .picker { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); border-bottom:1px solid var(--line); }
-  .picker button { position:relative; min-height:48px; padding:8px 4px; border:0; border-right:1px solid var(--line); background:none; color:var(--faint); font:500 14px/20px var(--sans); cursor:pointer; transition:color .15s, background .15s; }
-  .picker button:last-child { border-right:0; }
-  .picker button:hover, .picker button[aria-selected="true"] { color:var(--text); }
-  .picker button:hover { background:var(--ghost); }
-  /* चुने हुए tab के नीचे रंगीन लाइन */
-  .picker button[aria-selected="true"]::after { content:""; position:absolute; inset:auto 0 -1px; height:1px; background:var(--accent); }
-  .picker button:focus-visible { outline-offset:-3px; }
-  .picker span { display:none; }
-
-  .detail { display:grid; }
-  .detail[hidden] { display:none; }
-  .info { display:flex; flex-direction:column; min-width:0; }
-  .name { padding:24px var(--pad); }
-  .name p, .row p { max-width:400px; margin-top:8px; text-wrap:pretty; }
-  h3 { font-size:22px; line-height:28px; text-wrap:balance; }
-  .row { margin-top:auto; padding:20px var(--pad); border-top:1px dashed var(--line); }
-  h4 { color:var(--faint); font:400 13px/20px var(--mono); letter-spacing:0; }
-  .row p:first-of-type { margin-top:4px; color:var(--text); font-size:16px; line-height:24px; }
-  .row .maybe { margin-top:6px; color:var(--faint); font-size:14px; line-height:21px; }
-  .know { padding:16px var(--pad); border-top:1px solid var(--line); }
-  .art { order:-1; display:grid; place-items:center; height:300px; padding:20px; border-bottom:1px solid var(--line); }
-  .art :global(.drawing) { width:auto; max-height:260px; }
-
-  @media (min-width:768px) {
-    .picker span { display:inline; }
-    .detail { grid-template-columns:repeat(2, minmax(0, 1fr)); }
-    .art { order:0; height:auto; min-height:420px; border-bottom:0; border-left:1px solid var(--line); }
-    .art :global(.drawing) { max-height:360px; }
+  ol { list-style:none; }
+  li { display:grid; gap:20px; padding:28px 0; }
+  .art { display:grid; place-items:center; height:200px; }
+  .art :global(.drawing) { width:auto; max-height:200px; }
+  .track, h4 { color:var(--faint); font:400 13px/20px var(--mono); letter-spacing:0; }
+  h3 { margin-top:4px; font-size:22px; line-height:28px; text-wrap:balance; }
+  .info > p:not(.track) { margin-top:8px; text-wrap:pretty; }
+  .btn { margin-top:18px; }
+  .outcome { display:grid; gap:6px; padding:20px 0 24px; }
+  .outcome p { color:var(--text); text-wrap:pretty; }
+  .outcome .maybe { margin-top:4px; color:var(--faint); font-size:14px; line-height:21px; }
+  @media (min-width:640px) {
+    li, .outcome { grid-template-columns:260px 1fr; gap:48px; }
+    li { align-items:center; padding-block:32px; }
+    .art { height:220px; }
+    .art :global(.drawing) { max-height:220px; }
   }
 </style>

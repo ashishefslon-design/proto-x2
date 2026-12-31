@@ -16,7 +16,6 @@ const columns = [
 <footer class="wrap block site">
   <div class="main x">
     <div class="brand">
-      <a class="logo" href={home || '#top'}>Codekaro</a>
       <p>1-on-1 mentorship for developers in Frontend, Backend and GenAI.</p>
     </div>
     <nav aria-label="Footer">
@@ -44,30 +43,23 @@ const columns = [
 </footer>
 
 <style>
-  .main { display:grid; }
-  .brand { padding:24px var(--pad); border-bottom:1px solid var(--line); }
-  .brand p { max-width:290px; margin-top:12px; color:var(--faint); font-size:14px; line-height:21px; text-wrap:pretty; }
-  nav { display:grid; grid-template-columns:1fr 1fr; }
-  nav > div { padding:20px var(--pad); }
-  nav > div:nth-child(2) { border-left:1px solid var(--line); }
-  nav > div:nth-child(3) { grid-column:1 / -1; border-top:1px solid var(--line); }
-  h2 { margin-bottom:8px; color:var(--faint); font:400 12px/16px var(--mono); letter-spacing:.04em; text-transform:uppercase; }
-  ul { list-style:none; }
+  /* हर समूह एक row: बाईं तरफ़ नाम, दाईं तरफ़ लिंक एक लाइन में */
+  .main { padding:22px 0 18px; }
+  .brand p { color:var(--faint); font-size:14px; line-height:21px; text-wrap:pretty; }
+  nav { display:grid; gap:14px; margin-top:20px; }
+  h2 { color:var(--faint); font:400 13px/28px var(--mono); letter-spacing:0; }
+  ul { display:flex; flex-wrap:wrap; gap:0 20px; list-style:none; }
   li a { display:inline-block; padding-block:4px; font-size:14px; line-height:20px; }
   a:hover { text-decoration:underline; text-underline-offset:4px; }
-  .end { display:flex; flex-direction:column-reverse; gap:8px; padding:16px var(--pad); font:400 13px/20px var(--mono); }
+  .end { display:flex; flex-direction:column-reverse; gap:8px; padding:16px 0; font:400 13px/20px var(--mono); }
   .end p { color:var(--faint); }
   .contact { display:flex; flex-wrap:wrap; gap:4px 24px; }
   .mark { display:block; width:100%; height:auto; }
   .mark text { font:400 210px/1 "Cal Sans", var(--sans); fill:url(#hatch-mark); stroke:var(--draw); stroke-width:1; vector-effect:non-scaling-stroke; }
   .mark path { stroke:var(--weave); }
   @media (min-width:640px) {
-    nav { grid-template-columns:repeat(3, 1fr); }
-    nav > div:nth-child(3) { grid-column:auto; border:0; border-left:1px solid var(--line); }
+    nav { gap:4px; }
+    nav > div { display:grid; grid-template-columns:160px 1fr; }
     .end { flex-direction:row; align-items:center; justify-content:space-between; }
-  }
-  @media (min-width:900px) {
-    .main { grid-template-columns:1fr 2fr; }
-    .brand { border-bottom:0; border-right:1px solid var(--line); }
   }
 </style>

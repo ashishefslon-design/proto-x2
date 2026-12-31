@@ -1,10 +1,7 @@
 ---
-// home पर students की बातें: masonry grid। हर column में 3 कार्ड, अलग-अलग ऊँचाई के;
-// बची हुई जगह कार्डों में बँट जाती है, इसलिए सारे columns नीचे एक ही लाइन पर ख़त्म होते हैं
+// home पर students की बातें: laptop पर दो column की सूची, बिना डिब्बों के; पहले नाम, फिर बात
 import VoiceCard from './VoiceCard.astro';
 import { voices } from '../data/voices';
-
-const cols = [0, 3, 6].map((i) => voices.slice(i, i + 3));
 ---
 
 <section class="wrap block" id="feedback">
@@ -13,35 +10,19 @@ const cols = [0, 3, 6].map((i) => voices.slice(i, i + 3));
     <p class="lead x">Real words from people who have learned with Codekaro.</p>
   </div>
   <div class="wall">
-    {cols.map((col) => <div class="col">{col.map((v) => <VoiceCard v={v} />)}</div>)}
+    {voices.map((v) => <VoiceCard v={v} />)}
   </div>
 </section>
 
 <style is:global>
-  /* खानों के बीच जगह नहीं, सिर्फ़ लाइनें */
-  .wall { display:grid; }
-  .wall .col { display:flex; flex-direction:column; min-width:0; }
-  .wall .col + .col { border-top:1px solid var(--line); }
-  .voice { flex:1 0 auto; display:flex; flex-direction:column; min-width:0; padding:20px var(--pad); transition:background .2s; }
-  .voice + .voice { border-top:1px solid var(--line); }
-  .voice:hover { background:var(--card); }
-  .voice blockquote { color:var(--quote); font:400 17px/26px var(--serif); text-wrap:pretty; overflow-wrap:anywhere; }
+  .wall { padding:8px 0 20px; }
+  .voice { break-inside:avoid; padding:20px 0 22px; border-bottom:1px dashed var(--line); }
+  .voice figcaption { margin-bottom:14px; }
+  .voice blockquote { color:var(--quote); font:400 18px/27px var(--serif); text-wrap:pretty; overflow-wrap:anywhere; }
   .voice p { text-wrap:pretty; }
-  .voice .hike { display:flex; align-items:baseline; gap:8px; margin-bottom:10px; color:var(--faint); font:400 13px/20px var(--mono); }
-  .voice .hike b { color:var(--text); font:500 40px/44px var(--sans); letter-spacing:-.045em; }
-  .voice figcaption { margin-top:auto; padding-top:24px; }
-
-  /* tablet: 2 columns, और तीसरे column के कार्ड नीचे: एक पूरी चौड़ाई का, दो अगल-बगल */
-  @media (min-width:640px) {
-    .wall { grid-template-columns:repeat(2, minmax(0, 1fr)); }
-    .wall .col:nth-child(2) { border-top:0; border-left:1px solid var(--line); }
-    .wall .col:last-child { display:grid; grid-column:1 / -1; grid-template-columns:repeat(2, minmax(0, 1fr)); }
-    .wall .col:last-child .voice:first-child { grid-column:1 / -1; }
-    .wall .col:last-child .voice:last-child { border-left:1px solid var(--line); }
-  }
-  @media (min-width:900px) {
-    .wall { grid-template-columns:repeat(3, minmax(0, 1fr)); }
-    .wall .col:last-child { display:flex; grid-column:auto; border-top:0; border-left:1px solid var(--line); }
-    .wall .col:last-child .voice:last-child { border-left:0; }
-  }
+  /* hike नाम की ही लाइन में, दाईं तरफ़ */
+  .voice .hike { flex:none; margin-left:auto; padding:3px 10px; border:1px solid var(--accent); border-radius:99px; color:var(--text); font:400 12px/18px var(--mono); }
+  .voice .hike b { font-weight:500; }
+  @media (max-width:899px) { .voice:last-child { border-bottom:0; } }
+  @media (min-width:720px) { .wall { columns:2; column-gap:48px; } }
 </style>

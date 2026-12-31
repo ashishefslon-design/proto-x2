@@ -1,4 +1,5 @@
-/* Blueprint design: बीच में एक column, पूरी screen की पतली लाइनें, sections के बीच तिरछी धारियाँ।
+/* Blueprint design: बीच में एक पतला column, पूरी screen की आड़ी लाइनें, sections के बीच तिरछी धारियाँ।
+   जानबूझकर नहीं है: page की खड़ी लाइनें, खड़ी लाइनों से जुड़े खाने, चौकोर बटन।
    रंग dark (default) और light, दोनों यहीं हैं; theme का बटन Layout.astro में है */
 :root {
   --sans:"Geist Variable", system-ui, sans-serif;
@@ -14,10 +15,9 @@
   --accent:#ee622a; --accent-ink:#ee622a; --glow:#ee622a;
   --error:#ff8a66;
   --select:rgb(254 254 254 / .99);
-  --dither:none;
 
-  --frame:min(960px, 100% - 16px); /* दोनों खड़ी लाइनों के बीच की चौड़ाई */
-  --pad:16px;                      /* लाइन से text की दूरी */
+  --frame:min(800px, 100% - 40px); /* column की चौड़ाई */
+  --round:14px;                    /* cards और drawings के कोने */
   --gap:32px;                      /* sections के बीच धारियों की पट्टी */
   --bar:56px;                      /* navbar की ऊँचाई */
   --edge:calc(50% - 50vw);         /* column से screen के किनारे तक */
@@ -34,13 +34,10 @@
   --accent-ink:#bf4a17; --error:#bf4a17; --select:rgb(14 14 14 / .99);
   color-scheme:light;
 }
-@media (min-width:768px) { :root { --pad:24px; } }
 
 * { box-sizing:border-box; margin:0; padding:0; }
 html { scroll-behavior:smooth; scroll-padding-top:var(--bar); background:var(--bg); }
 body { position:relative; overflow-x:clip; background:var(--bg); color:var(--text); font:400 15px/1.55 var(--sans); -webkit-font-smoothing:antialiased; }
-/* पूरे page की दो खड़ी लाइनें */
-body::before { content:""; position:absolute; z-index:1; inset:0; width:var(--frame); margin-inline:auto; border-inline:1px solid var(--line); pointer-events:none; }
 /* .99: पूरा opaque रंग Chrome हल्का कर देता है */
 ::selection { background:var(--select); color:var(--bg); }
 img::selection, svg::selection, canvas::selection, video::selection { background:transparent; }
@@ -60,15 +57,16 @@ p { color:var(--muted); }
 .block { margin-top:-1px; }
 
 /* section का सिरा: heading की पतली row, फिर mono में एक लाइन */
-.sec h2 { padding:7px var(--pad); font-size:28px; line-height:34px; letter-spacing:-.03em; text-wrap:balance; }
+.sec { position:relative; }
+/* heading के दोनों सिरों पर + का निशान, नक्शे जैसा */
+.sec::before, .sec::after { content:"+"; position:absolute; z-index:1; top:-9px; left:-5px; color:var(--faint); font:400 15px/18px var(--mono); }
+.sec::after { left:auto; right:-5px; }
+.sec h2 { padding:7px 0; font-size:28px; line-height:34px; letter-spacing:-.03em; text-wrap:balance; }
 .sec sup { margin-left:3px; color:var(--faint); font:400 13px/1 var(--mono); letter-spacing:0; vertical-align:super; }
-.sec .lead { padding:13px var(--pad); color:var(--faint); font:400 14px/22px var(--mono); text-wrap:pretty; }
+.sec .lead { padding:13px 0; color:var(--faint); font:400 14px/22px var(--mono); text-wrap:pretty; }
 @media (min-width:768px) { .sec h2 { font-size:30px; line-height:36px; } }
 
-/* छोटे mono label */
-.tag { color:var(--faint); font:400 12px/16px var(--mono); }
-
-.btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; height:40px; padding:0 16px; border:1px solid var(--btn); background:var(--btn); color:var(--bg); font-size:14px; font-weight:500; white-space:nowrap; transition:background .15s, border-color .15s; }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; height:40px; padding:0 20px; border:1px solid var(--btn); border-radius:99px; background:var(--btn); color:var(--bg); font-size:14px; font-weight:500; white-space:nowrap; transition:background .15s, border-color .15s; }
 .btn:hover { background:var(--btn-hover); }
 .btn.line { border-color:var(--outline); background:var(--bg); color:var(--text); }
 .btn.line:hover { border-color:var(--text); background:var(--ghost); }
@@ -94,7 +92,7 @@ figcaption a:hover { text-decoration:underline; text-underline-offset:4px; }
 figcaption small { display:block; color:var(--faint); font-size:13px; line-height:18px; }
 
 /* navbar */
-.topbar { position:sticky; z-index:30; top:0; display:flex; align-items:center; gap:4px; height:var(--bar); padding-inline:var(--pad); }
+.topbar { position:sticky; z-index:30; top:0; display:flex; align-items:center; gap:4px; height:var(--bar); }
 .topbar::before { content:""; position:absolute; z-index:-1; inset:0 var(--edge); background:var(--bg); border-bottom:1px solid var(--line); }
 .logo { font-family:"Cal Sans", var(--sans); font-weight:400; font-size:22px; line-height:1; }
 .theme { display:grid; place-items:center; width:40px; height:40px; margin-left:auto; border:0; background:none; color:var(--text); cursor:pointer; }
@@ -106,12 +104,12 @@ figcaption small { display:block; color:var(--faint); font-size:13px; line-heigh
 .menu i { width:18px; height:1.5px; background:var(--text); transition:transform .2s; }
 .menu[aria-expanded=true] i:first-child { transform:translateY(3.75px) rotate(45deg); }
 .menu[aria-expanded=true] i:last-child { transform:translateY(-3.75px) rotate(-45deg); }
-.menu-links { position:absolute; top:100%; left:0; right:0; display:none; padding:8px var(--pad) 16px; border:1px solid var(--line); border-top:0; background:var(--bg); }
+.menu-links { position:absolute; top:100%; left:0; right:0; display:none; margin-inline:-8px; padding:8px 20px 20px; border:1px solid var(--line); border-top:0; border-radius:0 0 20px 20px; background:var(--bg); }
 .menu[aria-expanded=true] + .menu-links { display:grid; }
 .menu-links > a, .drop button, .drop-list a { color:var(--faint); font:500 14px/20px var(--sans); transition:color .15s; }
 .menu-links > a, .drop button { padding-block:12px; }
 .menu-links a:hover, .drop button:is(:hover, [aria-expanded=true]) { color:var(--text); }
-.menu-links .login { display:flex; align-items:center; justify-content:center; height:44px; margin-top:8px; padding:0 14px; border:1px solid var(--outline); color:var(--text); }
+.menu-links .login { display:flex; align-items:center; justify-content:center; height:44px; margin-top:8px; padding:0 16px; border:1px solid var(--outline); border-radius:99px; color:var(--text); }
 .menu-links .login:hover { background:var(--text); color:var(--bg); }
 /* navbar की Mentorship सूची: मोबाइल menu में वहीं खुलती है, laptop पर नीचे डिब्बे में */
 .drop button { display:flex; align-items:center; justify-content:space-between; width:100%; border:0; background:none; cursor:pointer; }
@@ -123,31 +121,29 @@ figcaption small { display:block; color:var(--faint); font-size:13px; line-heigh
 @media (min-width:768px) {
   .menu { display:none; }
   .theme { order:3; margin:0 -12px 0 8px; }
-  .menu-links, .menu[aria-expanded=true] + .menu-links { position:static; display:flex; flex:1; align-items:center; justify-content:flex-end; gap:24px; padding:0; border:0; background:none; }
+  .menu-links, .menu[aria-expanded=true] + .menu-links { position:static; display:flex; flex:1; align-items:center; justify-content:flex-end; gap:24px; margin:0; padding:0; border:0; background:none; }
   .menu-links .login { height:32px; margin:0; font-size:13px; }
   .drop { position:relative; }
   .drop button svg { display:none; } /* तीर सिर्फ़ मोबाइल menu में */
   /* ऊपर की खाली जगह डिब्बे का हिस्सा है, ताकि mouse नीचे लाते समय सूची बंद न हो */
   .drop-list { position:absolute; top:100%; left:-16px; min-width:240px; padding:7px 0 0; }
-  .drop-list a { padding:11px 16px; border:solid var(--line); border-width:0 1px 1px; background:var(--bg); }
-  .drop-list a:first-child { border-top-width:1px; }
+  .drop-list a { padding:10px 16px; border:solid var(--line); border-width:0 1px; background:var(--bg); }
+  .drop-list a:first-child { padding-top:14px; border-top-width:1px; border-radius:14px 14px 0 0; }
+  .drop-list a:last-child { padding-bottom:14px; border-bottom-width:1px; border-radius:0 0 14px 14px; }
   .drop-list a:hover { background:var(--ghost); }
 }
 
-/* FAQ: नंबर वाली rows */
-.faq { counter-reset:faq; }
-.faq-mail { padding:13px var(--pad); color:var(--faint); font:400 14px/22px var(--mono); }
+/* FAQ: laptop पर दो column, सवालों के बीच जगह; खुलने वाले सवाल के आगे तीर */
+.faq-mail { padding:13px 0; color:var(--faint); font:400 14px/22px var(--mono); }
 .faq-mail a { color:var(--accent-ink); }
 .faq-mail a:hover { text-decoration:underline; text-underline-offset:4px; }
-details { counter-increment:faq; border-bottom:1px solid var(--line); }
-details:last-child { border-bottom:0; }
-summary { cursor:pointer; list-style:none; display:grid; grid-template-columns:32px 1fr 16px; align-items:baseline; padding:15px var(--pad); font-size:16px; font-weight:500; line-height:24px; transition:background .15s; }
-summary:hover { background:var(--ghost); }
+.faq-list { padding-block:20px 32px; }
+summary { cursor:pointer; list-style:none; position:relative; padding:8px 0 8px 24px; font-size:16px; font-weight:500; line-height:24px; }
 summary::-webkit-details-marker { display:none; }
-summary::before { content:counter(faq, decimal-leading-zero); color:var(--faint); font:400 13px/24px var(--mono); }
-summary::after { content:"+"; color:var(--faint); font:400 16px/24px var(--mono); text-align:right; }
-details[open] summary::after { content:"−"; }
-details p { max-width:720px; padding:0 calc(var(--pad) + 16px) 20px calc(var(--pad) + 32px); text-wrap:pretty; }
+summary::before { content:""; position:absolute; top:17px; left:2px; width:6px; height:6px; border:solid var(--faint); border-width:0 1.5px 1.5px 0; transform:rotate(-45deg); transition:transform .2s, border-color .2s; }
+details[open] summary::before { transform:rotate(45deg); border-color:var(--accent); }
+summary:hover { text-decoration:underline; text-decoration-color:var(--outline); text-underline-offset:5px; }
+details p { max-width:640px; padding:2px 0 14px 24px; text-wrap:pretty; }
 details p a { color:var(--text); text-decoration:underline; text-decoration-color:var(--outline); text-underline-offset:4px; }
 
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }

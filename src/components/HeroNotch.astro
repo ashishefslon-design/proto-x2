@@ -55,7 +55,6 @@ const about: Record<string, string> = { frontend: 'React and production interfac
   const count = notch.querySelector('.count')!;
   const apply = document.getElementById('apply')!;
   const setField = (name: string, value: string) => { apply.querySelector<HTMLInputElement>(`[name=${name}]`)!.value = value; };
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let open = false;
 
   // आकार हमेशा pill या card के असली नाप से आता है
@@ -63,23 +62,6 @@ const about: Record<string, string> = { frontend: 'React and production interfac
     const box = open ? sheet : pill;
     notch.style.width = `${box.offsetWidth}px`;
     notch.style.height = `${box.offsetHeight}px`;
-  };
-  // खुलते समय किनारों से छोटे pixel उड़ते हैं
-  const dust = () => {
-    if (still) return;
-    for (let i = 0; i < 16; i++) {
-      const dot = document.createElement('i');
-      const side = i % 2 ? 1 : -1;
-      dot.className = 'dust';
-      dot.style.left = side > 0 ? '100%' : '0';
-      dot.style.top = `${10 + Math.random() * 70}%`;
-      if (i % 4 === 0) dot.style.background = 'var(--accent)';
-      notch.append(dot);
-      dot.animate(
-        [{ opacity: 0.9, transform: 'none' }, { opacity: 0, transform: `translate(${side * (16 + Math.random() * 44)}px, ${(Math.random() - 0.5) * 60}px)` }],
-        { duration: 600 + Math.random() * 500, delay: 120, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'both' },
-      ).onfinish = () => dot.remove();
-    }
   };
   const toggle = (next: boolean, refocus = false) => {
     if (open === next) return;
@@ -91,7 +73,7 @@ const about: Record<string, string> = { frontend: 'React and production interfac
     pill.inert = open;
     sheet.inert = !open;
     fit();
-    if (open) { dust(); sheet.focus({ preventScroll: true }); } else if (refocus) pill.focus({ preventScroll: true });
+    if (open) { sheet.focus({ preventScroll: true }); } else if (refocus) pill.focus({ preventScroll: true });
   };
   const go = (n: number) => {
     steps.forEach((el, i) => (el.hidden = i !== n));
@@ -130,7 +112,7 @@ const about: Record<string, string> = { frontend: 'React and production interfac
 <style>
   /* जगह सिर्फ़ pill जितनी; card नीचे की चीज़ों के ऊपर खुलता है, page नहीं खिसकता */
   .notch-slot { position:relative; z-index:5; height:44px; }
-  .notch { --ease:cubic-bezier(.3,1.15,.45,1); position:absolute; top:0; left:0; width:max-content; height:44px; transition:width .45s var(--ease), height .45s var(--ease), box-shadow .45s; background:var(--bg); box-shadow:0 0 0 1px var(--outline); }
+  .notch { --ease:cubic-bezier(.3,1.15,.45,1); position:absolute; top:0; left:0; width:max-content; height:44px; border-radius:22px; transition:width .45s var(--ease), height .45s var(--ease), box-shadow .45s; background:var(--bg); box-shadow:0 0 0 1px var(--outline); }
   .notch.open { box-shadow:0 0 0 1px var(--outline), 0 24px 64px var(--shadow); }
   .pill { position:relative; display:flex; align-items:center; gap:10px; width:max-content; height:44px; padding:0 10px 0 8px; border:0; background:none; color:var(--text); font:500 14px/1 var(--sans); white-space:nowrap; cursor:pointer; transition:opacity .25s .2s, filter .25s .2s; }
   .open .pill { opacity:0; filter:blur(6px); transition-delay:0s; }
@@ -138,11 +120,11 @@ const about: Record<string, string> = { frontend: 'React and production interfac
   .faces img { display:block; width:28px; height:28px; border:2px solid var(--bg); border-radius:50%; object-fit:cover; filter:grayscale(1); transition:filter .2s; }
   .pill:hover .faces img { filter:none; }
   .faces img + img { margin-left:-9px; }
-  .count { display:grid; place-items:center; width:22px; height:22px; background:var(--count); color:var(--muted); font:400 12px/1 var(--mono); transition:background .2s, color .2s; }
+  .count { display:grid; place-items:center; width:24px; height:24px; border-radius:50%; background:var(--count); color:var(--muted); font:400 12px/1 var(--mono); transition:background .2s, color .2s; }
   .pill:hover .count { background:var(--text); color:var(--bg); }
   .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 
-  .sheet { position:absolute; top:0; left:0; width:min(360px, 100vw - 48px); padding:18px; outline:0; opacity:0; filter:blur(8px); transition:opacity .2s, filter .2s; }
+  .sheet { position:absolute; top:0; left:0; width:min(360px, 100vw - 40px); padding:18px; outline:0; opacity:0; filter:blur(8px); transition:opacity .2s, filter .2s; }
   .open .sheet { opacity:1; filter:none; transition:opacity .35s .15s, filter .35s .15s; }
   .step:not([hidden]) { animation:arrive .35s both; }
   @keyframes arrive { from { opacity:0; filter:blur(6px); } }
@@ -150,9 +132,8 @@ const about: Record<string, string> = { frontend: 'React and production interfac
   .ask { margin-top:14px; color:var(--text); font-size:18px; font-weight:500; line-height:1.35; letter-spacing:-.015em; }
   .ask.first { margin-top:0; }
   .why { margin-top:4px; color:var(--faint); font-size:14px; line-height:20px; text-wrap:pretty; }
-  /* जुड़े हुए खाने, बीच में सिर्फ़ लाइन */
-  .options { display:grid; grid-template-columns:1fr 1fr; gap:1px; margin-top:18px; border:1px solid var(--line); background:var(--line); }
-  .options > * { display:grid; place-items:center; height:46px; padding:0 8px; border:0; background:var(--bg); color:var(--text); font:500 14px/20px var(--sans); cursor:pointer; transition:background .15s, color .15s; }
+  .options { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:18px; }
+  .options > * { display:grid; place-items:center; height:44px; padding:0 8px; border:1px solid var(--line); border-radius:12px; background:var(--bg); color:var(--text); font:500 14px/20px var(--sans); cursor:pointer; transition:background .15s, color .15s; }
   .options > :hover { background:var(--text); color:var(--bg); }
   .options > [hidden] { display:none; }
   .tall { grid-template-columns:1fr; }
@@ -162,7 +143,6 @@ const about: Record<string, string> = { frontend: 'React and production interfac
   .tall i { font-style:normal; }
   .back { padding:0; border:0; background:none; color:inherit; font:inherit; cursor:pointer; }
   .back:hover { color:var(--text); }
-  .notch :global(.dust) { position:absolute; width:3px; height:3px; background:var(--faint); pointer-events:none; }
 
   @media (max-width:479px) { .pill { gap:8px; font-size:13px; } .faces img:last-child { display:none; } }
   @media (prefers-reduced-motion:reduce) { .notch, .pill, .sheet { transition:none; } .step:not([hidden]) { animation:none; } }
