@@ -1,5 +1,5 @@
 ---
-// home पर students की बातें: laptop पर दो column की सूची, बिना डिब्बों के; पहले नाम, फिर बात
+// home पर students की बातें: cards की grid, laptop पर दो column; हर card में पहले नाम, फिर बात
 import VideoStory from './VideoStory.astro';
 import VoiceCard from './VoiceCard.astro';
 import { voices } from '../data/voices';
@@ -18,8 +18,9 @@ import { voices } from '../data/voices';
 </section>
 
 <style is:global>
-  .wall { padding:8px 0 20px; }
-  .voice { padding:20px 0 22px; border-bottom:1px dashed var(--line); }
+  .wall, .col { display:grid; gap:16px; align-content:start; }
+  .wall { padding:28px 0 36px; }
+  .voice { min-width:0; padding:20px; border:1px solid var(--line); background:var(--bg); }
   .voice figcaption { margin-bottom:14px; }
   .voice .avatar { width:44px; height:44px; }
   /* quote हो या hike वाली बात, सबका font एक */
@@ -27,13 +28,10 @@ import { voices } from '../data/voices';
   /* hike नाम की ही लाइन में, दाईं तरफ़: बड़ा नंबर, नीचे छोटा "hike" */
   .voice .hike { flex:none; margin-left:auto; color:var(--faint); font:var(--t-label); text-align:right; }
   .voice .hike b { display:block; color:var(--accent); font:var(--t-title); letter-spacing:var(--tight); }
-  /* आखिरी testimonial के नीचे लाइन नहीं; laptop पर दोनों column के आखिरी वाले */
-  .col:last-child .voice:last-child { border-bottom:0; }
-  /* दोनों column एक ही ऊँचाई पर खत्म हों: छोटे column की बची जगह आखिरी कार्ड छोड़कर बाकी कार्डों में बँटती है */
+  /* दोनों column एक ही ऊँचाई पर खत्म हों: छोटे column की बची जगह उसके cards में बराबर बँटती है */
   @media (min-width:720px) {
-    .wall { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); column-gap:48px; }
+    .wall { grid-template-columns:repeat(2, minmax(0, 1fr)); align-content:stretch; }
     .col { display:flex; flex-direction:column; }
-    .col .voice:not(:last-child) { flex-grow:1; }
-    .col .voice:last-child { border-bottom:0; }
+    .voice { flex-grow:1; padding:24px; }
   }
 </style>
