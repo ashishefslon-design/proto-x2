@@ -13,3 +13,18 @@ export const voices: Voice[] = [
   {"name": "Ashish Mehta", "role": "Salesforce Technology Engineer at techcarrot", "photo": "/voices/linkedin-mehta-ashish.webp", "source": "linkedin", "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7079114713246089216/", "quote": "Mentor Ashish Shukla really made complex concepts easy for me to learn and help me apply them very efficiently."},
   {"name": "Prince Thakur", "role": "Python Developer", "photo": "/voices/prince-thakur.webp", "text": "Went from failing multiple interviews as a fresher to getting a job at Tata ClassEdge."},
 ];
+
+// "What our students say" के ऊपर का video। अभी नमूना है: src खाली रहे तो नकली player और "Sample" का label दिखता है।
+// असली video मिलने पर: file public/stories/ में रखें, src और poster में उसका रास्ता लिखें, फिर photo, name, role और about बदलें
+export const videoStory = {
+  src: '', poster: '',
+  photo: '', name: 'Student name', role: 'Role at company',
+  about: 'A short description of the student: where they started, what they worked on with their mentor and the role they have now.',
+  // नमूने के captions (at = सेकंड); असली video में इनकी ज़रूरत नहीं
+  length: 45,
+  captions: [
+    { at: 0, line: 'The student talks about their job before the mentorship.' },
+    { at: 15, line: 'The student talks about code reviews and calls with the mentor.' },
+    { at: 30, line: 'The student talks about interviews and the new role.' },
+  ],
+};

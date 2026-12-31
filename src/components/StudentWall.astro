@@ -1,5 +1,6 @@
 ---
 // home पर students की बातें: laptop पर दो column की सूची, बिना डिब्बों के; पहले नाम, फिर बात
+import VideoStory from './VideoStory.astro';
 import VoiceCard from './VoiceCard.astro';
 import { voices } from '../data/voices';
 ---
@@ -10,7 +11,8 @@ import { voices } from '../data/voices';
     <p class="lead">Real words from people who have learned with Codekaro.</p>
   </div>
   <div class="wall">
-    {voices.map((v) => <VoiceCard v={v} />)}
+    {/* video दो testimonials के बाद, ताकि laptop पर बाएँ column के बीच में आए और दोनों column बराबर रहें */}
+    {voices.map((v, i) => <>{i === 2 && <VideoStory />}<VoiceCard v={v} /></>)}
   </div>
 </section>
 
@@ -18,8 +20,8 @@ import { voices } from '../data/voices';
   .wall { padding:8px 0 20px; }
   .voice { break-inside:avoid; padding:20px 0 22px; border-bottom:1px dashed var(--line); }
   .voice figcaption { margin-bottom:14px; }
-  .voice blockquote { color:var(--quote); font:400 18px/27px var(--serif); text-wrap:pretty; overflow-wrap:anywhere; }
-  .voice p { text-wrap:pretty; }
+  /* quote हो या hike वाली बात, सबका font एक */
+  .voice > :is(blockquote, p) { color:var(--quote); font:400 18px/27px var(--serif); text-wrap:pretty; overflow-wrap:anywhere; }
   /* hike नाम की ही लाइन में, दाईं तरफ़: बड़ा नंबर, नीचे छोटा "hike" */
   .voice .hike { flex:none; margin-left:auto; color:var(--faint); font:400 12px/16px var(--mono); text-align:right; }
   .voice .hike b { display:block; color:var(--accent-ink); font:500 32px/34px var(--sans); letter-spacing:-.04em; }

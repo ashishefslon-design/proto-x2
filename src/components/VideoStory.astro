@@ -1,0 +1,94 @@
+---
+// एक student का video testimonial: font VoiceCard जैसे (.voice की style StudentWall में); ऊपर video, फिर description, सबसे नीचे नाम और role। src न हो तो यही player नमूने की तरह चलता है
+import { videoStory as v } from '../data/voices';
+
+const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+---
+
+<figure class="voice video" data-length={v.length} data-captions={JSON.stringify(v.captions)}>
+  {v.src ? (
+    <video class="screen" src={v.src} poster={v.poster || undefined} controls playsinline preload="none"></video>
+  ) : (
+    <div class="screen">
+      <span class="tag">Sample</span>
+      <svg class="person" viewBox="0 0 200 180" aria-hidden="true">
+        <circle cx="100" cy="66" r="34" />
+        <path d="M28 180c4-42 32-64 72-64s68 22 72 64" />
+      </svg>
+      <p class="caption" data-caption>{v.captions[0].line}</p>
+      <button class="play" type="button" data-play aria-label="Play the sample video"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M8 5l11 7-11 7z" /><path class="stop" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></svg></button>
+      <div class="bar"><i data-bar></i></div>
+      <span class="time"><span data-now>0:00</span> / {clock(v.length)}</span>
+    </div>
+  )}
+  <blockquote>{v.about}</blockquote>
+  <figcaption>
+    {v.photo ? <img class="avatar" src={v.photo} alt="" width="36" height="36" loading="lazy" /> : <svg class="avatar blank" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="14" r="6" /><path d="M6 36c0-8 5-12 12-12s12 4 12 12" /></svg>}
+    <span><b>{v.name}</b><small>{v.role}</small></span>
+  </figcaption>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.video').forEach((box) => {
+    if (box.querySelector('video')) return; // असली video अपने controls से चलता है
+
+    // नमूना: असली video नहीं, सिर्फ़ घड़ी चलती है
+    const get = (name: string) => box.querySelector<HTMLElement>(`[data-${name}]`)!;
+    const [button, bar, time, caption] = ['play', 'bar', 'now', 'caption'].map(get);
+    const length = Number(box.dataset.length);
+    const captions: { at: number; line: string }[] = JSON.parse(box.dataset.captions!);
+    let now = 0;
+    let timer = 0;
+    const draw = () => {
+      bar.style.transform = `scaleX(${now / length})`;
+      time.textContent = `${Math.floor(now / 60)}:${String(Math.floor(now % 60)).padStart(2, '0')}`;
+      const { line } = captions.filter((c) => c.at <= now).pop()!;
+      if (caption.textContent !== line) caption.textContent = line;
+    };
+    const stop = () => {
+      clearInterval(timer);
+      timer = 0;
+      box.classList.remove('playing');
+      button.setAttribute('aria-label', 'Play the sample video');
+    };
+    const play = () => {
+      if (timer) return;
+      if (now >= length) now = 0;
+      let last = performance.now();
+      box.classList.add('playing');
+      button.setAttribute('aria-label', 'Pause the sample video');
+      timer = window.setInterval(() => {
+        const t = performance.now();
+        now = Math.min(length, now + (t - last) / 1000);
+        last = t;
+        draw();
+        if (now >= length) stop();
+      }, 100);
+      draw();
+    };
+    button.addEventListener('click', () => (timer ? stop() : play()));
+  });
+</script>
+
+<style>
+  .screen { position:relative; display:block; width:100%; aspect-ratio:16/9; margin-bottom:14px; overflow:hidden; border:1px solid var(--line); border-radius:var(--round); background:var(--stripes), var(--bg); object-fit:cover; }
+  .person { position:absolute; bottom:0; left:50%; height:78%; fill:var(--bg); stroke:var(--draw); stroke-width:1.2; transform:translateX(-50%); }
+  .tag { position:absolute; z-index:1; top:14px; left:14px; padding:3px 10px; border:1px solid var(--outline); border-radius:99px; background:var(--bg); color:var(--text); font:400 12px/18px var(--mono); }
+  .play { position:absolute; z-index:1; top:50%; left:50%; display:grid; place-items:center; width:60px; height:60px; margin:-30px 0 0 -30px; border:0; border-radius:50%; background:var(--accent); cursor:pointer; transition:opacity .2s, transform .2s; }
+  .play:hover { transform:scale(1.05); }
+  .play svg { width:26px; height:26px; fill:#0e0e0e; }
+  .stop, .playing .go { display:none; }
+  .playing .stop { display:block; }
+  /* चलते समय बटन हट जाता है; mouse या keyboard लाने पर वापस */
+  @media (hover:hover) and (min-width:720px) { .playing .screen:not(:hover) .play:not(:focus-visible) { opacity:0; } }
+  /* मोबाइल और touch पर चलते समय छोटा होकर ऊपर दाएँ कोने में, ताकि caption न ढके */
+  @media (hover:none), (max-width:719px) { .playing .screen .play { top:10px; right:10px; left:auto; width:36px; height:36px; margin:0; opacity:1; } .playing .play svg { width:18px; height:18px; } }
+  .caption { position:absolute; z-index:1; right:14px; bottom:44px; left:14px; width:fit-content; max-width:420px; margin-inline:auto; padding:5px 12px; border-radius:8px; background:var(--text); color:var(--bg); font-size:14px; line-height:20px; text-align:center; text-wrap:balance; opacity:0; transition:opacity .2s; }
+  .playing .caption { opacity:1; }
+  .bar { position:absolute; right:76px; bottom:20px; left:14px; height:4px; overflow:hidden; border-radius:4px; background:var(--outline); }
+  .bar i { display:block; height:100%; background:var(--accent); transform:scaleX(0); transform-origin:0 50%; }
+  .time { position:absolute; right:10px; bottom:12px; padding-inline:4px; border-radius:4px; background:var(--bg); color:var(--text); font:400 11px/20px var(--mono); letter-spacing:-.05em; }
+
+  .video figcaption { margin:14px 0 0; }
+  .blank { border:1px solid var(--outline); fill:none; stroke:var(--draw); stroke-width:1.2; }
+</style>
