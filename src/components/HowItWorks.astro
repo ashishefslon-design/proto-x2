@@ -229,7 +229,7 @@ const stops = [
   .done .node, .now .node { fill:var(--text); stroke:var(--text); }
   .pulse { stroke:var(--text); stroke-width:1.4; opacity:0; }
   /* मंज़िल: रास्ते के अंत में हरा झंडा */
-  .pole { stroke:var(--faint); stroke-width:2; }
+  .pole { stroke:#8a8a8a; stroke-width:2; }
   .flag { fill:#22c55e; stroke:none; transform-box:fill-box; transform-origin:0 50%; }
   .road text { fill:var(--faint); stroke:none; font-size:18px; }
   .road .now text { fill:var(--text); }
@@ -241,17 +241,17 @@ const stops = [
   .cal { --top:76px; --slot:124px; container-type:inline-size; order:-1; display:grid; grid-template-columns:1fr 1fr; height:336px; margin:-24px 0 20px; }
   .day { position:relative; min-width:0; }
   /* दिनों के बीच की dashed लाइनें, ऊपर-नीचे घुलती हुई */
-  .day::before, .day:last-child::after { content:""; position:absolute; inset:0 auto 0 0; width:1px; background:repeating-linear-gradient(var(--outline) 0 7px, transparent 7px 14px); -webkit-mask-image:linear-gradient(transparent, #000 20%, #000 80%, transparent); mask-image:linear-gradient(transparent, #000 20%, #000 80%, transparent); }
+  .day::before, .day:last-child::after { content:""; position:absolute; inset:0 auto 0 0; width:1px; background:repeating-linear-gradient(#808080 0 7px, transparent 7px 14px); -webkit-mask-image:linear-gradient(transparent, #020202 20%, #020202 80%, transparent); mask-image:linear-gradient(transparent, #020202 20%, #020202 80%, transparent); }
   .day:last-child::after { left:auto; right:0; }
   .date { padding-top:32px; color:var(--day1); font-size:13px; font-weight:500; line-height:20px; letter-spacing:.06em; text-align:center; text-transform:uppercase; }
   .day + .day .date { color:var(--day2); }
-  .slot { position:absolute; z-index:1; top:var(--top); left:0; right:0; height:var(--slot); padding:14px; background:#bf4a17; color:#fff; font-size:13px; line-height:18px; }
+  .slot { position:absolute; z-index:1; top:var(--top); left:0; right:0; height:var(--slot); padding:14px; background:#bf4a17; color:#fefefe; font-size:13px; line-height:18px; }
   .day + .day .slot { top:calc(var(--top) + var(--slot)); background:#2450c4; }
   .slot b, .slot time { display:block; }
   .slot b { font-size:15px; font-weight:500; line-height:20px; letter-spacing:-.01em; }
   .slot time { margin-top:2px; white-space:nowrap; font-variant-numeric:tabular-nums; }
-  .slot > .join { position:absolute; bottom:8px; left:26px; padding:7px 12px; background:#fff; color:#000; font-weight:500; white-space:nowrap; box-shadow:0 8px 24px rgb(0 0 0 / .45); }
-  .join svg { position:absolute; top:-10px; left:-14px; width:24px; height:24px; fill:#000; stroke:#fff; stroke-width:1.6; }
+  .slot > .join { position:absolute; bottom:8px; left:26px; padding:7px 12px; background:#fefefe; color:#020202; font-weight:500; white-space:nowrap; box-shadow:0 8px 24px rgb(2 2 2 / .45); }
+  .join svg { position:absolute; top:-10px; left:-14px; width:24px; height:24px; fill:#020202; stroke:#fefefe; stroke-width:1.6; }
 
   /* पतले column में text एक-एक लाइन में रहे, ताकि button समय को न ढके */
   @container (max-width:300px) { .slot { padding:12px 10px; font-size:12px; white-space:nowrap; } .slot b { font-size:13px; letter-spacing:-.02em; } .slot > .join { left:16px; padding-inline:8px; } }
@@ -265,7 +265,7 @@ const stops = [
   .ends { display:flex; justify-content:space-between; margin-bottom:24px; color:var(--faint); font-size:13px; line-height:20px; }
   .map { display:flex; height:252px; }
   /* students की list: बीच वाला पूरा, बाकी छोटे और धुंधले, किनारों पर कटते हुए */
-  .reel { position:relative; flex:none; width:64px; overflow:hidden; -webkit-mask-image:linear-gradient(transparent, #000 16%, #000 84%, transparent); mask-image:linear-gradient(transparent, #000 16%, #000 84%, transparent); }
+  .reel { position:relative; flex:none; width:64px; overflow:hidden; -webkit-mask-image:linear-gradient(transparent, #020202 16%, #020202 84%, transparent); mask-image:linear-gradient(transparent, #020202 16%, #020202 84%, transparent); }
   .reel img { position:absolute; top:94px; left:0; width:64px; height:64px; border-radius:50%; object-fit:cover; opacity:.55; transform:translateY(calc(var(--away) * 54px + clamp(-1, var(--away), 1) * 10px)) scale(.6875); transition:transform .8s cubic-bezier(.22,1,.36,1) .3s, opacity .5s .3s; }
   .reel .on { opacity:1; transform:none; }
   .reel .far { opacity:0; }
@@ -277,7 +277,7 @@ const stops = [
   .links path { stroke:var(--outline); stroke-width:1.2; stroke-dasharray:2 6; vector-effect:non-scaling-stroke; }
   .live { clip-path:inset(0% 100% 0% 0%); }
   .live.on { clip-path:inset(0% 0% 0% 0%); }
-  .links .live path { stroke:var(--faint); stroke-width:1.5; stroke-dasharray:none; }
+  .links .live path { stroke:#8a8a8a; stroke-width:1.5; stroke-dasharray:none; }
   .links .live .signal { stroke:var(--text); stroke-width:3; stroke-dasharray:24px 600px; stroke-dashoffset:26px; }
 
   /* Referrals: एक के पीछे एक रखे cards */

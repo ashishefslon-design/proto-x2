@@ -16,7 +16,7 @@ const { hours, length, program } = Astro.props;
 
 <style>
   /* body का आख़िरी हिस्सा है, इसलिए sticky से हर समय नीचे टिकी रहती है और footer को नहीं ढकती */
-  .apply-bar { position:sticky; z-index:20; bottom:0; padding-bottom:env(safe-area-inset-bottom); background:var(--notch); border-top:1px solid var(--line); }
+  .apply-bar { position:sticky; z-index:20; bottom:0; padding-bottom:env(safe-area-inset-bottom); background:#0b0b0b; border-top:1px solid var(--line); }
   .inner { display:grid; gap:10px; padding:12px 20px; }
   .commit { display:none; color:var(--faint); font-size:15px; line-height:20px; }
   .commit b { color:var(--text); font-weight:500; }
