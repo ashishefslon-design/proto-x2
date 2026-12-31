@@ -1,0 +1,47 @@
+---
+// home का दूसरा रूप: सीढ़ी की drawing की जगह दाईं तरफ़ चलता video card। नीचे के सारे sections home (index.astro) वाले ही हैं
+import Faq from '../components/Faq.astro';
+import HeroNotch from '../components/HeroNotch.astro';
+import HeroVideo from '../components/HeroVideo.astro';
+import Layout from '../components/Layout.astro';
+import Button from '../components/Button.astro';
+import SalarySlider from '../components/SalarySlider.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import StudentWall from '../components/StudentWall.astro';
+import { applyUrl } from '../data/site';
+---
+
+<Layout title="CodeKaro: 1-on-1 Developer Mentorship" description="1-on-1 mentorship in Frontend, Backend and GenAI with placement assistance.">
+  <section class="frame hero">
+    <div>
+      <HeroNotch />
+      <h1>Get the tech career you deserve faster with personalized mentorship</h1>
+      <p class="pitch">Learn 1-on-1 in Frontend, Backend or GenAI, get your work reviewed by a mentor, and prepare for interviews with placement assistance.</p>
+      <div class="actions">
+        <Button href={applyUrl('home_page', 'hero')}>Book a 1-on-1 call <span aria-hidden="true">→</span></Button>
+        <a class="btn line" href="#feedback">Read student stories <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <HeroVideo />
+  </section>
+
+  <HowItWorks />
+
+  <StudentWall />
+  <SalarySlider />
+
+  <Faq />
+</Layout>
+
+<style>
+  .hero { display:grid; gap:36px; padding-block:24px 48px; }
+  h1 { padding-top:28px; font-size:clamp(26px, 7.2vw, 38px); line-height:1.14; letter-spacing:-.04em; text-wrap:balance; }
+  .pitch { max-width:520px; padding-block:18px 24px; font-size:16px; line-height:1.55; text-wrap:pretty; }
+  .actions { display:flex; flex-wrap:wrap; gap:8px; }
+  .actions :global(.btn) { height:44px; }
+  @media (max-width:479px) { .actions :global(.btn) { width:100%; } }
+  @media (min-width:768px) {
+    .hero { grid-template-columns:1fr auto; gap:48px; align-items:center; padding-block:48px 64px; }
+    h1 { font-size:clamp(32px, 4vw, 38px); }
+  }
+</style>

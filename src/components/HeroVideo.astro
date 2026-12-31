@@ -1,0 +1,93 @@
+---
+// हीरो का खड़ा video card: अपने आप बिना आवाज़ चलता है, ऊपर बदलती लाइनें, नीचे progress; दबाने पर बड़ा होकर आवाज़ के साथ खुलता है।
+// असली video मिलने पर: file public/ में रखें और src में उसका रास्ता लिखें। तब तक photo हल्की-सी चलती है और दबाने पर "Video coming soon" आता है
+const v = {
+  src: '',
+  poster: '/assets/img/ashish-shukla.webp',
+  title: 'Meet Ashish, mentor',
+  lines: ['Learn 1-on-1 in Frontend, Backend or GenAI.', 'Get your work reviewed by a mentor.', 'Prepare for interviews with placement assistance.'],
+};
+---
+
+<div class="reel" data-lines={JSON.stringify(v.lines)}>
+  <button class="card" type="button" aria-label={`${v.title}. Watch the intro`}>
+    {v.src
+      ? <video src={v.src} poster={v.poster} muted loop playsinline preload="metadata"></video>
+      : <img src={v.poster} alt="" width="672" height="672" />}
+    <span class="shade"></span>
+    <span class="text">
+      <span class="say">{v.lines[0]}</span>
+      <span class="who">
+        <span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" /></svg></span>
+        <span>{v.title}<br /><span data-note role="status">Watch the intro</span></span>
+      </span>
+    </span>
+    <span class="done"></span>
+  </button>
+  {v.src && (
+    <dialog aria-label={v.title}>
+      <form method="dialog"><button>Close</button></form>
+      <video src={v.src} poster={v.poster} controls playsinline preload="none"></video>
+    </dialog>
+  )}
+</div>
+
+<script>
+  const reel = document.querySelector<HTMLElement>('.reel')!;
+  const card = reel.querySelector<HTMLButtonElement>('.card')!;
+  const clip = card.querySelector('video');
+  const say = card.querySelector<HTMLElement>('.say')!;
+  const done = card.querySelector<HTMLElement>('.done')!;
+  const dialog = reel.querySelector('dialog');
+  const lines: string[] = JSON.parse(reel.dataset.lines!);
+  const LOOP = 12; // photo वाले card का एक चक्कर, सेकंड में
+
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    clip?.play().catch(() => {});
+    const start = performance.now();
+    setInterval(() => {
+      const part = clip ? clip.currentTime / (clip.duration || 1) : ((performance.now() - start) / 1000 % LOOP) / LOOP;
+      done.style.transform = `scaleX(${part})`;
+      const line = lines[Math.min(lines.length - 1, Math.floor(part * lines.length))];
+      if (say.textContent === line) return;
+      say.textContent = line;
+      say.animate({ opacity: [0, 1] }, 300);
+    }, 100);
+  }
+
+  card.addEventListener('click', () => {
+    if (!dialog) { card.querySelector('[data-note]')!.textContent = 'Video coming soon'; return; }
+    clip?.pause();
+    dialog.showModal();
+    dialog.querySelector('video')!.play().catch(() => {});
+  });
+  dialog?.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+  dialog?.addEventListener('close', () => {
+    dialog.querySelector('video')!.pause();
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) clip?.play().catch(() => {});
+  });
+</script>
+
+<style>
+  .card { position:relative; display:block; width:280px; max-width:100%; aspect-ratio:4/5; padding:0; overflow:hidden; border:0; border-radius:22px; background:#0e0e0e; color:#fefefe; text-align:left; cursor:pointer; }
+  /* किनारे का हल्का घेरा और छाया card के बाहर */
+  .reel { width:fit-content; max-width:100%; border-radius:22px; box-shadow:0 0 0 5px var(--chip), 0 30px 70px var(--shadow); }
+  .card > :is(img, video) { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:46% 50%; }
+  .card > img { transform-origin:50% 30%; animation:drift 12s ease-in-out infinite alternate; }
+  @keyframes drift { from { transform:scale(1); } to { transform:scale(1.1) translateX(-1.5%); } }
+  .shade { position:absolute; inset:40% 0 0; background:linear-gradient(transparent, rgb(8 8 8 / .92) 82%); }
+  .text { position:absolute; right:16px; bottom:18px; left:16px; display:grid; gap:10px; }
+  .say { font:500 17px/21px var(--sans); letter-spacing:-.015em; text-wrap:balance; }
+  .who { display:flex; align-items:center; gap:10px; font:400 14px/18px var(--sans); }
+  .go { display:grid; flex:none; place-items:center; width:34px; height:34px; border-radius:50%; background:#fefefe; transition:transform .2s; }
+  .card:hover .go { transform:scale(1.08); }
+  .go svg { width:18px; height:18px; fill:var(--accent); }
+  .done { position:absolute; inset:auto 0 0; height:3px; background:var(--accent); transform:scaleX(0); transform-origin:0 50%; }
+
+  dialog { width:min(430px, 100vw - 40px, (100dvh - 80px) * .8); margin:auto; overflow:hidden; border:0; border-radius:22px; background:#0e0e0e; }
+  dialog::backdrop { background:rgb(2 2 2 / .8); }
+  dialog video { display:block; width:100%; aspect-ratio:4/5; object-fit:cover; }
+  dialog button { position:absolute; z-index:1; top:14px; right:14px; height:36px; padding:0 16px; border:0; border-radius:99px; background:#fefefe; color:#0e0e0e; font:500 14px/1 var(--sans); cursor:pointer; }
+
+  @media (prefers-reduced-motion:reduce) { .card > img { animation:none; } }
+</style>
