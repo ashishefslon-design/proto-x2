@@ -16,7 +16,7 @@ import { applyUrl } from '../data/site';
       <div class="sky"><div class="frame"><HeroStairs /></div></div>
       <HeroNotch />
     </div>
-    <h1 class="x">Get the tech career you deserve faster with personalized mentorship</h1>
+    <h1>Get the tech career you deserve faster with personalized mentorship</h1>
     <div class="pitch">
       <p>Learn 1-on-1 in Frontend, Backend or GenAI, get your work reviewed by a mentor, and prepare for interviews with placement assistance.</p>
       <div class="actions">
@@ -41,17 +41,16 @@ import { applyUrl } from '../data/site';
   .sky { position:absolute; inset:0 var(--edge); overflow:hidden; }
   .sky .frame { position:relative; height:100%; }
   .sky :global(.stairs) { position:absolute; right:0; bottom:20px; width:auto; height:222px; }
-  h1 { padding:16px 0 18px; font-size:clamp(28px, 8vw, 45px); line-height:1.1; letter-spacing:-.04em; text-wrap:balance; }
-  .pitch { display:grid; gap:20px; padding:20px 0 28px; }
-  .pitch p { font-size:16px; line-height:1.55; text-wrap:pretty; }
+  h1 { padding:16px 0 0; font-size:clamp(28px, 8vw, 45px); line-height:1.1; letter-spacing:-.04em; text-wrap:balance; }
+  .pitch { display:grid; gap:20px; padding:16px 0 28px; }
+  .pitch p { max-width:560px; font-size:16px; line-height:1.55; text-wrap:pretty; }
   .actions { display:flex; flex-wrap:wrap; gap:8px; }
   .actions :global(.btn) { height:44px; }
   @media (max-width:479px) { .actions :global(.btn) { width:100%; } }
   @media (min-width:768px) {
     .draw { height:370px; padding-top:24px; }
     .sky :global(.stairs) { bottom:22px; height:330px; }
-    h1 { padding-block:20px 24px; }
-    .pitch { grid-template-columns:1fr auto; gap:40px; align-items:center; padding-block:24px 28px; }
-    .actions { flex-wrap:nowrap; }
+    h1 { padding-top:20px; }
+    .pitch { gap:24px; padding-block:18px 32px; }
   }
 </style>

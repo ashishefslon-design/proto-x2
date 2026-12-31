@@ -56,13 +56,9 @@ p { color:var(--muted); }
 .block::before { content:""; display:block; height:var(--gap); margin-inline:var(--edge); border-block:1px solid var(--line); background:var(--stripes); }
 .block { margin-top:-1px; }
 
-/* section का सिरा: heading की पतली row, फिर mono में एक लाइन */
-.sec { position:relative; }
-/* heading के दोनों सिरों पर + का निशान, नक्शे जैसा */
-.sec::before, .sec::after { content:"+"; position:absolute; z-index:1; top:-9px; left:-5px; color:var(--faint); font:400 15px/18px var(--mono); }
-.sec::after { left:auto; right:-5px; }
-.sec h2 { padding:7px 0; font-size:28px; line-height:34px; letter-spacing:-.03em; text-wrap:balance; }
-.sec .lead { padding:13px 0; color:var(--faint); font:400 14px/22px var(--mono); text-wrap:pretty; }
+/* section का सिरा: heading, फिर mono में एक लाइन; इनके बीच कोई अलग करने वाली लाइन नहीं */
+.sec h2 { padding-top:28px; font-size:28px; line-height:34px; letter-spacing:-.03em; text-wrap:balance; }
+.sec .lead { padding:8px 0 10px; color:var(--faint); font:400 14px/22px var(--mono); text-wrap:pretty; }
 @media (min-width:768px) { .sec h2 { font-size:30px; line-height:36px; } }
 
 .btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; height:40px; padding:0 20px; border:1px solid var(--btn); border-radius:99px; background:var(--btn); color:var(--bg); font-size:14px; font-weight:500; white-space:nowrap; transition:background .15s, border-color .15s; }
@@ -133,7 +129,7 @@ figcaption small { display:block; color:var(--faint); font-size:13px; line-heigh
 }
 
 /* FAQ: laptop पर दो column, सवालों के बीच जगह; खुलने वाले सवाल के आगे तीर */
-.faq-mail { padding:13px 0; color:var(--faint); font:400 14px/22px var(--mono); }
+.faq-mail { padding:8px 0 0; color:var(--faint); font:400 14px/22px var(--mono); }
 .faq-mail a { color:var(--accent-ink); }
 .faq-mail a:hover { text-decoration:underline; text-underline-offset:4px; }
 .faq-list { padding-block:20px 32px; }
