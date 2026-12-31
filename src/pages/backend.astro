@@ -8,6 +8,7 @@ import HowItWorks from '../components/HowItWorks.astro';
 import Layout from '../components/Layout.astro';
 import PixelButton from '../components/PixelButton.astro';
 import Pricing from '../components/Pricing.astro';
+import TrackArt from '../components/TrackArt.astro';
 import { applyUrl, details } from '../data/site';
 
 const phases = [
@@ -42,10 +43,10 @@ const extras = [
         <a class="btn line" href="#curriculum">See the curriculum <span aria-hidden="true">↓</span></a>
       </div>
     </div>
-    <div class="art" aria-hidden="true"></div>
+    <div class="art"><TrackArt id="backend" /></div>
   </section>
 
-  <section class="wrap fit">
+  <section class="wrap block"><div class="fit">
     <div>
       <h2>Who this is for</h2>
       <ul>{details.backend.who.map((w) => <li>{w}</li>)}</ul>
@@ -55,14 +56,14 @@ const extras = [
       <p>You will be able to make a job switch in the next 3 to 4 months.</p>
       <p class="maybe">Tentative, as it depends on your current skill set and the time you can give.</p>
     </div>
-  </section>
+  </div></section>
 
   <CourseTimeline stages={stages} />
 
-  <section class="wrap block part" id="curriculum">
-    <div class="title">
-      <h2>What we cover</h2>
-      <p class="lead">Four phases, in this order. On the onboarding call we draw your own plan from it, around what you already know.</p>
+  <section class="wrap block" id="curriculum">
+    <div class="sec">
+      <h2 class="x">What we cover<sup aria-hidden="true">({phases.length})</sup></h2>
+      <p class="lead x">Four phases, in this order. On the onboarding call we draw your own plan from it, around what you already know.</p>
     </div>
     <ol class="phases">
       {phases.map((p, i) => (
@@ -80,10 +81,10 @@ const extras = [
 
   <HowItWorks />
 
-  <section class="wrap block part" id="extras">
-    <div class="title">
-      <h2>What you get along the way</h2>
-      <p class="lead">Building is half of it. The other half ends in an offer.</p>
+  <section class="wrap block" id="extras">
+    <div class="sec">
+      <h2 class="x">What you get along the way<sup aria-hidden="true">({extras.length})</sup></h2>
+      <p class="lead x">Building is half of it. The other half ends in an offer.</p>
     </div>
     <dl>{extras.map((e) => <div><dt>{e.name}</dt><dd>{e.text}</dd></div>)}</dl>
   </section>
@@ -99,73 +100,58 @@ const extras = [
 </Layout>
 
 <style>
-  h1, .title h2 { font-family:var(--title); letter-spacing:-.03em; line-height:1.14; }
-  h1 { font-size:clamp(36px, 10vw, 47px); font-weight:500; }
+  /* हीरो: बाईं तरफ़ बात, दाईं तरफ़ home वाली backend drawing */
+  .intro { display:grid; }
+  .words { display:flex; flex-direction:column; }
+  h1 { padding:20px var(--pad) 0; font-size:clamp(34px, 9.6vw, 46px); line-height:1.1; letter-spacing:-.04em; }
+  .words > p { max-width:480px; padding:14px var(--pad) 24px; font-size:16px; text-wrap:pretty; }
+  .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; padding:20px var(--pad); border-top:1px solid var(--line); }
+  .actions :global(.btn) { height:44px; }
+  .art { order:-1; display:grid; place-items:center; height:290px; padding:20px; border-bottom:1px solid var(--line); }
+  .art :global(.drawing) { width:auto; max-height:250px; }
 
-  /* हीरो: बाईं तरफ़ text, दाईं तरफ़ home वाली backend image */
-  .intro { display:grid; padding-block:0 48px; overflow:hidden; background:#040404; }
-  .words > p { max-width:460px; margin-top:18px; font-size:18px; line-height:1.5; color:#a1a1aa; text-wrap:pretty; }
-  .actions { display:flex; flex-wrap:wrap; gap:16px; margin-top:32px; }
-  .actions :global(.btn) { justify-content:center; gap:10px; height:44px; padding-inline:28px; font-size:15px; font-weight:400; }
-  .actions :global(.pixel) { font-weight:500; }
-  .art { order:-1; height:300px; margin-inline:-20px; background:url(/mentorships/backend.webp?v=7) center / 400px 640px no-repeat; image-rendering:pixelated; }
-
-  .fit { display:grid; gap:36px; padding-top:48px; }
-  .fit h2 { font-size:18px; font-weight:500; line-height:1.4; letter-spacing:-.015em; }
-  .fit ul { display:grid; gap:8px; margin-top:12px; padding-left:18px; color:var(--muted); }
+  .fit { display:grid; }
+  .fit > div { padding:20px var(--pad) 24px; }
+  .fit > div + div { border-top:1px solid var(--line); }
+  .fit h2 { color:var(--faint); font:400 13px/20px var(--mono); letter-spacing:0; }
+  .fit ul { display:grid; gap:6px; margin-top:8px; padding-left:16px; color:var(--text); }
   .fit li::marker { color:var(--faint); }
-  .fit p { max-width:440px; margin-top:12px; text-wrap:balance; }
-  .fit .maybe { margin-top:6px; color:var(--faint); font-size:14px; }
+  .fit p { max-width:400px; margin-top:8px; color:var(--text); text-wrap:pretty; }
+  .fit .maybe { margin-top:4px; color:var(--faint); font-size:14px; }
 
-  .part { padding-top:var(--above); }
-  .title { margin-bottom:56px; text-align:center; }
-  .title h2 { font-size:32px; font-weight:500; letter-spacing:-.025em; line-height:1.15; text-wrap:balance; }
-  .title .lead { max-width:560px; margin:8px auto 0; text-wrap:balance; }
-
-  /* चार phase ऊपर से नीचे एक रास्ते पर, bento के roadmap जैसे। हर topic एक लाइन: नाम, फिर उसमें क्या सीखेंगे */
+  /* चार phase की table: बाईं तरफ़ phase, दाईं तरफ़ हर topic की एक row */
   .phases { list-style:none; }
-  .phases > li { position:relative; display:grid; gap:20px; padding:0 0 56px 32px; }
-  .phases > li:last-child { padding-bottom:0; }
-  .phases > li::before { content:""; position:absolute; top:12px; bottom:-12px; left:5px; width:1px; background:var(--outline); }
-  .phases > li:last-child::before { display:none; }
-  .phases > li::after { content:""; position:absolute; top:5px; left:0; width:11px; height:11px; background:#5fc583; box-shadow:0 0 0 5px var(--bg); }
-  .step { color:var(--faint); font-size:14px; line-height:21px; }
-  h3 { margin-top:4px; font-size:22px; line-height:1.25; letter-spacing:-.025em; }
-  .about p:last-child { max-width:340px; margin-top:8px; text-wrap:pretty; }
-  .phases ul { list-style:none; }
-  .phases ul li { display:grid; grid-template-columns:104px 1fr; gap:16px; padding:12px 0; border-bottom:1px solid var(--rule); font-size:15px; line-height:22px; }
-  .phases ul li:last-child { border-bottom:0; }
-  .phases b { font-weight:500; color:var(--text); }
-  .phases ul span { color:var(--muted); }
+  .phases > li { display:grid; }
+  .phases > li + li { border-top:1px solid var(--line); }
+  .about { padding:20px var(--pad); }
+  .step { color:var(--faint); font:400 13px/20px var(--mono); }
+  h3 { margin-top:2px; font-size:20px; line-height:26px; }
+  .about p:last-child { max-width:420px; margin-top:6px; text-wrap:pretty; }
+  .phases ul { list-style:none; border-top:1px dashed var(--line); }
+  .phases ul li { display:grid; grid-template-columns:112px 1fr; gap:12px; padding:10px var(--pad); font-size:14px; line-height:22px; }
+  .phases ul li + li { border-top:1px solid var(--line); }
+  .phases b { font:500 13px/22px var(--mono); letter-spacing:-.02em; }
+  .phases ul span { color:var(--faint); }
 
-  dl { border-top:1px solid var(--rule); }
-  dl > div { display:grid; gap:6px; padding:24px 0; border-bottom:1px solid var(--rule); }
-  dt { font-size:18px; font-weight:500; letter-spacing:-.01em; }
-  dd { max-width:560px; color:var(--muted); font-size:16px; text-wrap:pretty; }
+  dl > div { display:grid; gap:4px; padding:16px var(--pad) 18px; }
+  dl > div + div { border-top:1px solid var(--line); }
+  dt { font-weight:500; line-height:24px; }
+  dd { color:var(--faint); text-wrap:pretty; }
 
-  @media (max-width:479px) { .actions :global(.btn) { width:240px; } }
+  @media (max-width:479px) { .actions :global(.btn) { width:100%; } }
   @media (min-width:768px) {
-    .intro { grid-template-columns:1fr 1fr; min-height:440px; padding-block:0; }
-    .words { align-self:center; padding-block:64px; }
-    .art { order:0; height:auto; margin-inline:0 -20px; background-size:800px 1280px; }
+    .intro { grid-template-columns:1fr 1fr; min-height:420px; }
+    h1 { padding-top:28px; font-size:42px; }
+    .art { order:0; height:auto; border-bottom:0; border-left:1px solid var(--line); }
+    .art :global(.drawing) { max-height:350px; }
     .fit { grid-template-columns:1fr 1fr; }
-    .phases > li { grid-template-columns:2fr 3fr; gap:40px; padding-bottom:80px; }
-    .about { position:sticky; top:32px; align-self:start; }
-    .phases ul { margin-top:-13px; }
-    .phases ul li { grid-template-columns:120px 1fr; }
-    dl > div { grid-template-columns:2fr 3fr; gap:48px; padding-block:28px; }
-  }
-  @media (min-width:1024px) {
-    h1 { font-size:var(--h1); }
-    .intro { min-height:500px; }
-    .art { margin-right:-40px; }
-    .title { margin-bottom:72px; }
-    .title h2 { font-size:var(--h2); }
-    h3 { font-size:var(--h3-cell); }
-    /* लाइनें page की side लाइनों तक, FAQ जैसी */
-    dl { margin-inline:-40px; }
-    dl > div { padding-inline:40px; }
-    .phases ul li { grid-template-columns:170px 1fr; padding-block:15px; font-size:16px; }
-    .phases ul { margin-top:-16px; }
+    .fit > div + div { border-top:0; border-left:1px solid var(--line); }
+    .phases > li { grid-template-columns:2fr 3fr; }
+    .about { position:sticky; top:var(--bar); align-self:start; }
+    .phases ul { border-top:0; border-left:1px solid var(--line); }
+    .phases ul li { grid-template-columns:136px 1fr; padding-block:12px; }
+    dl > div { grid-template-columns:2fr 3fr; gap:0; padding:0; }
+    dt, dd { padding:16px var(--pad) 18px; }
+    dd { border-left:1px solid var(--line); }
   }
 </style>

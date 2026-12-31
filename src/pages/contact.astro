@@ -38,11 +38,12 @@ const ways = [
 
 <style>
   /* LegalPage की list और लिंक वाली style यहाँ नहीं चाहिए */
-  ul.ways.ways { gap:12px; margin-top:32px; padding:0; list-style:none; }
-  .ways.ways a { position:relative; display:grid; gap:4px; padding:20px 52px 20px 20px; border:1px solid var(--rule); border-radius:16px; background:var(--card); text-decoration:none; transition:border-color .15s; }
-  .ways.ways a:hover { border-color:var(--outline); }
-  .name { color:var(--faint); font-size:14px; line-height:20px; }
-  .value { font-size:18px; line-height:26px; letter-spacing:-.01em; }
-  .ways svg { position:absolute; top:22px; right:20px; width:14px; height:14px; fill:none; stroke:var(--faint); stroke-width:1.2; }
-  @media (min-width:640px) { ul.ways.ways { grid-template-columns:1fr 1fr; } }
+  ul.ways.ways { gap:0; margin-top:28px; padding:0; border:1px solid var(--outline); list-style:none; }
+  .ways li + li { border-top:1px solid var(--outline); }
+  .ways.ways a { position:relative; display:grid; gap:4px; padding:16px 48px 16px 16px; text-decoration:none; transition:background .15s; }
+  .ways.ways a:hover { background:var(--ghost); }
+  .name { color:var(--faint); font:400 13px/20px var(--mono); }
+  .value { font-size:17px; font-weight:500; line-height:26px; letter-spacing:-.015em; }
+  .ways svg { position:absolute; top:19px; right:16px; width:14px; height:14px; fill:none; stroke:var(--faint); stroke-width:1.2; }
+  @media (min-width:640px) { ul.ways.ways { grid-template-columns:1fr 1fr; } .ways li + li { border-top:0; border-left:1px solid var(--outline); } }
 </style>

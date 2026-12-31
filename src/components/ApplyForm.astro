@@ -116,18 +116,18 @@ const { campaign, back = false } = Astro.props;
   [data-chosen] { margin-top:14px; }
   .q .ask { margin-top:2px; }
   .dots { display:flex; margin-left:auto; align-items:center; gap:6px; }
-  .dots i { width:6px; height:6px; border-radius:50%; background:var(--outline); opacity:.6; transition:background .2s, opacity .2s; }
-  .dots .on { background:var(--text); opacity:1; }
+  .dots i { width:7px; height:7px; background:var(--outline); opacity:.6; transition:background .2s, opacity .2s; }
+  .dots .on { background:var(--accent); opacity:1; }
   .q:not([hidden]) { animation:arrive .35s both; }
   .q .ask { display:block; overflow-wrap:anywhere; }
-  form input:not([type=hidden]) { display:block; width:100%; height:48px; margin-top:14px; padding:0 14px; border:1px solid var(--line); border-radius:12px; background:var(--option); color:var(--text); font:inherit; font-size:16px; }
+  form input:not([type=hidden]) { display:block; width:100%; height:48px; margin-top:14px; padding:0 14px; border:1px solid var(--outline); border-radius:0; background:var(--option); color:var(--text); font:inherit; font-size:16px; }
   form input:focus { outline:0; border-color:var(--text); }
   form input[aria-invalid=true] { border-color:#f0603a; }
   .tel { position:relative; display:block; }
   .tel i { position:absolute; left:14px; line-height:48px; color:var(--faint); font-size:16px; font-style:normal; }
   .tel input:not([type=hidden]) { padding-left:52px; }
-  .err { margin-top:4px; color:#ff8a66; font-size:13px; line-height:18px; }
-  .send { width:100%; height:46px; margin-top:14px; border:0; border-radius:14px; background:var(--text); color:var(--bg); font:inherit; font-size:15px; font-weight:500; cursor:pointer; }
+  .err { margin-top:4px; color:var(--error); font-size:13px; line-height:18px; }
+  .send { width:100%; height:46px; margin-top:14px; border:0; background:var(--btn); color:var(--bg); font:inherit; font-size:15px; font-weight:500; cursor:pointer; }
   .send:hover { background:var(--btn-hover); }
   .note { text-wrap:balance; margin-top:12px; color:var(--faint); font-size:13px; line-height:18px; }
   @media (prefers-reduced-motion:reduce) { .q:not([hidden]) { animation:none; } }

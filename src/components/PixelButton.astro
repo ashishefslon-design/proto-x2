@@ -1,5 +1,5 @@
 ---
-// छोटे-छोटे pixel से बना सफ़ेद बटन: pointer के आसपास के pixel चमकते हैं, दबाने पर लहर फैलती है
+// मुख्य बटन: वैसे सादा; pointer के आसपास के pixel चमकते हैं, दबाने पर लहर फैलती है
 const { href } = Astro.props;
 ---
 
@@ -69,7 +69,7 @@ const { href } = Astro.props;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       cols = Math.ceil(w / TILE);
       rows = Math.ceil(h / TILE);
-      base = Float32Array.from({ length: cols * rows }, () => 0.03 + Math.random() ** 3 * 0.17);
+      base = Float32Array.from({ length: cols * rows }, () => 0);
       phase = base.map(() => Math.random() * 6.28);
       level = base.slice();
       draw();
@@ -83,7 +83,7 @@ const { href } = Astro.props;
 </script>
 
 <style>
-  .pixel { position:relative; isolation:isolate; overflow:hidden; background:var(--btn); color:var(--bg); font-weight:500; }
+  .pixel { position:relative; isolation:isolate; overflow:hidden; }
   .pixel:hover { background:var(--btn); }
   canvas { position:absolute; z-index:-1; inset:0; width:100%; height:100%; pointer-events:none; }
 </style>

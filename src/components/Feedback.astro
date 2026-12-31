@@ -22,13 +22,13 @@ const sentences = (quote: string) => {
 ---
 
 <section class="wrap block" id="feedback">
-  <div class="head stack">
-    <h2>{title}</h2>
-    <p class="lead">{lead}</p>
+  <div class="sec">
+    <h2 class="x">{title}</h2>
+    <p class="lead x">{lead}</p>
   </div>
-  <div class="masonry carousel" id="slides" role="region" aria-label="Student stories" tabindex="0">
+  <div class="carousel" id="slides" role="region" aria-label="Student stories" tabindex="0">
     {slides.map((f) => (
-      <figure class:list={['card', { video: f.thumb, move: f.from, big: big(f) }]}>
+      <figure class:list={[{ video: f.thumb, move: f.from, big: big(f) }]}>
         {f.thumb && (
           <a class="thumb" href={f.video || undefined} target="_blank" rel="noopener">
             <img src={`/stories/${f.thumb}.webp`} alt={f.alt} width="640" height="360" loading="lazy" />
@@ -103,3 +103,22 @@ const sentences = (quote: string) => {
     }).observe(slides);
   }
 </script>
+
+<style>
+  /* अपने आप चलता है (ऊपर की script), उँगली और trackpad से भी */
+  .carousel { display:flex; margin-inline:1px; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:none; }
+  .carousel::-webkit-scrollbar { display:none; }
+  .carousel:focus-visible { outline-offset:-2px; }
+  figure { flex:0 0 min(83%, 320px); display:flex; flex-direction:column; padding:20px; border-right:1px solid var(--line); }
+  figcaption { margin-top:auto; padding-top:20px; }
+  .thumb { position:relative; display:block; border:1px solid var(--line); }
+  .thumb img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; filter:grayscale(1); transition:filter .2s; }
+  figure:hover .thumb img { filter:none; }
+  .play { position:absolute; inset:0; margin:auto; width:48px; height:48px; background:var(--btn); }
+  .play::after { content:""; position:absolute; top:15px; left:18px; border-block:9px solid transparent; border-left:14px solid var(--bg); }
+  .result { color:var(--text); font-size:40px; font-weight:500; line-height:44px; letter-spacing:-.045em; }
+  .story { margin-top:10px; }
+  blockquote, blockquote p { color:var(--quote); font:400 17px/26px var(--serif); text-wrap:pretty; }
+  .mark-open { display:none; }
+  .big .say { margin-bottom:10px; color:var(--text); font-size:21px; line-height:29px; }
+</style>

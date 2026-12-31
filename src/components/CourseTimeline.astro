@@ -8,9 +8,9 @@ const all = Array.from({ length: total }, (_, i) => i + 1);
 ---
 
 <section class="wrap block" id="timeline">
-  <div class="title">
-    <h2>Your three months at a glance</h2>
-    <p class="lead">What you will be doing, and when. This is the usual pace, and we adjust it to you on the onboarding call.</p>
+  <div class="sec">
+    <h2 class="x">Your three months at a glance</h2>
+    <p class="lead x">What you will be doing, and when. This is the usual pace, and we adjust it to you on the onboarding call.</p>
   </div>
 
   <div class="chart">
@@ -27,7 +27,7 @@ const all = Array.from({ length: total }, (_, i) => i + 1);
             <p>{s.text}</p>
           </div>
           <div class="cells" aria-hidden="true">{all.map((w) => <i class:list={{ on: w >= s.weeks[0] && w <= s.weeks[1] }} />)}</div>
-          <div class="track"><p class="bar">{label(s.weeks)}</p></div>
+          <div class="track"><p class="bar"><span>{label(s.weeks)}</span></p></div>
         </li>
       ))}
     </ol>
@@ -35,45 +35,39 @@ const all = Array.from({ length: total }, (_, i) => i + 1);
 </section>
 
 <style>
-  .title { margin-bottom:56px; text-align:center; }
-  h2 { font-family:var(--title); font-size:32px; font-weight:500; letter-spacing:-.025em; line-height:1.15; text-wrap:balance; }
-  .lead { max-width:560px; margin:8px auto 0; text-wrap:balance; }
-  h3 { font-size:22px; line-height:1.25; letter-spacing:-.025em; }
+  h3 { font-size:18px; line-height:24px; }
   ol { list-style:none; }
-  .onboarding { --tone:#fefefe; --ink:#020202; }
-  .learning { --tone:#2450c4; --ink:#fefefe; }
-  .interview { --tone:#5fc583; --ink:#020202; }
-  .copy > p:last-child { margin-top:8px; text-wrap:pretty; }
+  ol > li + li { border-top:1px solid var(--line); }
+  /* तीन चरण, तीन भराव: सादा, धारीदार, रंगीन */
+  .onboarding { --tone:var(--text); --ink:var(--bg); }
+  .learning { --tone:repeating-linear-gradient(-45deg, var(--outline) 0 1px, transparent 1px 6px), var(--bg); --ink:var(--text); }
+  .interview { --tone:var(--accent); --ink:#0e0e0e; }
+  .copy > p:last-child { margin-top:6px; text-wrap:pretty; }
 
-  @media (max-width:1023px) {
+  @media (max-width:899px) {
     .scale, .track { display:none; }
-    ol > li { position:relative; padding:0 0 56px 32px; }
-    ol > li:last-child { padding-bottom:0; }
-    ol > li::before { content:""; position:absolute; top:12px; bottom:-12px; left:5px; width:1px; background:var(--outline); }
-    ol > li:last-child::before { display:none; }
-    ol > li::after { content:""; position:absolute; top:5px; left:0; width:11px; height:11px; background:var(--tone); box-shadow:0 0 0 5px var(--bg); }
-    .when { color:var(--faint); font-size:14px; line-height:21px; }
-    h3 { margin-top:4px; }
+    ol > li { padding:20px var(--pad) 24px; }
+    .when { margin-bottom:4px; color:var(--faint); font:400 13px/20px var(--mono); }
     .copy > p:last-child { max-width:520px; }
-    .cells { display:grid; grid-template-columns:repeat(12, 1fr); gap:2px; margin-top:20px; }
-    .cells i { height:12px; background:var(--ghost); }
+    .cells { display:grid; grid-template-columns:repeat(12, 1fr); margin-top:16px; border:1px solid var(--line); }
+    .cells i { height:16px; }
+    .cells i + i { border-left:1px solid var(--line); }
     .cells .on { background:var(--tone); }
   }
 
-  @media (min-width:1024px) {
-    .title { margin-bottom:72px; }
-    h2 { font-size:var(--h2); }
-    h3 { font-size:var(--h3-cell); }
+  @media (min-width:900px) {
     .when, .cells { display:none; }
-    .scale, ol > li { display:grid; grid-template-columns:320px repeat(12, minmax(0, 1fr)); }
-    .scale { row-gap:4px; color:var(--faint); font-size:14px; line-height:20px; font-variant-numeric:tabular-nums; }
-    .month { grid-column:span 4; color:var(--text); font-weight:500; }
+    .scale, ol > li { display:grid; grid-template-columns:312px repeat(12, minmax(0, 1fr)); }
+    .scale { border-bottom:1px solid var(--line); color:var(--faint); font:400 13px/20px var(--mono); }
+    .scale > * { padding:6px 8px; border-left:1px solid var(--line); }
+    .month { grid-column:span 4; border-bottom:1px solid var(--line); color:var(--text); }
     .month:first-child, .month + span { grid-column-start:2; }
     .month:first-child { grid-column-end:span 4; }
-    ol { display:grid; gap:56px; margin-top:28px; }
-    .copy { padding-right:48px; }
-    .track { grid-column:2 / -1; display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); align-self:start; background:var(--ghost); }
-    .bar { grid-column:var(--from) / span var(--span); height:48px; padding-inline:12px; background:var(--tone); color:var(--ink); font-size:14px; font-weight:500; line-height:48px; white-space:nowrap; }
+    .copy { padding:20px var(--pad) 24px; }
+    /* हर हफ़्ते की खड़ी लाइन पूरी ऊँचाई में */
+    .track { grid-column:2 / -1; display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); align-items:center; background:repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / 12)); }
+    .bar { grid-column:var(--from) / span var(--span); height:44px; padding-inline:7px; border:1px solid var(--outline); background:var(--tone); color:var(--ink); font-size:13px; font-weight:500; line-height:42px; letter-spacing:-.02em; white-space:nowrap; }
+    .onboarding .bar, .interview .bar { border-color:transparent; }
+    .learning .bar span { padding:4px 6px; background:var(--bg); } /* धारियों पर text साफ़ पढ़ा जाए */
   }
-  @media (min-width:1024px) and (max-width:1279px) { .scale, ol > li { grid-template-columns:270px repeat(12, minmax(0, 1fr)); } .copy { padding-right:32px; } .bar { padding-inline:8px; font-size:13px; } }
 </style>

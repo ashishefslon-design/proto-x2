@@ -1,0 +1,70 @@
+---
+// हीरो की line drawing: career की सीढ़ी। हर कदम का नाम mentorship का असली हिस्सा है (Pricing की "What is included" list से)
+import { iso, type Pt } from '../data/iso';
+
+const steps = ['Onboarding', 'Curriculum', 'Code reviews', 'Mock interviews', 'Referrals'];
+const u = 53, deep = 1.1, wide = 2.2, rise = 0.42, n = steps.length;
+const { p, box, line, view } = iso(u);
+
+const front = (k: number) => (n - k) * deep;
+// पीछे वाला (सबसे ऊँचा) कदम पहले बनता है
+const blocks = steps.map((_, k) => k).reverse().flatMap((k) => box(0, wide, front(k) - deep, front(k), 0, (k + 1) * rise));
+const top = n * rise;
+const pole = line([0.35, 0.3, top], [0.35, 0.3, top + 1.15]);
+const tip = p(0.35, 0.3, top + 1.15);
+const v = view();
+
+const corners = steps.map((name, k) => ({ name, at: p(0, front(k), (k + 1) * rise) }));
+// 30° की लंबी guide लाइनें, drawing के कोनों से दोनों तरफ़
+const long = ([x, y]: Pt, way: 1 | -1) => `M${x - 1732} ${y - 1000 * way}L${x + 1732} ${y + 1000 * way}`;
+const guides = [long(p(0, front(0)), 1), long(p(wide, front(0)), -1), long(p(wide, 0), 1), long(p(0, 0, top), -1)];
+// छोटा डिब्बा जो एक-एक कदम चढ़ता है
+const y0 = front(0) - 0.8;
+const cube = box(0.95, 1.45, y0, y0 + 0.5, rise, rise + 0.5, 'hot');
+const move = `--dx:${(deep * 0.866 * u).toFixed(1)}px; --dy:${(-(deep / 2 + rise) * u).toFixed(1)}px`;
+---
+
+<svg class="drawing stairs" viewBox={`${v.x} ${v.y} ${v.w} ${v.h}`} width={Math.round(v.w)} height={Math.round(v.h)} aria-hidden="true">
+  <defs><pattern id="hatch-stairs" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path class="weave" d="M0 0V7" /></pattern></defs>
+  {guides.map((d) => <path class="guide" d={d} />)}
+  {blocks.map((s) => (
+    <>
+      <path class={s.kind} d={s.d} />
+      {s.kind === 'hatch' && <path d={s.d} fill="url(#hatch-stairs)" />}
+    </>
+  ))}
+  <path class="pole" d={pole} />
+  <path class="flag" d={`M${tip[0]} ${tip[1]}h30l-8 9 8 9h-30Z`} />
+  <g class="climber" style={move}>{cube.map((s) => <path class={s.kind} d={s.d} />)}</g>
+  <g class="names">
+    {corners.map(({ name, at: [x, y] }) => (
+      <>
+        <path d={`M${x} ${y}H${x - 36}`} />
+        <circle cx={x} cy={y} r="2" />
+        <text x={x - 44} y={y + 4}>{name}</text>
+      </>
+    ))}
+  </g>
+</svg>
+
+<style>
+  .stairs { overflow:visible; }
+  .pole { stroke:var(--text); }
+  .flag { fill:var(--accent); stroke:none; }
+  .names path { stroke:var(--draw); }
+  .names circle { fill:var(--text); stroke:none; }
+  .names text { fill:var(--faint); stroke:none; font:400 12px/1 var(--mono); text-anchor:end; }
+  @media (max-width:767px) { .names { display:none; } }
+
+  .climber { animation:climb 11s cubic-bezier(.5, 0, .2, 1) infinite; }
+  @keyframes climb {
+    0% { opacity:0; transform:none; }
+    3%, 15% { opacity:1; transform:none; }
+    20%, 33% { transform:translate(var(--dx), var(--dy)); }
+    38%, 51% { transform:translate(calc(2 * var(--dx)), calc(2 * var(--dy))); }
+    56%, 69% { transform:translate(calc(3 * var(--dx)), calc(3 * var(--dy))); }
+    74%, 95% { opacity:1; transform:translate(calc(4 * var(--dx)), calc(4 * var(--dy))); }
+    100% { opacity:0; transform:translate(calc(4 * var(--dx)), calc(4 * var(--dy))); }
+  }
+  @media (prefers-reduced-motion:reduce) { .climber { animation:none; } }
+</style>

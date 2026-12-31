@@ -1,0 +1,73 @@
+---
+// हर mentorship की line drawing: frontend = screen की परतें, backend = server rack, genai = chip
+import { iso, type Shape } from '../data/iso';
+
+const { id } = Astro.props as { id: string };
+const { flat, left, right, box, line, view } = iso(56);
+const shapes: Shape[] = [];
+const add = (kind: string, ...ds: string[]) => ds.forEach((d) => shapes.push({ d, kind }));
+
+if (id === 'frontend') {
+  const W = 4, D = 3, gap = 1.35, thin = 0.12;
+  [0, 1, 2].forEach((n) => {
+    const z = n * gap, top = z + thin;
+    // परतों को जोड़ने वाली खड़ी लाइनें, ऊपर वाली परत के पीछे
+    if (n) add('guide', ...([[0, D], [W, D], [W, 0]] as Pair[]).map(([x, y]) => line([x, y, z - gap + thin], [x, y, z])));
+    shapes.push(...box(0, W, 0, D, z, top, 'face'));
+    if (n === 0) add('thin', ...[1, 2, 3, 4, 5, 6, 7].map((i) => line([i / 2, 0, top], [i / 2, D, top])), ...[1, 2, 3, 4, 5].map((i) => line([0, i / 2, top], [W, i / 2, top])));
+    if (n === 1) add('thin', flat(0.25, 3.75, 0.25, 0.6, top), flat(0.25, 1.1, 0.85, 2.75, top), flat(1.35, 2.45, 0.85, 1.7, top), flat(2.65, 3.75, 0.85, 1.7, top), flat(1.35, 3.75, 1.95, 2.75, top));
+    if (n === 2) {
+      add('hatch', flat(0.25, 3.75, 0.25, 0.6, top), flat(1.35, 2.45, 0.85, 1.7, top), flat(1.35, 3.75, 1.95, 2.75, top));
+      add('hot', flat(2.65, 3.75, 0.85, 1.7, top));
+      add('thin', ...[0, 1, 2, 3].map((i) => line([0.25, 1.05 + i * 0.4, top], [1.1 - (i % 2) * 0.3, 1.05 + i * 0.4, top])));
+    }
+  });
+}
+
+if (id === 'backend') {
+  const S = 3, tall = 0.62, gap = 0.2;
+  add('guide', flat(-0.6, S + 0.6, -0.6, S + 0.6, 0));
+  [0, 1, 2, 3, 4].forEach((n) => {
+    const z = n * (tall + gap);
+    shapes.push(...box(0, S, 0, S, z, z + tall, n === 4 ? 'hatch' : 'face'));
+    // disk के खाने, बत्तियाँ और हवा की जाली
+    add('thin', ...[0, 1, 2, 3].map((i) => left(0.2 + i * 0.45, 0.55 + i * 0.45, S, z + 0.15, z + tall - 0.15)));
+    add(n === 3 ? 'hot' : 'thin', left(2.55, 2.75, S, z + 0.22, z + 0.4));
+    add('thin', ...[0, 1, 2].map((i) => line([S, 0.3, z + 0.18 + i * 0.13], [S, 2.7, z + 0.18 + i * 0.13])));
+  });
+}
+
+if (id === 'genai') {
+  const S = 4.4, z = 0.18, a = 1.1, b = 3.3, chip = 0.55;
+  add('guide', flat(-0.5, S + 0.5, -0.5, S + 0.5, 0));
+  shapes.push(...box(0, S, 0, S, 0, z, 'face'));
+  // board पर chip से निकलती तारें
+  [1.4, 1.8, 2.2, 2.6, 3].forEach((t, i) => {
+    const end = i % 2 ? 0.55 : 0.25;
+    add('thin', line([t, end, z], [t, a, z]), line([end, t, z], [a, t, z]), line([t, b, z], [t, S - end, z]), line([b, t, z], [S - end, t, z]));
+    add('thin', ...([[t, end], [end, t], [t, S - end], [S - end, t]] as Pair[]).map(([x, y]) => flat(x - 0.06, x + 0.06, y - 0.06, y + 0.06, z)));
+  });
+  shapes.push(...box(a, b, a, b, z, z + chip, 'face'));
+  // अलग-अलग ऊँचाई के खंभे: model के weights; पीछे से आगे की तरफ़
+  const high = [[1.5, 0.7, 1.15], [0.55, 1.9, 0.45], [1.05, 0.35, 0.8]];
+  const cells = high.flatMap((row, i) => row.map((h, j) => ({ i, j, h }))).sort((m, n) => m.i + m.j - (n.i + n.j));
+  cells.forEach(({ i, j, h }) => {
+    const x = a + 0.2 + i * 0.64, y = a + 0.2 + j * 0.64, top = z + chip;
+    shapes.push(...box(x, x + 0.5, y, y + 0.5, top, top + h, i === 1 && j === 1 ? 'hot' : 'hatch'));
+  });
+}
+
+type Pair = [number, number];
+const v = view();
+const hatch = `hatch-${id}`;
+---
+
+<svg class="drawing" viewBox={`${v.x} ${v.y} ${v.w} ${v.h}`} width={Math.round(v.w)} height={Math.round(v.h)} aria-hidden="true">
+  <defs><pattern id={hatch} width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path class="weave" d="M0 0V7" /></pattern></defs>
+  {shapes.map((s) => (
+    <>
+      <path class={s.kind} d={s.d} />
+      {s.kind === 'hatch' && <path d={s.d} fill={`url(#${hatch})`} />}
+    </>
+  ))}
+</svg>

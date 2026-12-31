@@ -10,9 +10,9 @@ const included = ['Onboarding on a 1-on-1 call', 'A curriculum made for you', 'C
 ---
 
 <section class="wrap block" id="pricing">
-  <div class="title">
-    <h2>Pricing</h2>
-    <p class="lead">One fee for the full {name}.</p>
+  <div class="sec">
+    <h2 class="x">Pricing</h2>
+    <p class="lead x">One fee for the full {name}.</p>
   </div>
   <div class="card">
     <div class="half">
@@ -35,28 +35,24 @@ const included = ['Onboarding on a 1-on-1 call', 'A curriculum made for you', 'C
 </section>
 
 <style>
-  /* FAQ के नीचे अब footer नहीं, यह section है; इसलिए उसकी आख़िरी लाइन यहाँ */
-  :global(:root .faq-box) { border-bottom:1px solid var(--rule); }
-  section { padding-block:var(--above) 88px; }
-  .title { margin-bottom:40px; text-align:center; }
-  h2 { font-family:var(--title); font-size:32px; font-weight:500; letter-spacing:-.025em; line-height:1.15; }
-  .title .lead { margin:8px auto 0; }
-  .card { display:grid; max-width:880px; margin-inline:auto; padding:0; border:1px solid var(--line); border-radius:0; --dot:3px; background:var(--panel) var(--dither) 0 0 / calc(256 * var(--dot)) auto; image-rendering:pixelated; }
-  .half { padding:28px 24px; }
+  .card { display:grid; }
+  .half { padding:24px var(--pad); }
   .half + .half { border-top:1px solid var(--line); }
-  .price { color:var(--text); font-size:40px; font-weight:500; line-height:1.1; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
-  .tax { margin-top:6px; color:var(--faint); font-size:15px; }
-  dl { margin-top:24px; border-block:1px solid var(--rule); }
-  dl > div { display:flex; justify-content:space-between; gap:16px; padding:14px 0; }
-  dl > div + div { border-top:1px solid var(--rule); }
+  .price { color:var(--text); font-size:48px; font-weight:500; line-height:52px; letter-spacing:-.045em; font-variant-numeric:tabular-nums; }
+  .tax { margin-top:4px; color:var(--faint); font:400 13px/20px var(--mono); }
+  dl { display:grid; gap:10px; margin-top:24px; }
+  /* नाम और रकम के बीच बिंदुओं की लाइन */
+  dl > div { display:flex; align-items:baseline; gap:10px; }
+  dl > div::before { content:""; order:1; flex:1; border-bottom:1px dashed var(--outline); }
   dt { color:var(--muted); }
-  dd { color:var(--text); font-weight:500; font-variant-numeric:tabular-nums; }
-  h3 { font-size:18px; font-weight:500; line-height:1.4; letter-spacing:-.01em; }
-  ul { display:grid; gap:14px; margin-top:20px; padding-left:18px; color:var(--muted); }
-  li::marker { color:var(--faint); }
-  .actions { display:grid; gap:12px; margin-top:28px; }
-  .actions :global(.btn) { justify-content:center; gap:10px; height:46px; padding-inline:16px; font-size:15px; }
-  .actions .line { font-weight:400; }
-  @media (min-width:768px) { .card { grid-template-columns:1fr 1fr; } .half { padding:40px; } .half + .half { border-top:0; border-left:1px solid var(--line); } }
-  @media (min-width:1024px) { section { padding-block:var(--above) 112px; } .title { margin-bottom:48px; } h2 { font-size:var(--h2); } .price { font-size:46px; } }
+  dd { order:2; font-weight:500; font-variant-numeric:tabular-nums; }
+  h3 { color:var(--faint); font:400 13px/20px var(--mono); letter-spacing:0; }
+  ul { display:grid; margin-top:8px; list-style:none; }
+  li { padding:11px 0; }
+  li + li { border-top:1px solid var(--line); }
+  .actions { display:grid; gap:8px; margin-top:24px; }
+  .actions :global(.btn) { height:44px; }
+  /* इसके नीचे footer नहीं, सिर्फ़ Apply की पट्टी है */
+  section::after { content:""; display:block; height:var(--gap); margin-inline:var(--edge); border-top:1px solid var(--line); background:var(--stripes); }
+  @media (min-width:768px) { .card { grid-template-columns:1fr 1fr; } .half + .half { border-top:0; border-left:1px solid var(--line); } }
 </style>

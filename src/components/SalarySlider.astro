@@ -10,9 +10,9 @@ const hike = hikeFor(START);
 ---
 
 <section class="wrap block" id="salary">
-  <div class="top">
-    <h2>How much can we help you grow?</h2>
-    <p class="lead">Set your current salary and see what your next package could look like.</p>
+  <div class="sec">
+    <h2 class="x">How much can we help you grow?</h2>
+    <p class="lead x">Set your current salary and see what your next package could look like.</p>
   </div>
 
   <div class="calc">
@@ -111,45 +111,40 @@ const hike = hikeFor(START);
 </script>
 
 <style>
-  .top { margin-bottom:40px; text-align:center; }
-  h2 { font-family:var(--title); font-size:32px; font-weight:500; letter-spacing:-.025em; line-height:1.15; text-wrap:balance; }
-  .top .lead { margin-top:8px; text-wrap:balance; }
+  .calc { font-variant-numeric:tabular-nums; }
+  /* नाम और रकम के बीच बिंदुओं की लाइन */
+  .now { display:flex; align-items:baseline; gap:12px; padding:20px var(--pad) 0; }
+  .now::before { content:""; order:1; flex:1; border-bottom:1px dashed var(--outline); }
+  .amount { order:2; color:var(--text); font-size:18px; font-weight:500; letter-spacing:-.02em; }
+  label { color:var(--muted); }
 
-  .calc { max-width:760px; margin-inline:auto; font-variant-numeric:tabular-nums; }
-  .now { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 16px; }
-  label, .what { font-size:16px; color:var(--muted); }
-  .amount { font-size:20px; font-weight:500; letter-spacing:-.02em; color:var(--text); }
-
-  /* दिखने में 8px की पतली पट्टी; पकड़ने की जगह 44px ही है, ताकि उँगली से आसानी से चले */
-  .bar { --x:calc(9px + var(--p) * (100% - 18px)); position:relative; height:44px; margin-top:2px; cursor:grab; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
-  .bar::before { content:""; position:absolute; inset:18px 0; background:var(--rule); }
-  .fill { position:absolute; inset:18px auto 18px 0; width:var(--x); background:var(--text); }
-  .grip { position:absolute; z-index:1; top:50%; left:var(--x); width:18px; height:18px; margin:-9px 0 0 -9px; background:var(--text); transition:transform .2s cubic-bezier(.2, .8, .2, 1); pointer-events:none; }
-  .bar:hover .grip { transform:scale(1.1); }
+  /* फ़ीते (ruler) जैसी पट्टी; पकड़ने की जगह 48px, ताकि उँगली से आसानी से चले */
+  .bar { --x:calc(9px + var(--p) * (100% - 18px)); position:relative; height:48px; margin:12px var(--pad) 0; cursor:grab; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
+  /* 2 से 30 LPA: हर 1 LPA पर एक निशान */
+  .bar::before { content:""; position:absolute; inset:14px 8px 14px 9px; background:repeating-linear-gradient(90deg, var(--outline) 0 1px, transparent 1px calc((100% - 1px) / 28)); }
+  .bar::after { content:""; position:absolute; inset:auto 9px 14px; height:1px; background:var(--outline); }
+  .fill { position:absolute; inset:14px auto 14px 9px; width:calc(var(--x) - 9px); background:var(--accent); opacity:.28; }
+  .grip { position:absolute; z-index:1; top:8px; bottom:8px; left:var(--x); width:9px; margin-left:-4.5px; background:var(--accent); outline:3px solid var(--bg); transition:transform .2s cubic-bezier(.2, .8, .2, 1); pointer-events:none; }
+  .bar:hover .grip { transform:scaleY(1.12); }
   .bar.held { cursor:grabbing; }
-  .bar.held .grip { transform:scale(1.2); }
+  .bar.held .grip { transform:scale(1.15, 1.2); }
   .bar input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; pointer-events:none; }
-  .bar:not(.touched):has(:focus-visible) { outline:2px solid var(--text); outline-offset:3px; }
-  .ends { display:flex; justify-content:space-between; margin-top:-4px; font-size:14px; color:var(--faint); }
+  .bar:not(.touched):has(:focus-visible) { outline:2px solid var(--glow); outline-offset:3px; }
+  .ends { display:flex; justify-content:space-between; padding:0 var(--pad) 18px; color:var(--faint); font:400 13px/20px var(--mono); }
 
-  .next { display:grid; justify-items:center; gap:28px; margin-top:48px; text-align:center; }
-  .sum { margin-top:8px; font-size:28px; font-weight:500; line-height:1.15; letter-spacing:-.035em; color:var(--text); }
+  .next { display:grid; border-block:1px solid var(--line); }
+  .next > div { padding:18px var(--pad) 20px; }
+  .what { color:var(--faint); font:400 13px/20px var(--mono); }
+  .sum { margin-top:4px; color:var(--text); font-size:32px; font-weight:500; line-height:40px; letter-spacing:-.04em; }
   .sum > span { white-space:nowrap; }
-  .sum i { font-style:normal; font-size:.6em; font-weight:400; letter-spacing:0; color:var(--faint); }
-  .note { max-width:480px; margin:24px auto 0; text-align:center; font-size:14px; color:var(--faint); text-wrap:balance; }
+  .sum i { color:var(--faint); font-size:.55em; font-style:normal; font-weight:400; letter-spacing:0; }
+  .next :global(.btn) { height:44px; margin:0 var(--pad) 20px; }
+  .note { padding:14px var(--pad); color:var(--faint); font-size:14px; line-height:21px; text-wrap:pretty; }
   .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
-
-  /* mobile पर बाकी page की तरह बाईं ओर */
-  @media (max-width:767px) {
-    .next { justify-items:start; text-align:left; }
-    .note { margin-inline:0; text-align:left; text-wrap:pretty; }
-  }
-  @media (min-width:768px) {
-    .sum { font-size:34px; }
-  }
-  @media (min-width:1024px) {
-    .top { margin-bottom:48px; }
-    h2 { font-size:var(--h2); }
+  @media (min-width:640px) {
+    .next { grid-template-columns:1fr auto; align-items:center; }
+    .next :global(.btn) { margin-block:0; }
+    .sum { font-size:38px; line-height:44px; }
   }
   @media (prefers-reduced-motion:reduce) { .grip { transition:none; } }
 </style>

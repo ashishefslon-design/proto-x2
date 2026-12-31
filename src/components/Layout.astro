@@ -1,7 +1,9 @@
 ---
 // हर page का ढाँचा: head, navbar, footer
 import '@fontsource/cal-sans';
-import '@fontsource-variable/source-serif-4/opsz.css'; // serif headings
+import '@fontsource-variable/geist'; // पूरी site का font
+import '@fontsource-variable/geist-mono'; // छोटे label और heading के नीचे की लाइन
+import '@fontsource-variable/source-serif-4/opsz.css'; // students की बातें
 import '../styles/global.css';
 import Footer from './Footer.astro';
 import { LOGIN_URL, programs } from '../data/site';
@@ -15,9 +17,8 @@ const home = Astro.url.pathname === '/' ? '' : '/';
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <!-- Satoshi: Fontshare (ITF Free Font License); variable font (@1), एक ही फ़ाइल में सारे weight -->
-    <link rel="preconnect" href="https://api.fontshare.com" />
-    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap" />
+    {/* चुनी हुई theme page बनने से पहले लगती है, ताकि रंग न झपके; कुछ न चुना हो तो dark */}
+    <script is:inline>try { document.documentElement.dataset.theme = localStorage.getItem('ck-theme') === 'light' ? 'light' : 'dark'; } catch {}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -25,6 +26,7 @@ const home = Astro.url.pathname === '/' ? '' : '/';
   <body>
     <header class="frame topbar">
       <a class="logo" href={home || '#top'}>Codekaro</a>
+      <button class="theme" type="button" aria-label="Switch between dark and light theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" /><path d="M8 1.5a6.5 6.5 0 0 1 0 13Z" /></svg></button>
       <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu-links"><i></i><i></i></button>
       <div class="menu-links" id="menu-links">
         {/* बाईं तरफ़ के लिंक, logo के बाद */}
@@ -53,6 +55,12 @@ const home = Astro.url.pathname === '/' ? '' : '/';
         // हमारे अपने बटनों के UTM (codekaro) ad वाले UTM को न मिटाएँ
         if (utm.length && !utm.some(([k, v]) => k === 'utm_source' && v === 'codekaro')) sessionStorage.setItem('ck-utm', JSON.stringify(Object.fromEntries(utm)));
       } catch {}
+
+      document.querySelector('.theme')!.addEventListener('click', () => {
+        const root = document.documentElement;
+        root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+        try { localStorage.setItem('ck-theme', root.dataset.theme); } catch {}
+      });
 
       const menu = document.querySelector<HTMLButtonElement>('.menu');
       const setMenu = (open: boolean) => menu?.setAttribute('aria-expanded', String(open));
