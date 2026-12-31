@@ -229,7 +229,7 @@ const stops = [
   .done .node, .now .node { fill:var(--text); stroke:var(--text); }
   .pulse { stroke:var(--text); stroke-width:1.4; opacity:0; }
   /* मंज़िल: रास्ते के अंत में हरा झंडा */
-  .pole { stroke:#8a8a8a; stroke-width:2; }
+  .pole { stroke:var(--faint); stroke-width:2; }
   .flag { fill:#22c55e; stroke:none; transform-box:fill-box; transform-origin:0 50%; }
   .road text { fill:var(--faint); stroke:none; font-size:18px; }
   .road .now text { fill:var(--text); }
@@ -241,7 +241,7 @@ const stops = [
   .cal { --top:76px; --slot:124px; container-type:inline-size; order:-1; display:grid; grid-template-columns:1fr 1fr; height:336px; margin:-24px 0 20px; }
   .day { position:relative; min-width:0; }
   /* दिनों के बीच की dashed लाइनें, ऊपर-नीचे घुलती हुई */
-  .day::before, .day:last-child::after { content:""; position:absolute; inset:0 auto 0 0; width:1px; background:repeating-linear-gradient(#808080 0 7px, transparent 7px 14px); -webkit-mask-image:linear-gradient(transparent, #000 20%, #000 80%, transparent); mask-image:linear-gradient(transparent, #000 20%, #000 80%, transparent); }
+  .day::before, .day:last-child::after { content:""; position:absolute; inset:0 auto 0 0; width:1px; background:repeating-linear-gradient(var(--outline) 0 7px, transparent 7px 14px); -webkit-mask-image:linear-gradient(transparent, #000 20%, #000 80%, transparent); mask-image:linear-gradient(transparent, #000 20%, #000 80%, transparent); }
   .day:last-child::after { left:auto; right:0; }
   .date { padding-top:32px; color:var(--day1); font-size:13px; font-weight:500; line-height:20px; letter-spacing:.06em; text-align:center; text-transform:uppercase; }
   .day + .day .date { color:var(--day2); }
@@ -277,7 +277,7 @@ const stops = [
   .links path { stroke:var(--outline); stroke-width:1.2; stroke-dasharray:2 6; vector-effect:non-scaling-stroke; }
   .live { clip-path:inset(0% 100% 0% 0%); }
   .live.on { clip-path:inset(0% 0% 0% 0%); }
-  .links .live path { stroke:#8a8a8a; stroke-width:1.5; stroke-dasharray:none; }
+  .links .live path { stroke:var(--faint); stroke-width:1.5; stroke-dasharray:none; }
   .links .live .signal { stroke:var(--text); stroke-width:3; stroke-dasharray:24px 600px; stroke-dashoffset:26px; }
 
   /* Referrals: एक के पीछे एक रखे cards */

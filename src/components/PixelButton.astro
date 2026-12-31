@@ -20,7 +20,7 @@ const { href } = Astro.props;
 
     const draw = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = '#8c8c8c';
+      ctx.fillStyle = '#94877a';
       level.forEach((v, i) => {
         ctx.globalAlpha = Math.min(v, 0.5);
         ctx.fillRect((i % cols) * TILE, Math.floor(i / cols) * TILE, TILE - 1, TILE - 1);

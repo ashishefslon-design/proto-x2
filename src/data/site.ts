@@ -17,6 +17,7 @@ export const REFUND_URL = '/refund';
 export const TERMS_URL = '/terms';
 export const PRIVACY_URL = '/privacy';
 export const ABOUT_URL = '/about';
+export const CONTACT_URL = '/contact';
 export const LOGIN_URL = 'https://app.codekaro.sh';
 
 // TODO: हर track के "Know more" के लिए डिटेल पेज का लिंक (more)
@@ -93,6 +94,6 @@ export const faqs = [
   { q: 'How do I apply?', a: 'Click Apply for mentorship and fill in the mentorship application. You then get a 30-minute strategy call where we look at your background, suggest the right track and answer your questions about the program, schedule and payment.' },
   { q: 'What is your refund policy?', a: `Program, mentorship and seat-reservation fees are non-refundable once your enrollment is confirmed, so please make sure the track and schedule suit you before paying. Read the full terms on our <a href="${REFUND_URL}">Refund Policy</a> page.` },
   { q: 'Can I transfer my enrollment to someone else?', a: 'If you cannot continue, you can request to transfer your enrollment to another person you know, subject to our approval. A transfer is not a refund, and your access moves to the new learner.' },
-  { q: 'I was charged twice, or my payment went through but I have no access. What should I do?', a: 'Contact us with your transaction details. We verify duplicate charges and payment-gateway errors with our payment partners and take corrective action where they are confirmed.' },
+  { q: 'I was charged twice, or my payment went through but I have no access. What should I do?', a: `<a href="${CONTACT_URL}">Contact us</a> with your transaction details. We verify duplicate charges and payment-gateway errors with our payment partners and take corrective action where they are confirmed.` },
   { q: 'Where can I read the full terms?', a: `Our <a href="${TERMS_URL}">Terms &amp; Conditions</a> and <a href="${PRIVACY_URL}">Privacy Policy</a> cover enrollment, payments, conduct and data use.` },
 ];

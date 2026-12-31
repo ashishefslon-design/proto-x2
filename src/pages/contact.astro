@@ -1,0 +1,48 @@
+---
+// Contact us: site पर form का backend नहीं है, इसलिए सीधे email और WhatsApp के लिंक
+import LegalPage from '../components/LegalPage.astro';
+import { applyUrl, CALL_PRICE, EMAIL, PHONE, REFUND_URL, WHATSAPP_URL } from '../data/site';
+
+const ways = [
+  { name: 'Email', value: EMAIL, url: `mailto:${EMAIL}` },
+  { name: 'WhatsApp', value: PHONE, url: WHATSAPP_URL, blank: true },
+];
+---
+
+<LegalPage title="Contact us" description="Contact Codekaro by email or WhatsApp for questions about mentorship, payments or access.">
+  <p class="big">Have a question about mentorship, a payment or your access? Write to us by email or WhatsApp.</p>
+
+  <ul class="ways">
+    {ways.map((w) => (
+      <li>
+        <a href={w.url} {...(w.blank && { target: '_blank', rel: 'noopener' })}>
+          <span class="name">{w.name}</span>
+          <span class="value">{w.value}</span>
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" /></svg>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <h2>Not sure which track to pick?</h2>
+  <p>Book a 30-minute discovery call. We look at your goals and recommend the right track. The call costs {CALL_PRICE}.</p>
+  <p><a href={applyUrl('contact_page', 'text')}>Apply for a discovery call</a></p>
+
+  <h2>Payment or access problem</h2>
+  <p>If you were charged twice, or your payment went through but you have no access, send us your transaction details. Please do not share your card number, PIN or OTP.</p>
+  <p>For refund terms, read our <a href={REFUND_URL}>Refund Policy</a>.</p>
+
+  <h2>Quick answers</h2>
+  <p>Questions about schedule, projects and career support are answered in our <a href="/#faq">FAQ</a>.</p>
+</LegalPage>
+
+<style>
+  /* LegalPage की list और लिंक वाली style यहाँ नहीं चाहिए */
+  ul.ways.ways { gap:12px; margin-top:32px; padding:0; list-style:none; }
+  .ways.ways a { position:relative; display:grid; gap:4px; padding:20px 52px 20px 20px; border:1px solid var(--rule); border-radius:16px; background:var(--card); text-decoration:none; transition:border-color .15s; }
+  .ways.ways a:hover { border-color:var(--outline); }
+  .name { color:var(--faint); font-size:14px; line-height:20px; }
+  .value { font-size:18px; line-height:26px; letter-spacing:-.01em; }
+  .ways svg { position:absolute; top:22px; right:20px; width:14px; height:14px; fill:none; stroke:var(--faint); stroke-width:1.2; }
+  @media (min-width:640px) { ul.ways.ways { grid-template-columns:1fr 1fr; } }
+</style>

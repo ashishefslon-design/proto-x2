@@ -1,15 +1,15 @@
 :root {
   --title:"Satoshi", sans-serif; /* section headings; serif वापस चाहिए तो: "Source Serif 4 Variable", Georgia, serif */
-  --bg:#000; --card:#121212; --line:#333; --rule:#252525; --outline:#666;
-  --text:#fff; --quote:#eee; --muted:#cacaca; --faint:#999;
-  --btn:#fff; --btn-hover:#e6e6e6; --ghost:#1a1a1a; --ghost-hover:#262626;
+  --bg:#15110d; --card:#241d17; --line:#443a30; --rule:#342c24; --outline:#7d7164;
+  --text:#faf4ec; --quote:#efe6da; --muted:#d0c5b7; --faint:#a89c8d;
+  --btn:#faf4ec; --btn-hover:#eae0d2; --ghost:#2a221b; --ghost-hover:#362d24;
   --glow:#3b4bff;
   --display:"Satoshi", sans-serif;
   /* बाकी रंग */
-  --panel:#040404; --soft:#a1a1aa; --accent:#ee622a; --select:rgb(255 255 255 / .99);
-  --notch:#0b0b0b; --chip:#2e2e2e; --count:#2a2a2a; --option:#242424; --shadow:#000;
-  --track:#1c1c1c; --fill:#3a3a3a; --day1:#f0905f; --day2:#86a8f5;
-  --dither:url(/dither.webp);
+  --panel:#1a1511; --soft:#b3a797; --accent:#ee622a; --select:rgb(250 244 236 / .99);
+  --notch:#1e1813; --chip:#40362c; --count:#3b3128; --option:#30271f; --shadow:#000;
+  --track:#2b231c; --fill:#50443a; --day1:#f0905f; --day2:#86a8f5;
+  --dither:url(/dither.webp?v=2); /* इसमें और mentorships की images में --panel का रंग भरा है; --panel बदले तो इन्हें भी बदलें */
   --above:112px; /* हर section के ऊपर की जगह; laptop पर नीचे 156px */
 }
 * { box-sizing:border-box; margin:0; padding:0; }
@@ -65,8 +65,8 @@ figcaption a:hover { text-decoration:underline; }
 figcaption b { font-weight:500; color:var(--text); }
 .thumb { display:block; position:relative; border-radius:0; overflow:hidden; }
 .thumb img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; }
-.play { position:absolute; inset:0; margin:auto; width:52px; height:52px; border-radius:50%; background:#fff; }
-.play::after { content:""; position:absolute; top:17px; left:21px; border-block:9px solid transparent; border-left:14px solid #000; }
+.play { position:absolute; inset:0; margin:auto; width:52px; height:52px; border-radius:50%; background:var(--btn); }
+.play::after { content:""; position:absolute; top:17px; left:21px; border-block:9px solid transparent; border-left:14px solid var(--bg); }
 .masonry figure.video { padding:12px; }
 .video figcaption { margin:0; padding:20px 12px 12px; }
 .card .result { margin-top:8px; font-family:var(--display); font-size:48px; font-weight:500; line-height:1.05; letter-spacing:-0.035em; color:var(--text); }
