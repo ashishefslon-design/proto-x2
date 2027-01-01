@@ -1,20 +1,41 @@
 ---
-// एक student का कार्ड। LinkedIn या X की post हो तो नाम पर उसका link
+// एक student का कार्ड, हमेशा इसी क्रम में: बात, पहले कहाँ थे → अब कहाँ हैं (पता हो तो), फिर photo, नाम और role, और दाईं तरफ़ hike (हो तो)
 import type { Voice } from '../data/voices';
 
-const { v } = Astro.props as { v: Voice };
-const from: Record<string, string> = { linkedin: 'LinkedIn', x: 'X', trustpilot: 'Trustpilot' };
-const role = v.role || (v.source && `${from[v.source]} review`);
+// order: मोबाइल पर कौन सा card कब आए
+const { v, order } = Astro.props as { v: Voice; order: number };
 ---
 
-<figure class="voice">
+<figure class:list={['card', { moved: v.move }]} style={`order:${order}`}>
+  {v.quote ? <blockquote>{v.quote}</blockquote> : <p class="text">{v.text}</p>}
+  {v.move && (
+    <p class="move">
+      <span>{v.move[0]}</span>
+      {/* हाथ से बना arrow, join-fsd page वाला */}
+      <svg viewBox="0 0 60 24" width="50" height="20" role="img" aria-label="to"><path d="m50.55 16.03-2.12-.364-2.132-.322a19 19 0 0 0-2.277-.228c-2.03-.053-4.064-.037-6.095-.006l-6.087.133c-2.496.07-16.993.13-19.483.26-1.246.048-2.488.14-3.732.208-1.24.099-2.484.175-3.718.302-.757.041-1.516.014-2.269-.08a2.12 2.12 0 0 1-1.617-1.19c-.547-.949-.268-2.066.736-2.442a5.9 5.9 0 0 1 2.03-.328 66 66 0 0 0 9.308-.793c.845-.197 13.713-.27 14.579-.214 2.673.367 5.344.055 8.009.27.989.075 1.98.112 2.972.157a60 60 0 0 1 2.973.16c3.528.283 7.042.699 10.542 1.209a6.7 6.7 0 0 1 3.735 1.658c.484.45.318 1.364-.322 1.493-.908.171-1.83.262-2.753.27a20 20 0 0 1-2.266-.216z" /><path d="M42.89 18.633a54 54 0 0 1 4.07-2.17c.745-.35 1.5-.687 2.246-1.054a23.5 23.5 0 0 1 4.07-1.638 16.8 16.8 0 0 1 4.544-.685l-1.176 3.802a113 113 0 0 1-3.788-2.325c-4.359-2.807-8.55-5.872-12.621-9.08a11.3 11.3 0 0 1-1.64-1.703 2.11 2.11 0 0 1-.311-2.016C38.586.714 39.603.151 40.56.598c.612.305 1.17.706 1.655 1.188a37 37 0 0 0 7.493 5.462c.75.417 1.568.792 2.167 1.38 1.921 1.878 4.302 3.122 6.442 4.697l.401.292.176.128a1.78 1.78 0 0 1-1.209 3.212c-1.561-.142-3.183.199-4.786.668-3.145.927-6.196 2.642-9.12 4.559a7.5 7.5 0 0 1-3.87 1.373c-.669.023-1.202-.737-.82-1.288a13.6 13.6 0 0 1 1.884-2.165q.919-.782 1.946-1.415z" /></svg>
+      <b>{v.move[1]}</b>
+    </p>
+  )}
   <figcaption>
-    <img class="avatar" src={v.photo} alt="" width="36" height="36" loading="lazy" />
+    <img class="avatar" src={v.photo} alt="" width="44" height="44" loading="lazy" />
     <span>
-      {v.url ? <a href={v.url} target="_blank" rel="noopener" aria-label={`${v.name}, read the post on ${from[v.source!]}`}>{v.name}</a> : <b>{v.name}</b>}
-      {role && <small>{role}</small>}
+      {v.url ? <a href={v.url} target="_blank" rel="noopener" aria-label={`${v.name}, read the post on LinkedIn`}>{v.name}</a> : <b>{v.name}</b>}
+      <small>{v.role}</small>
     </span>
-    {v.hike && <span class="hike"><b>{v.hike}</b> hike</span>}
+    {v.hike && <strong class="hike">{v.hike} hike</strong>}
   </figcaption>
-  {v.quote ? <blockquote>{v.quote}</blockquote> : <p>{v.text}</p>}
 </figure>
+
+<style>
+  .card { display:flex; flex-direction:column; min-width:0; padding:20px; border:1px solid var(--line); background:var(--bg); }
+  /* quote हो या हमारी लिखी बात, सबका font एक */
+  blockquote, .text { margin-bottom:24px; color:var(--quote); font:var(--t-quote); text-wrap:pretty; overflow-wrap:anywhere; }
+  /* ऊपर-नीचे 44px; column बराबर करने के लिए बची जगह भी सिर्फ़ इसी के आसपास बँटती है */
+  .move { display:flex; align-items:center; gap:12px; margin:auto 0; padding:20px 0 44px; color:var(--faint); font:500 17px/24px var(--sans); }
+  .move b { color:var(--text); font-weight:500; }
+  .move svg { flex:none; fill:var(--faint); }
+  figcaption > span { min-width:0; }
+  .hike { flex:none; margin-left:auto; color:var(--text); font:500 24px/30px var(--sans); letter-spacing:var(--tight); }
+  .avatar { width:44px; height:44px; filter:none; }
+  @media (min-width:720px) { .card { padding:24px; } .moved { flex-grow:1; } }
+</style>

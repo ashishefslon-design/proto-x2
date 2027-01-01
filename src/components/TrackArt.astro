@@ -1,10 +1,9 @@
 ---
-// हर mentorship की line drawing: frontend = screen की परतें, backend = server rack, genai = AI chat और उसके models
+// हर mentorship की line drawing: frontend = screen की परतें, backend = server rack, genai = AI model की परतें, बीच में neural network
 import { iso, type Shape } from '../data/iso';
-import { logos } from '../data/logos';
 
 const { id } = Astro.props as { id: string };
-const { flat, left, box, line, view } = iso(56);
+const { p, path, flat, left, box, line, view } = iso(56);
 const shapes: Shape[] = [];
 const add = (kind: string, ...ds: string[]) => ds.forEach((d) => shapes.push({ d, kind }));
 
@@ -38,11 +37,34 @@ if (id === 'backend') {
   });
 }
 
-// genai: bubble के चारों ओर घेरे पर models
-const models = [['openai', 69, 63], ['claude', 331, 63], ['huggingface', 69, 173], ['ollama', 331, 173]] as const;
+if (id === 'genai') {
+  // backend के rack जितना ही चौड़ा और ऊँचा
+  const S = 3, thick = 0.36, step = 1.82, spots = [0.4, 1.5, 2.6];
+  const dot = (x: number, y: number, z: number, r = 7) => { const [cx, cy] = p(x, y, z); return `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`; };
+  add('guide', flat(-0.6, S + 0.6, -0.6, S + 0.6, 0));
+  [0, 1, 2].forEach((n) => {
+    const z = n * step, top = z + thick;
+    shapes.push(...box(0, S, 0, S, z, top, n === 2 ? 'hatch' : 'face'));
+    if (n === 2) return;
+    // दोनों सामने वाली तरफ़: नीचे की परत का हर बिंदु ऊपर की परत के हर बिंदु से जुड़ा
+    const lo = top + 0.2, hi = z + step - 0.2;
+    [(t: number): Pair => [t, S], (t: number): Pair => [S, t]].forEach((side) => {
+      add('thin', ...spots.flatMap((a) => spots.map((b) => line([...side(a), lo], [...side(b), hi]))));
+      add('face', ...spots.flatMap((t) => [dot(...side(t), lo), dot(...side(t), hi)]));
+    });
+  });
+  // सबसे ऊपर लेटा हुआ AI का तारा
+  const R = 1.1, e = 2 / 0.6, z = 2 * step + thick;
+  add('hot', path(Array.from({ length: 56 }, (_, i) => {
+    const t = (i / 56) * 2 * Math.PI, c = Math.cos(t), q = Math.sin(t);
+    // 45° घुमा हुआ, ताकि नोकें ऊपर-नीचे और दाएँ-बाएँ दिखें
+    const g = R * Math.sign(c) * Math.abs(c) ** e, h = R * Math.sign(q) * Math.abs(q) ** e;
+    return p(S / 2 + (g + h) * Math.SQRT1_2, S / 2 + (h - g) * Math.SQRT1_2, z);
+  })));
+}
 
 type Pair = [number, number];
-const v = id === 'genai' ? { x: 0, y: 0, w: 400, h: 240 } : view();
+const v = view();
 const hatch = `hatch-${id}`;
 ---
 
@@ -54,21 +76,4 @@ const hatch = `hatch-${id}`;
       {s.kind === 'hatch' && <path d={s.d} fill={`url(#${hatch})`} />}
     </>
   ))}
-
-  {id === 'genai' && <>
-    <ellipse class="guide" cx="200" cy="118" rx="160" ry="96" />
-    <rect x="130" y="70" width="160" height="96" rx="22" fill={`url(#${hatch})`} />
-    <path class="face" d="M142 60H258a22 22 0 0 1 22 22v52a22 22 0 0 1-22 22H172l-22 20v-20h-8a22 22 0 0 1-22-22V82a22 22 0 0 1 22-22Z" />
-    <path class="hot" d="M150 80q2 14 16 16-14 2-16 16-2-14-16-16 14-2 16-16Z" />
-    <path d="M180 90H260M180 104H246M138 126H260M138 140H214" />
-    {models.map(([name, x, y]) => <>
-      <circle class="face" cx={x} cy={y} r="29" />
-      <path class="logo" d={logos[name].join('')} transform={`translate(${x - 15} ${y - 15}) scale(1.25)`} />
-    </>)}
-  </>}
 </svg>
-
-<style>
-  .drawing :is(ellipse, circle, rect) { vector-effect:non-scaling-stroke; }
-  .logo { fill:var(--text); fill-rule:evenodd; clip-rule:evenodd; stroke:none; }
-</style>
