@@ -1,10 +1,10 @@
 /* Blueprint design: बीच में एक पतला column, पूरी screen की आड़ी लाइनें, sections के बीच तिरछी धारियाँ।
-   जानबूझकर नहीं है: page की खड़ी लाइनें, खड़ी लाइनों से जुड़े खाने, चौकोर बटन।
-   रंग light (default) और dark, दोनों यहीं हैं। dark अभी बंद है, क्योंकि उसका toggle हटा दिया है; <html data-theme="dark"> लगाते ही चालू हो जाता है */
+   column के दोनों तरफ़ ऊपर से नीचे तक एक-एक खड़ी लाइन (body::before)। जानबूझकर नहीं है: खड़ी लाइनों से जुड़े खाने, चौकोर बटन।
+   रंग light और dark, दोनों यहीं हैं; site dark में खुलती है। theme का बटन Footer.astro में है, शुरुआती theme Layout.astro में */
 :root {
-  --sans:"InterDisplay", "Geist Variable", system-ui, sans-serif; /* Inter Display आज़माया जा रहा है; Geist पर लौटना हो तो "InterDisplay" हटा दें */
+  --sans:"Satoshi", "Geist Variable", system-ui, sans-serif;
   --mono:"Geist Mono Variable", ui-monospace, monospace;
-  --serif:"Source Serif 4 Variable", Georgia, serif; /* सिर्फ़ students की बातें */
+  --serif:"Source Serif 4 Variable", Georgia, serif; /* अभी इस्तेमाल में नहीं; students की बातें वापस serif में करनी हों तो --t-quote में लगाएँ */
   --title:var(--sans); --display:var(--sans);
 
   /* पूरी site का type scale: नया size जोड़ने से पहले इन्हीं में से चुनें।
@@ -13,7 +13,7 @@
   --t-title:500 24px/30px var(--sans);   /* हर section का h2, बड़े अंक; laptop पर 32px */
   --t-head:500 20px/26px var(--sans);    /* card का h3 */
   --t-lead:400 16px/25px var(--sans);    /* heading के नीचे की बात */
-  --t-quote:400 18px/27px var(--serif);  /* students की बातें */
+  --t-quote:400 18px/27px var(--sans);   /* students की बातें */
   --t-body:400 15px/1.6 var(--sans);     /* बाकी सारा text */
   --t-strong:500 15px/22px var(--sans);  /* नाम, सवाल, छोटे शीर्षक */
   --t-small:400 13px/20px var(--sans);
@@ -35,6 +35,7 @@
   --bar:56px;                      /* navbar की ऊँचाई */
   --edge:calc(50% - 50vw);         /* column से screen के किनारे तक */
   --stripes:repeating-linear-gradient(-45deg, var(--hatch) 0 1px, transparent 1px 7px);
+  --rail:24px;                     /* content से खड़ी लाइनों की दूरी */
   --above:0px;
   color-scheme:light;
 }
@@ -50,9 +51,12 @@
 
 * { box-sizing:border-box; margin:0; padding:0; }
 @media (min-width:768px) { :root { --t-title:500 32px/38px var(--sans); } }
-@media (max-width:639px) { :root { --frame:calc(100% - 32px); } } /* मोबाइल पर किनारों की जगह थोड़ी कम */
+@media (max-width:999px) { :root { --rail:10px; } } /* tablet पर किनारे 20px के ही हैं */
+@media (max-width:639px) { :root { --frame:calc(100% - 32px); --rail:8px; } } /* मोबाइल पर किनारों की जगह थोड़ी कम */
 html { scroll-behavior:smooth; background:var(--bg); }
 body { position:relative; overflow-x:clip; background:var(--bg); color:var(--text); font:var(--t-body); -webkit-font-smoothing:antialiased; }
+/* column के बाएँ-दाएँ की खड़ी लाइनें; content से --rail दूर, ताकि cards की border से न चिपकें। navbar इनके ऊपर रहता है, इसलिए उसकी अपनी लाइनें .topbar::after में हैं */
+body::before { content:""; box-sizing:border-box; position:absolute; z-index:1; inset-block:0; left:50%; width:calc(var(--frame) + 2 * var(--rail)); border-inline:1px solid var(--line); transform:translateX(-50%); pointer-events:none; }
 /* .99: पूरा opaque रंग Chrome हल्का कर देता है */
 ::selection { background:var(--select); color:var(--bg); }
 img::selection, svg::selection, canvas::selection, video::selection { background:transparent; }
@@ -102,6 +106,7 @@ figcaption small { display:block; color:var(--faint); font:var(--t-small); }
 /* navbar */
 .topbar { position:relative; z-index:30; display:flex; align-items:center; gap:4px; height:var(--bar); }
 .topbar::before { content:""; position:absolute; z-index:-1; inset:0 var(--edge); background:var(--bg); border-bottom:1px solid var(--line); }
+.topbar::after { content:""; position:absolute; inset:0 calc(-1 * var(--rail)); border-inline:1px solid var(--line); pointer-events:none; }
 .logo { font-family:"Cal Sans", var(--sans); font-weight:400; font-size:22px; line-height:1; }
 .menu { display:grid; place-content:center; gap:6px; width:40px; height:40px; margin:0 -10px 0 auto; border:0; background:none; cursor:pointer; }
 .menu i { width:18px; height:1.5px; background:var(--text); transition:transform .2s; }

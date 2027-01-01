@@ -17,6 +17,11 @@ const columns = [
   <div class="main x">
     <div class="brand">
       <p>1-on-1 mentorship for developers in Frontend, Backend and GenAI.</p>
+      {/* जिस theme में जाना है, उसका icon: dark में सूरज, light में चाँद */}
+      <button class="theme" type="button" aria-label="Switch between dark and light theme">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.28 5.28 6.7 6.7M17.3 17.3l1.42 1.42M5.28 18.72 6.7 17.3M17.3 6.7l1.42-1.42" /></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7Z" /></svg>
+      </button>
     </div>
     <nav aria-label="Footer">
       {columns.map((c) => (
@@ -42,10 +47,24 @@ const columns = [
   </svg>
 </footer>
 
+<script>
+  document.querySelector('.theme')!.addEventListener('click', () => {
+    const root = document.documentElement;
+    root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+    try { localStorage.setItem('ck-theme', root.dataset.theme); } catch {}
+  });
+</script>
+
 <style>
   /* हर समूह एक row: बाईं तरफ़ नाम, दाईं तरफ़ लिंक एक लाइन में */
   .main { padding:22px 0 18px; }
   .brand p { color:var(--faint); font-size:14px; line-height:20px; text-wrap:pretty; }
+  .brand { display:flex; align-items:center; justify-content:space-between; gap:8px 24px; }
+  .theme { flex:none; display:grid; place-items:center; width:40px; height:40px; margin-right:-10px; border:0; background:none; color:var(--faint); cursor:pointer; transition:color .15s; }
+  .theme:hover { color:var(--text); }
+  .theme svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+  .sun, :global([data-theme=dark]) .moon { display:none; }
+  :global([data-theme=dark]) .sun { display:block; }
   nav { display:grid; gap:14px; margin-top:20px; }
   h2 { color:var(--faint); font:400 13px/28px var(--mono); letter-spacing:0; }
   ul { display:flex; flex-wrap:wrap; gap:0 20px; list-style:none; }

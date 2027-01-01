@@ -1,8 +1,15 @@
 ---
-// home पर students की बातें: laptop पर दो column की सूची, बिना डिब्बों के; पहले नाम, फिर बात
-import VideoStory from './VideoStory.astro';
+// home पर students के cards: masonry grid, laptop और tablet पर दो column
 import VoiceCard from './VoiceCard.astro';
 import { voices } from '../data/voices';
+
+const cards = voices.map((v, i) => ({ v, order: i + 1 }));
+// किस column में कौन: hike वाले cards बिखरे रहें, और दोनों की ऊँचाई लगभग बराबर हो
+const names = [
+  ['Keval Kapadia', 'Dharshini Balasundaram', 'Laxmi Priya', 'Kartik Singh', 'Madhav Nakra'],
+  ['Ashish Mehta', 'Pruthiviraj Asula', 'Kshitij Nimje', 'Prince Thakur', 'Arpit Khare'],
+];
+const columns = names.map((column) => column.map((name) => cards.find((c) => c.v.name === name)!));
 ---
 
 <section class="wrap block" id="feedback">
@@ -11,29 +18,16 @@ import { voices } from '../data/voices';
     <p class="lead">Real words from people who have learned with Codekaro.</p>
   </div>
   <div class="wall">
-    {/* video दो testimonials के बाद, ताकि laptop पर बाएँ column के बीच में आए */}
-    <div class="col">{voices.slice(0, 3).map((v, i) => <>{i === 2 && <VideoStory />}<VoiceCard v={v} /></>)}</div>
-    <div class="col">{voices.slice(3).map((v) => <VoiceCard v={v} />)}</div>
+    {columns.map((column) => <div class="col">{column.map((c) => <VoiceCard {...c} />)}</div>)}
   </div>
 </section>
 
-<style is:global>
-  .wall { padding:8px 0 20px; }
-  .voice { padding:20px 0 22px; border-bottom:1px dashed var(--line); }
-  .voice figcaption { margin-bottom:14px; }
-  .voice .avatar { width:44px; height:44px; }
-  /* quote हो या hike वाली बात, सबका font एक */
-  .voice > :is(blockquote, p) { color:var(--quote); font:var(--t-quote); text-wrap:pretty; overflow-wrap:anywhere; }
-  /* hike नाम की ही लाइन में, दाईं तरफ़: बड़ा नंबर, नीचे छोटा "hike" */
-  .voice .hike { flex:none; margin-left:auto; color:var(--faint); font:var(--t-label); text-align:right; }
-  .voice .hike b { display:block; color:var(--accent); font:var(--t-title); letter-spacing:var(--tight); }
-  /* आखिरी testimonial के नीचे लाइन नहीं; laptop पर दोनों column के आखिरी वाले */
-  .col:last-child .voice:last-child { border-bottom:0; }
-  /* दोनों column एक ही ऊँचाई पर खत्म हों: छोटे column की बची जगह आखिरी कार्ड छोड़कर बाकी कार्डों में बँटती है */
+<style>
+  .wall { display:grid; gap:16px; padding:28px 0 36px; }
+  .col { display:contents; } /* मोबाइल पर सारे cards एक ही line में, अपने order से */
+  /* दोनों column एक ही ऊँचाई पर खत्म हों: छोटे column की बची जगह सिर्फ़ arrow वाले cards में जाती है (VoiceCard का .moved) */
   @media (min-width:720px) {
-    .wall { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); column-gap:48px; }
-    .col { display:flex; flex-direction:column; }
-    .col .voice:not(:last-child) { flex-grow:1; }
-    .col .voice:last-child { border-bottom:0; }
+    .wall { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+    .col { display:flex; flex-direction:column; gap:16px; }
   }
 </style>

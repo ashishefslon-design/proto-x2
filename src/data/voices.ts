@@ -1,23 +1,17 @@
-// hike दें तो नाम के आगे छोटा नंबर दिखता है
-// home के testimonial grid के कार्ड; laptop पर दो column, इसी क्रम में; mentorship की बात करने वाले चुने गए हैं। ashishshukla.dev/reviews से, शब्द जैसे लिखे गए थे वैसे ही
-export type Voice = { name: string; role: string; photo: string; quote?: string; text?: string; hike?: string; source?: string; url?: string };
+// home के "What our students say" के cards। मोबाइल पर इसी क्रम में: hike वाले cards बाकी सबके बीच बिखरे हुए; laptop पर कौन किस column में है, वह StudentWall में लिखा है
+// quote = LinkedIn post के शब्द, जैसे लिखे गए थे वैसे ही (url = वह post); text = हमारे शब्दों में। move = [पिछली company, नई company]; पिछली company पता न हो तो पिछला role
+export type Voice = { name: string; role: string; photo: string; hike?: string; move?: [string, string]; text?: string; quote?: string; url?: string };
 
+// TODO: Keval और Arpit की पिछली company पता चलने पर move में लिखें
 export const voices: Voice[] = [
-  {"name": "Keval Kapadia", "role": "Senior Frontend Engineer at SafeGold", "photo": "/voices/keval-kapadia.webp", "text": "Made the switch from Data Analyst to Senior Frontend Engineer.", "hike": "120%"},
-  {"name": "Dharshini Balasundaram", "role": "Test Engineer at CGI", "photo": "/voices/linkedin-dharshinibalasundaram.webp", "source": "linkedin", "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7190274534283923456/", "quote": "He made complex topics feel accessible and engaging. … Your mentorship made this learning experience exceptional."},
-  {"name": "Madhav Nakra", "role": "Freelance Software Engineer at GroTechMinds", "photo": "/voices/linkedin-madhav-nakra.webp", "source": "linkedin", "url": "https://www.linkedin.com/feed/update/urn:li:share:7091379198425993216/", "quote": "It was one of the best decisions to connect with CodeKaro. Thank you, team CodeKaro and Mr. Ashish Shukla sir who has been a great mentor throughout the course."},
-  {"name": "Kartik Singh", "role": "Frontend Software Engineer at Agyom", "photo": "/voices/linkedin-kartik-singh-6b63871a5.webp", "source": "linkedin", "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7073207465626017793/", "quote": "It's been an incredible learning journey, and I can't wait to explore more. … Getting great mentorship from Ashish Shukla Codekaro"},
-  {"name": "Pruthiviraj Asula", "role": "Senior Consultant at Accenture", "photo": "/stories/pruthiviraj-asula-avatar.webp", "text": "From Angular Developer to Senior Consultant, after four and a half years at one company.", "hike": "91%"},
-  {"name": "Kshitij Nimje", "role": "System Engineer at Tata Consultancy Services", "photo": "/voices/linkedin-kshitijsde57.webp", "source": "linkedin", "url": "https://www.linkedin.com/feed/update/urn:li:share:7088162231359541248/", "quote": "I'm beyond grateful to shout out a HUGE thank you to Ashish Shukla for making my web development learning experience an absolute breeze! your guidance and unwavering support have been instrumental in my progress."},
-  {"name": "Laxmi Priya", "role": "Product Specialist at Freshworks", "photo": "/stories/laxmi-priya-avatar.webp", "text": "From System Support Engineer to Product Specialist.", "hike": "80%"},
-  {"name": "Ashish Mehta", "role": "Salesforce Technology Engineer at techcarrot", "photo": "/voices/linkedin-mehta-ashish.webp", "source": "linkedin", "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7079114713246089216/", "quote": "Mentor Ashish Shukla really made complex concepts easy for me to learn and help me apply them very efficiently."},
-  {"name": "Prince Thakur", "role": "Python Developer", "photo": "/voices/prince-thakur.webp", "text": "Went from failing multiple interviews as a fresher to getting a job at Tata ClassEdge."},
+  {"name": "Keval Kapadia", "role": "Senior Frontend Engineer at SafeGold", "photo": "/voices/keval-kapadia.webp", "text": "Made the switch from Data Analyst to Senior Frontend Engineer.", "hike": "120%", "move": ["Data Analyst", "SafeGold"]},
+  {"name": "Ashish Mehta", "role": "Salesforce Technology Engineer at techcarrot", "photo": "/voices/linkedin-mehta-ashish.webp", "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7079114713246089216/", "quote": "Mentor Ashish Shukla really made complex concepts easy for me to learn and help me apply them very efficiently."},
+  {"name": "Dharshini Balasundaram", "role": "Test Engineer at CGI", "photo": "/voices/linkedin-dharshinibalasundaram.webp", "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7190274534283923456/", "quote": "He made complex topics feel accessible and engaging. … Your mentorship made this learning experience exceptional."},
+  {"name": "Pruthiviraj Asula", "role": "Senior Consultant at Accenture", "photo": "/stories/pruthiviraj-asula-avatar.webp", "text": "From Angular Developer to Senior Consultant, after four and a half years at one company.", "hike": "91%", "move": ["LTIMindtree", "Accenture"]},
+  {"name": "Prince Thakur", "role": "Python Developer", "photo": "/voices/prince-thakur.webp", "move": ["Fresher", "Tata ClassEdge"], "text": "Went from failing multiple interviews as a fresher to getting a job at Tata ClassEdge."},
+  {"name": "Laxmi Priya", "role": "Product Specialist at Freshworks", "photo": "/stories/laxmi-priya-avatar.webp", "text": "From System Support Engineer to Product Specialist.", "hike": "80%", "move": ["Infosys", "Freshworks"]},
+  {"name": "Kartik Singh", "role": "Frontend Software Engineer at Agyom", "photo": "/voices/linkedin-kartik-singh-6b63871a5.webp", "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7073207465626017793/", "quote": "It's been an incredible learning journey, and I can't wait to explore more. … Getting great mentorship from Ashish Shukla Codekaro"},
+  {"name": "Kshitij Nimje", "role": "System Engineer at Tata Consultancy Services", "photo": "/voices/linkedin-kshitijsde57.webp", "url": "https://www.linkedin.com/feed/update/urn:li:share:7088162231359541248/", "quote": "I'm beyond grateful to shout out a HUGE thank you to Ashish Shukla for making my web development learning experience an absolute breeze! your guidance and unwavering support have been instrumental in my progress."},
+  {"name": "Arpit Khare", "role": "Fullstack Engineer", "photo": "/stories/arpit-khare-avatar.webp", "text": "Was struggling to get interview calls, then made the switch to Fullstack Engineer.", "hike": "80%"},
+  {"name": "Madhav Nakra", "role": "Freelance Software Engineer at GroTechMinds", "photo": "/voices/linkedin-madhav-nakra.webp", "url": "https://www.linkedin.com/feed/update/urn:li:share:7091379198425993216/", "quote": "It was one of the best decisions to connect with CodeKaro. Thank you, team CodeKaro and Mr. Ashish Shukla sir who has been a great mentor throughout the course."},
 ];
-
-// "What our students say" के बीच का video। असली video मिलने पर file public/stories/ में रखें और src में उसका रास्ता लिखें;
-// तब तक सिर्फ़ thumbnail दिखता है। जानकारी thumbnail पर लिखी बात से ली गई है
-export const videoStory = {
-  src: '', poster: '/stories/arpit-khare.webp', alt: 'Ashish helped me become a Fullstack Engineer. Arpit Khare, 80% hike',
-  photo: '/stories/arpit-khare-avatar.webp', name: 'Arpit Khare', role: 'Fullstack Engineer', hike: '80%',
-  about: 'Became a Fullstack Engineer with help from Ashish.',
-};

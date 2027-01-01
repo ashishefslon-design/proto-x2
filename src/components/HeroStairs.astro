@@ -62,7 +62,8 @@ const spots = { fx, fy, floor: v.y + v.h, dx: deep * 0.866 * u, dy: -(deep / 2 +
         <path class="shell" d="M5 0H7V1H11V8H1V1H5Z" />
         <g class="look"><g class="eyes"><rect x="5" y="3" width="1" height="2" /><rect x="8" y="3" width="1" height="2" /></g></g>
         <rect class="shell arm back" x="0" y="4" width="1" height="2" /><rect class="shell arm front" x="11" y="4" width="1" height="2" />
-        <rect class="shell prop reach" x="11" y="5" width="4" height="1" />
+        {/* code करते समय दोनों हाथ keyboard पर: दूर वाला ऊपर से, पास वाला नीचे से, बीच में एक pixel की जगह */}
+        <path class="shell prop reach" d="M11 3H17V6H16V4H11Z" /><path class="shell prop reach near" d="M11 5H15V6H11Z" />
       </g>
     </svg>
   </g></g>
@@ -211,8 +212,9 @@ const spots = { fx, fy, floor: v.y + v.h, dx: deep * 0.866 * u, dy: -(deep / 2 +
   /* सीढ़ियाँ: hello, laptop, बातचीत */
   [data-pose=hello] .front { animation:hello .5s steps(1) infinite; }
   @keyframes hello { 0% { transform:translateY(-2px); } 50% { transform:translateY(-4px); } }
-  [data-pose=code] .front { opacity:0; }
+  [data-pose=code] .arm { opacity:0; }
   [data-pose=code] .reach { animation:type .3s steps(1) infinite; }
+  [data-pose=code] .near { animation-delay:-.15s; } /* हाथ बारी-बारी से चलते हैं */
   @keyframes type { 50% { transform:translateY(-.5px); } }
   .chat rect { fill:var(--bg); animation:dot 1.2s steps(1) infinite; }
   .chat rect:nth-of-type(2) { animation-delay:.2s; }
